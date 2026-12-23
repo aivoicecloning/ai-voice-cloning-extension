@@ -23,7 +23,7 @@ test.each(LOCALES)("%s has all texts", (locale) => {
   expect(extension.saved).toContain("{project}");
   expect(projects.deleteConfirm).toContain("{name}");
   for (const name of ["voiceSelected", "selected", "deleteTextsConfirm"]) expect(projects[name]).toContain("{count}");
-  expect(projects.showTexts).toContain("{name}");
+  for (const name of ["showTexts", "deleteTextConfirm"]) expect(projects[name]).toContain("{name}");
   expect(extension.description.length).toBeLessThanOrEqual(132);
 });
 

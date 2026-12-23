@@ -3,7 +3,10 @@ import { readdirSync } from "node:fs";
 import { signIn, SITE, start } from "./browser.mjs";
 
 /** The narrowest side panel and a usual one, a tab from small to full. */
-const PAGES = [["panel", [320, 400, 700]], ["tab", [400, 768, 1024, 1400]]];
+const PAGES = { panel: [320, 400, 700], tab: [400, 768, 1024, 1400] };
+/** Each page is checked by a run of its own. */
+const view = process.argv[2];
+const widths = PAGES[view];
 /** From this width the projects stand next to the studio. */
 const WIDE = 1024;
 
@@ -20,7 +23,7 @@ const locales = readdirSync("/results/dist/messages").map((file) => file.replace
 const problems = [];
 
 /** Loading a page is slow, so all languages are switched on the same one. */
-async function open(view) {
+async function open() {
   const page = await browser.newPage();
   await page.addInitScript(() => {
     const send = chrome.runtime.sendMessage.bind(chrome.runtime);
@@ -38,7 +41,7 @@ async function open(view) {
   await page.getByRole("radio").first().waitFor({ state: "attached" });
   // Everything that can be done with texts is on the screen: two can be ticked, the third one has unsaved changes.
   await page.locator("nav li input[type=checkbox]").nth(2).waitFor();
-  await page.locator("nav li li button").nth(2).click();
+  await page.locator("nav li li label + button").nth(2).click();
   await page.waitForFunction(() => document.querySelector("textarea").value === "The third one");
   await page.locator("textarea").fill("Changed");
   const cdp = await browser.newCDPSession(page);
@@ -67,11 +70,11 @@ const setTicks = (page, isTicked) =>
     }
   }, isTicked);
 
-async function check({ page, setWidth }, locale, view, widths) {
+async function check({ page, setWidth }, locale) {
   /** Where the voices begin in a narrow window, without ticks and with them. */
   const tops = { false: new Set(), true: new Set() };
   await setLocale(page, locale);
-  // With ticks the toolbar is above the list, and the main button has a longer name.
+  // With ticks the toolbar is below the list, and the main button has a longer name.
   for (const [width, isTicked] of widths.flatMap((width) => [[width, false], [width, true]])) {
     await setTicks(page, isTicked);
     await setWidth(width);
@@ -104,11 +107,12 @@ async function check({ page, setWidth }, locale, view, widths) {
       if (rows !== (isWide ? 3 : 2)) clipped.push(`${rows} rows of voices`);
       if (isWide) {
         const nav = document.querySelector("main nav").getBoundingClientRect();
+        const recordings = document.querySelector("section[aria-labelledby=recordings-title]").previousElementSibling;
         const gaps = [
-          nav.top - document.querySelector("header").getBoundingClientRect().bottom,
-          document.querySelector("footer").getBoundingClientRect().top - nav.bottom,
+          nav.top - document.querySelector("header").getBoundingClientRect().bottom - 16,
+          recordings.getBoundingClientRect().bottom - nav.bottom,
         ];
-        if (gaps.some((gap) => Math.abs(gap - 16) > 1)) clipped.push(`the projects are not as tall as the window: ${gaps}`);
+        if (gaps.some((gap) => Math.abs(gap) > 1)) clipped.push(`the projects do not end with the recordings field: ${gaps}`);
       }
       return clipped;
     }, width >= WIDE);
@@ -116,12 +120,12 @@ async function check({ page, setWidth }, locale, view, widths) {
       const top = await page.evaluate(() =>
         document.querySelector("section[aria-labelledby=voices-title]").getBoundingClientRect().top);
       if (tops[isTicked].add(top).size > 1) bad.push(`the projects change their height with the width: ${[...tops[isTicked]]}`);
-      const cut = await page.evaluate(() => {
-        const label = document.querySelector("[role=toolbar] .truncate");
-        return label !== null && label.scrollWidth > label.clientWidth && label.textContent;
-      });
-      if (cut) console.log(`note: ${locale} ${width}: "${cut}" is cut`);
     }
+    const cut = await page.evaluate(() => {
+      const label = document.querySelector("[role=toolbar] .truncate");
+      return label !== null && label.scrollWidth > label.clientWidth && label.textContent;
+    });
+    if (cut) console.log(`note: ${locale} ${width}: "${cut}" is cut`);
     if (await page.evaluate(isHeaderTooLong)) bad.push("the header is too long");
     const name = `${locale}-${view}-${width}${isTicked ? "-ticked" : ""}`;
     if (bad.length > 0) problems.push(`${name}: ${bad.join(" | ")}`);
@@ -132,7 +136,7 @@ async function check({ page, setWidth }, locale, view, widths) {
 }
 
 /** The longest words in the header are for those who have not signed in. */
-async function checkGuest({ page, setWidth }, widths) {
+async function checkGuest({ page, setWidth }) {
   await setLocale(page, "en");
   await page.evaluate(() => (globalThis.isGuest = true));
   await worker.evaluate(() => chrome.runtime.sendMessage({ type: "changed" }));
@@ -155,18 +159,14 @@ const isHeaderTooLong = () => {
   return isSqueezed || bar.scrollWidth > bar.clientWidth || (name !== null && name.scrollWidth > name.clientWidth);
 };
 
+const queue = [...locales];
+const opened = await Promise.all(Array.from({ length: 3 }, open));
 await Promise.all(
-  PAGES.map(async ([view, widths]) => {
-    const queue = [...locales];
-    const opened = await Promise.all(Array.from({ length: 3 }, () => open(view)));
-    await Promise.all(
-      opened.map(async (page) => {
-        for (let locale = queue.shift(); locale; locale = queue.shift()) await check(page, locale, view, widths);
-      }),
-    );
-    if (view === "tab") await checkGuest(opened[0], widths);
+  opened.map(async (page) => {
+    for (let locale = queue.shift(); locale; locale = queue.shift()) await check(page, locale);
   }),
 );
+if (view === "tab") await checkGuest(opened[0]);
 await browser.close();
 assert.deepEqual(problems, []);
-console.log(`ok  ${locales.length} languages fit in the panel and in the tab`);
+console.log(`ok  ${locales.length} languages fit in the ${view}`);

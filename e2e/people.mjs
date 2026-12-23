@@ -25,9 +25,8 @@ async function signInToGenerate() {
   await page.getByText("Ready to play").waitFor({ timeout: 30_000 });
   const list = page.getByRole("navigation", { name: "Projects" });
   await list.locator('[aria-current="true"]', { hasText: "Typed by a guest" }).waitFor();
-  await list.getByRole("button", { name: /^1\. / }).waitFor();
   assert.equal(await page.getByRole("textbox", { name: "Text", exact: true }).inputValue(), "Typed by a guest");
-  assert.equal(await page.getByRole("region", { name: "Your recordings" }).getByRole("listitem").count(), 1);
+  await page.getByRole("region", { name: "Your recordings" }).getByRole("listitem").waitFor();
   await page.locator('summary[aria-label="Menu"]').click();
   await page.getByText("Open a text file").waitFor();
   assert.equal(await page.getByRole("button", { name: "Save", exact: true }).count(), 0);

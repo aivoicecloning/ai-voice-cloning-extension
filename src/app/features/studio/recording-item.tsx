@@ -1,4 +1,3 @@
-import { useEffect, useRef } from "react";
 import { useTranslations } from "use-intl";
 import { Icon } from "@/components/icons";
 import { iconButton } from "@/components/styles";
@@ -9,31 +8,17 @@ import { useLanguageNames } from "@/lib/use-language-names";
 import { Player } from "./player";
 import { SoundWave } from "./sound-wave";
 
-type Props = {
-  recording: Recording;
-  /** Given when the person has chosen this one in the list of texts, a new object for every click. */
-  chosen: object | undefined;
-  onDelete: (id: string) => void;
-};
+type Props = { recording: Recording; onDelete: (id: string) => void };
 
-export function RecordingItem({ recording, chosen, onDelete }: Props) {
+export function RecordingItem({ recording, onDelete }: Props) {
   const t = useTranslations("studio");
   const errorText = useErrorText();
   const { nameOf } = useLanguageNames();
   const { id, status } = recording;
   const isFinished = status === "completed" || status === "failed";
 
-  const item = useRef<HTMLLIElement>(null);
-  useEffect(() => {
-    if (chosen) item.current?.scrollIntoView({ block: "center" });
-  }, [chosen]);
-
   return (
-    <li
-      ref={item}
-      aria-current={chosen && true}
-      className="grid grid-cols-1 gap-3 py-5 aria-current:-mx-3 aria-current:rounded-xl aria-current:bg-accent-soft aria-current:px-3 sm:grid-cols-[1fr_20rem] sm:gap-8"
-    >
+    <li className="grid grid-cols-1 gap-3 py-5 sm:grid-cols-[1fr_20rem] sm:gap-8">
       <div className="min-w-0">
         <p className="text-sm text-muted">
           {recording.voiceName} · {nameOf(recording.language)}

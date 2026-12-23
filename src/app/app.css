@@ -13,6 +13,9 @@
   --accent-soft: #dfeee4;
   --record: #cf3520;
   --on-record: #ffffff;
+  /* Deleting. The same in both themes. */
+  --danger: #d3261b;
+  --on-danger: #ffffff;
 }
 
 :root[data-theme="dark"] {
@@ -41,6 +44,8 @@
   --color-accent-soft: var(--accent-soft);
   --color-record: var(--record);
   --color-on-record: var(--on-record);
+  --color-danger: var(--danger);
+  --color-on-danger: var(--on-danger);
   --font-sans: var(--font-family);
   --animate-sound-wave: sound-wave 0.9s ease-in-out infinite;
 

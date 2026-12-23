@@ -23,6 +23,8 @@ export type RecordingStatus = "queued" | "running" | "completed" | "failed";
 /** A text of a project. It can be voiced many times. */
 export type SavedText = {
   id: string;
+  /** Missing until the person names the text. */
+  name: string | null;
   text: string;
   createdAt: string;
   /** The oldest goes first. */

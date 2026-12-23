@@ -36,10 +36,8 @@ export type StudioProject = {
   id: string;
   /** The opened text. Missing for a new one: then recordings of the whole project are shown. */
   textId: string | undefined;
-  chosenRecording: { id: string } | undefined;
   /** Identifiers of all texts and their recordings. When they change, the recordings below are loaded again. */
   contents: string;
-  hasRecordings: boolean;
   /** Texts that are voiced together instead of the opened one. */
   selected: SavedText[];
   /** Missing when there is nothing to save. */
@@ -215,48 +213,50 @@ export function Studio({ draft, onChange, project, onOrdered, slots }: Props) {
   return (
     <>
       {slots.tokens && createPortal(<TokenBadge cost={voiceId ? orderCost : undefined} />, slots.tokens)}
-      <div className="grid grid-cols-1 gap-2 lg:grid-cols-2 lg:gap-4">
-        <VoicePicker
-          voices={voices.data}
-          hasFailed={voices.error !== undefined}
-          selectedId={voiceId}
-          onSelect={(voiceId) => onChange({ voiceId })}
-          onAdd={() => setIsAddingVoice(true)}
-          onDelete={deleteVoice}
-          onRetry={reloadVoices}
-        />
-        <TextPanel
-          text={text}
-          maxLength={maxLength}
-          onChange={(text) => onChange({ text })}
-          onSave={project?.onSave}
-        />
-      </div>
+      <div className={project ? "min-w-0 lg:col-start-2" : "min-w-0"}>
+        <div className="grid grid-cols-1 gap-2 lg:grid-cols-2 lg:gap-4">
+          <VoicePicker
+            voices={voices.data}
+            hasFailed={voices.error !== undefined}
+            selectedId={voiceId}
+            onSelect={(voiceId) => onChange({ voiceId })}
+            onAdd={() => setIsAddingVoice(true)}
+            onDelete={deleteVoice}
+            onRetry={reloadVoices}
+          />
+          <TextPanel
+            text={text}
+            maxLength={maxLength}
+            onChange={(text) => onChange({ text })}
+            onSave={project?.onSave}
+          />
+        </div>
 
-      <div className={`${card} mt-2 grid gap-2 p-4 lg:p-5 lg:mt-4 lg:grid-cols-[15rem_1fr_auto] lg:items-center lg:gap-6`}>
-        <label className="grid gap-1 text-sm text-muted">
-          {t("speakIn")}
-          <select
-            value={language}
-            onChange={(event) => onChange({ language: event.target.value })}
-            className={`${field} text-base text-ink`}
-          >
-            <option value="">{t("originalLanguage")}</option>
-            {sort(languages.data ?? []).map((code) => (
-              <option key={code} value={code}>
-                {nameOf(code)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <p className="text-[15px] text-muted max-lg:empty:hidden">{language && t("translateHint")}</p>
-        <div className="max-lg:hidden">{button}</div>
-        {error !== undefined && <StudioError error={error} className="col-span-full text-[15px] max-lg:hidden" />}
-      </div>
+        <div className={`${card} mt-2 grid gap-2 p-4 lg:p-5 lg:mt-4 lg:grid-cols-[15rem_1fr_auto] lg:items-center lg:gap-6`}>
+          <label className="grid gap-1 text-sm text-muted">
+            {t("speakIn")}
+            <select
+              value={language}
+              onChange={(event) => onChange({ language: event.target.value })}
+              className={`${field} text-base text-ink`}
+            >
+              <option value="">{t("originalLanguage")}</option>
+              {sort(languages.data ?? []).map((code) => (
+                <option key={code} value={code}>
+                  {nameOf(code)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <p className="text-[15px] text-muted max-lg:empty:hidden">{language && t("translateHint")}</p>
+          <div className="max-lg:hidden">{button}</div>
+          {error !== undefined && <StudioError error={error} className="col-span-full text-[15px] max-lg:hidden" />}
+        </div>
 
-      {order && (isSending || ordered) && (
-        <CurrentRecording key={order.number} recording={ordered} isFast={order.request.allowExternal} />
-      )}
+        {order && (isSending || ordered) && (
+          <CurrentRecording key={order.number} recording={ordered} isFast={order.request.allowExternal} />
+        )}
+      </div>
 
       {slots.actionBar &&
         createPortal(
@@ -267,7 +267,7 @@ export function Studio({ draft, onChange, project, onOrdered, slots }: Props) {
           slots.actionBar,
         )}
 
-      {project?.hasRecordings && (
+      {project && (
         <RecordingSearch
           // Another text has another list, so the search starts anew.
           key={`${project.id} ${project.textId}`}
@@ -278,7 +278,6 @@ export function Studio({ draft, onChange, project, onOrdered, slots }: Props) {
           {isLoaded && (
             <RecordingList
               recordings={recordings}
-              chosen={project.chosenRecording}
               emptyText={t("recordingsEmpty")}
               onShowMore={hasMore ? showMore : undefined}
               onDelete={deleteRecording}

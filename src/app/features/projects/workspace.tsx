@@ -8,14 +8,15 @@ import { Studio, type Slots } from "@/features/studio/studio";
 import { api, type Project, type Recording, type SavedText, type VoiceOrder } from "@/lib/api";
 import { useSavedDraft } from "@/lib/use-draft";
 import type { Draft } from "@/shared/protocol";
-import { NameDialog } from "./name-dialog";
+import { NAME_LENGTH, NameDialog } from "./name-dialog";
 import { ProjectsPanel } from "./projects-panel";
+import { titleOf } from "./title-of";
 import { useTexts } from "./use-texts";
 
 const NEW_TEXT = { text: "", textId: undefined };
 
-/** The window that is open: a new project has no project yet. */
-type NameRequest = { project?: Project };
+/** What gets a name in the open window: a new project, a project or a text of a project. */
+type NameRequest = { project?: Project; text?: { projectId: string; saved: SavedText } };
 
 type Props = {
   /** Empty until the person signs in. */
@@ -38,8 +39,6 @@ export function Workspace({ projects, start, slots, onProjectsChange }: Props) {
   // Without an account the studio works up to the moment when speech has to be generated.
   const project: Project | undefined = projects.find(({ id }) => id === draft.projectId) ?? projects[0];
 
-  /** A new object after every click, so that a second click shows the same recording again. */
-  const [chosenRecording, setChosenRecording] = useState<{ id: string }>();
   /** Only texts of the opened project can be selected. */
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   /** What the person has expanded or collapsed. By default only the opened project is expanded. */
@@ -102,10 +101,9 @@ export function Workspace({ projects, start, slots, onProjectsChange }: Props) {
   }
 
   /** What was typed is saved before something else takes its place. */
-  const open = (projectId: string, text?: SavedText, recordingId?: string) =>
+  const open = (projectId: string, text?: SavedText) =>
     run(async () => {
-      setChosenRecording(recordingId ? { id: recordingId } : undefined);
-      // Another recording of the opened text: what is in the editor stays.
+      // It is opened already: what is in the editor stays.
       if (text && text.id === draft.textId) return;
       await saveDraft();
       changeDraft(text ? { textId: text.id, text: text.text } : NEW_TEXT);
@@ -146,6 +144,18 @@ export function Workspace({ projects, start, slots, onProjectsChange }: Props) {
     });
   }
 
+  function deleteText(projectId: string, text: SavedText) {
+    const remove = async () => {
+      await api.deleteSavedText(projectId, text.id);
+      if (text.id === draft.textId) changeDraft(NEW_TEXT);
+    };
+    confirm({
+      title: t("deleteText"),
+      text: t("deleteTextConfirm", { name: titleOf(text) }),
+      onConfirm: () => void run(remove),
+    });
+  }
+
   /** The studio shows the errors of this one. */
   async function voice(projectId: string, order: VoiceOrder) {
     try {
@@ -166,6 +176,11 @@ export function Workspace({ projects, start, slots, onProjectsChange }: Props) {
   }
 
   async function saveName(name: string) {
+    if (nameRequest?.text) {
+      await api.renameSavedText(nameRequest.text.projectId, nameRequest.text.saved.id, name);
+      await reloadTexts();
+      return;
+    }
     if (nameRequest?.project) {
       await api.renameProject(nameRequest.project.id, name);
       await onProjectsChange();
@@ -190,6 +205,8 @@ export function Workspace({ projects, start, slots, onProjectsChange }: Props) {
     confirm({ title: t("delete"), text: t("deleteConfirm", { name }), onConfirm: () => void run(remove) });
   }
 
+  const isRenaming = nameRequest?.project !== undefined || nameRequest?.text !== undefined;
+
   return (
     <div className={`grid grid-cols-1 gap-2 lg:gap-4 ${project ? "lg:grid-cols-[17.5rem_minmax(0,1fr)]" : ""}`}>
       {project && (
@@ -207,6 +224,8 @@ export function Workspace({ projects, start, slots, onProjectsChange }: Props) {
           onExpand={(id) => setExpansion({ ...expansion, [id]: !isExpanded(id) })}
           onOpen={open}
           onToggleText={toggleText}
+          onRenameText={(projectId, saved) => setNameRequest({ text: { projectId, saved } })}
+          onDeleteText={deleteText}
           onSelectAll={(isSelected) => setSelectedIds(isSelected ? ownTexts.map(({ id }) => id) : [])}
           onMerge={() => merge(project.id)}
           onDeleteSelected={() => deleteSelected(project.id)}
@@ -216,45 +235,43 @@ export function Workspace({ projects, start, slots, onProjectsChange }: Props) {
         />
       )}
 
-      <div className="min-w-0">
-        {/* The panel already shows the name. */}
-        {project && <h1 className="sr-only">{project.name}</h1>}
-        {!project && !isSignedIn && (
-          <div className={`${card} mb-2 flex flex-wrap items-center justify-between gap-4 p-4 lg:mb-4`}>
-            <p className="min-w-0 flex-1 basis-56 text-[15px]">{t("signIn")}</p>
-            <SignInButton />
-          </div>
-        )}
-        <Studio
-          draft={draft}
-          onChange={changeDraft}
-          onOrdered={openOrdered}
-          slots={slots}
-          project={
-            project && {
-              id: project.id,
-              // The opened text may have been deleted in another tab.
-              textId: stored?.id,
-              chosenRecording,
-              // With the texts: after a merge the recordings are the same, but belong to another text.
-              contents: ownTexts
-                .map(({ id, recordings }) => [id, ...recordings.map(({ id }) => id)].join())
-                .join(";"),
-              hasRecordings: ownTexts.some(({ recordings }) => recordings.length > 0),
-              selected,
-              onSave: isUnsaved && !isBusy ? () => void run(saveDraft) : undefined,
-              onRecordingDeleted: reloadTexts,
-              onVoice: (order) => voice(project.id, order),
-            }
+      {/* The panel already shows the name. */}
+      {project && <h1 className="sr-only">{project.name}</h1>}
+      {!project && !isSignedIn && (
+        <div className={`${card} flex flex-wrap items-center justify-between gap-4 p-4`}>
+          <p className="min-w-0 flex-1 basis-56 text-[15px]">{t("signIn")}</p>
+          <SignInButton />
+        </div>
+      )}
+      <Studio
+        draft={draft}
+        onChange={changeDraft}
+        onOrdered={openOrdered}
+        slots={slots}
+        project={
+          project && {
+            id: project.id,
+            // The opened text may have been deleted in another tab.
+            textId: stored?.id,
+            // With the texts: after a merge the recordings are the same, but belong to another text.
+            contents: ownTexts
+              .map(({ id, recordings }) => [id, ...recordings.map(({ id }) => id)].join())
+              .join(";"),
+            selected,
+            onSave: isUnsaved && !isBusy ? () => void run(saveDraft) : undefined,
+            onRecordingDeleted: reloadTexts,
+            onVoice: (order) => voice(project.id, order),
           }
-        />
-      </div>
+        }
+      />
 
       {nameRequest && (
         <NameDialog
-          title={t(nameRequest.project ? "rename" : "create")}
-          action={t(nameRequest.project ? "save" : "add")}
-          name={nameRequest.project?.name}
+          title={t(isRenaming ? "rename" : "create")}
+          label={t(nameRequest.text ? "textName" : "name")}
+          placeholder={nameRequest.text ? undefined : t("namePlaceholder")}
+          action={t(isRenaming ? "save" : "add")}
+          name={nameRequest.text ? titleOf(nameRequest.text.saved).slice(0, NAME_LENGTH) : nameRequest.project?.name}
           onSave={saveName}
           onClose={() => setNameRequest(undefined)}
         />

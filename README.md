@@ -1,5 +1,7 @@
 # AI Voice Cloning: Chrome extension
 
+**[Live service: aivoicecloning.dev](https://aivoicecloning.dev)** · [Website repository](https://github.com/aivoicecloning/ai-voice-cloning-frontend) · [Backend repository](https://github.com/aivoicecloning/ai-voice-cloning-backend)
+
 The whole service of [aivoicecloning.dev](https://aivoicecloning.dev) in a tab or in the side panel of Chrome, and a menu
 that sends selected text from any website to a project.
 
@@ -13,6 +15,9 @@ that sends selected text from any website to a project.
   tree, the side panel shows a menu of projects and the texts of the chosen one.
 - Texts that are ticked can be merged, deleted or voiced together. A merged text keeps the recordings of all its parts.
   Nothing is voiced until the person presses the button.
+- Under the mouse a project or a text shows its buttons for renaming and deleting. The name of a text does not change its
+  words.
+- Recordings are shown only under the studio: those of the opened text, or of the whole project when none is opened.
 - The account is shared with the website: whoever has signed in there is signed in here.
 
 ## Run

@@ -77,7 +77,7 @@ await again.getByRole("heading", { name: "Voice" }).waitFor();
 const pricing = again.getByRole("navigation", { name: "Main menu" }).getByRole("link", { name: "Pricing" });
 assert.equal(await pricing.getAttribute("href"), `${SITE}/pricing`);
 await again.screenshot({ path: "/results/tab.png" });
-await again.getByRole("navigation", { name: "Projects" }).getByRole("button", { name: /^1\. / }).waitFor();
+await again.getByRole("region", { name: "Your recordings" }).getByRole("listitem").waitFor();
 step("speech is generated and played, the text appears in the project with its recording");
 
 // --- The side panel
@@ -159,6 +159,7 @@ await panel.getByRole("button", { name: "Default Project", exact: true }).click(
 const list = panel.getByRole("navigation", { name: "Projects" });
 const ticks = list.getByRole("listitem").getByRole("checkbox");
 const editor = panel.getByRole("textbox", { name: "Text", exact: true });
+const recordings = panel.getByRole("region", { name: "Your recordings" }).getByRole("listitem");
 const openMenu = () => panel.locator('summary[aria-label="Menu"]').click();
 const save = async () => {
   await openMenu();
@@ -191,10 +192,11 @@ await until("the new text is in the list", async () => (await ticks.count()) ===
 await ticks.first().check();
 await list.getByRole("checkbox", { name: "Select all" }).check();
 await panel.getByRole("button", { name: "Voice selected (2)" }).click();
-const inList = list.getByRole("button", { name: /^\d+\. / });
 await until("both texts are voiced", () => recordingsOf("Changed by hand").length === 1 && recordingsOf(selected).length === 1, 30_000);
 assert.equal(jobs(), jobsBefore + 2);
-await until("the list shows the recordings", async () => (await inList.count()) === 2);
+await until("both recordings are below", async () => (await recordings.count()) === 2);
+// The list has only texts: a recording is shown in one place.
+assert.equal(await list.getByRole("listitem").count(), 3);
 step("nothing is voiced until the person presses the button, which voices all ticked texts");
 
 // --- Several recordings of one text, and a merge that keeps them all
@@ -203,31 +205,17 @@ await until("the text is opened", async () => (await editor.inputValue()) === se
 await panel.getByRole("radio").nth(1).check({ force: true });
 await panel.getByRole("button", { name: "Generate speech" }).click();
 await until("the text has two recordings", () => recordingsOf(selected).length === 2, 30_000);
-await until("the list shows three recordings", async () => (await inList.count()) === 3);
-const recordings = panel.getByRole("region", { name: "Your recordings" }).getByRole("listitem");
 await until("only recordings of the opened text are below", async () => (await recordings.count()) === 2);
 const kept = [...recordingsOf("Changed by hand"), ...recordingsOf(selected)].sort();
-await until("the last recording is ready in the list", async () => (await list.getByText("Recording", { exact: true }).count()) === 0);
 // The first text stays opened: it becomes the merged one, so nothing but its recordings changes.
 await list.getByRole("button", { name: "Changed by hand", exact: true }).click();
 await until("only its recording is below", async () => (await recordings.count()) === 1);
 await mergeAll();
 assert.deepEqual(recordingsOf(`Changed by hand\n\n${selected}`), kept);
-await until("the list keeps three recordings", async () => (await inList.count()) === 3);
-await until("so does the text", async () => (await recordings.count()) === 3);
+await until("the text keeps three recordings", async () => (await recordings.count()) === 3);
 await list.getByRole("button", { name: "New text" }).click();
 await until("nothing is opened", async () => (await editor.inputValue()) === "");
 await until("all recordings are below", async () => (await recordings.count()) === 3);
-await inList.nth(1).click();
-const isInSight = () => panel.locator('li[aria-current="true"]').evaluate((e) => {
-  const { top, bottom } = e.getBoundingClientRect();
-  return top > 0 && bottom < innerHeight;
-});
-await until("the chosen recording is in sight", isInSight);
-await panel.locator("header").evaluate((e) => e.parentElement.scrollTo({ top: 0, behavior: "instant" }));
-await until("the list is in sight again", async () => !(await isInSight()));
-await inList.nth(1).click();
-await until("a second click shows it again", isInSight);
 await panel.screenshot({ path: "/results/merged.png" });
 step("a text is voiced several times, and merging keeps every recording");
 
@@ -245,7 +233,7 @@ await list.getByRole("button", { name: "New text" }).click();
 await until("the editor is empty", async () => (await editor.inputValue()) === "");
 await editor.fill("Typed and not saved");
 await ticks.first().waitFor();
-await list.getByRole("button", { name: "Changed by hand" }).click();
+await list.locator("label + button").filter({ hasText: "Changed by hand" }).click();
 await list.getByRole("button", { name: "Typed and not saved", exact: true }).click();
 await until("the typed text is opened", async () => (await editor.inputValue()) === "Typed and not saved");
 await editor.fill("Typed, changed and closed");
@@ -264,12 +252,29 @@ await until("the file is in the editor", async () => (await editor.inputValue())
 assert.equal(await panel.locator("section details[open]").count(), 0);
 step("a file is opened from the menu next to the text");
 
-await ticks.nth(1).check();
-await list.getByRole("button", { name: "Delete selected texts" }).click();
-await panel.getByRole("dialog").getByRole("button", { name: "Delete selected texts" }).click();
+// --- A row of the list: its buttons appear under the mouse
+const row = list.getByRole("listitem").filter({ has: panel.getByRole("checkbox", { name: "Typed, changed and closed" }) }).last();
+await editor.hover();
+assert.equal(await list.getByRole("button", { name: /^(Rename|Delete the text): / }).count(), 0);
+await row.hover();
+await row.getByRole("button", { name: "Rename: Typed, changed and closed" }).click();
+const name = panel.getByRole("dialog").getByRole("textbox", { name: "Text name" });
+assert.equal(await name.inputValue(), "Typed, changed and closed");
+await name.fill("Notes");
+await panel.getByRole("dialog").getByRole("button", { name: "Save", exact: true }).click();
+await list.getByRole("button", { name: "Notes", exact: true }).waitFor();
+assert.equal(sql(`SELECT t."Text" FROM speech.project_texts t JOIN speech.projects p ON p."Id"=t."ProjectId"
+  WHERE t."Name"='Notes' AND p."UserId"='${user}'`), "Typed, changed and closed");
+await list.getByRole("button", { name: "Notes", exact: true }).hover();
+await panel.screenshot({ path: "/results/row.png" });
+await list.getByRole("button", { name: "Delete the text: Notes" }).click();
+await panel.getByRole("dialog").getByText("Notes").waitFor();
+await panel.getByRole("dialog").getByRole("button", { name: "Delete the text" }).click();
 await until("one text is left", async () => (await ticks.count()) === 1);
 await list.getByRole("button", { name: "New text" }).click();
 await until("the recordings are below", async () => (await recordings.count()) === 3);
+step("a text gets a name of its own, which does not change its words, and is deleted from its row");
+
 await ticks.first().check();
 await list.getByRole("button", { name: "Delete selected texts" }).click();
 await panel.getByRole("dialog").getByRole("button", { name: "Delete selected texts" }).click();

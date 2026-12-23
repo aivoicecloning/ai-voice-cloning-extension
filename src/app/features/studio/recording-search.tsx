@@ -17,32 +17,23 @@ type Props = {
   children: ReactNode;
 };
 
-/** The title of the recordings, which is also a search among all recordings of the project. */
+/**
+ * A search among all recordings of the project, and the list below it. They are two cells of the grid of the page: the
+ * projects end together with the first one.
+ */
 export function RecordingSearch({ project, onFinished, onDelete, children }: Props) {
   const t = useTranslations("studio");
   const tProjects = useTranslations("projects");
   const [typed, setTyped] = useState("");
   const [search, setSearch] = useState("");
-  const { chosenRecording } = project;
-  const [lastChosen, setLastChosen] = useState(chosenRecording);
-
-  // The recording that was chosen in the list of texts may be not among the found ones.
-  if (chosenRecording !== lastChosen) {
-    setLastChosen(chosenRecording);
-    setTyped("");
-  }
-
   useEffect(() => {
     const timer = setTimeout(() => setSearch(typed.trim()), PAUSE_MS);
     return () => clearTimeout(timer);
   }, [typed]);
 
   return (
-    <section aria-labelledby="recordings-title" className="mt-4 lg:mt-6">
-      <h2 id="recordings-title" className="sr-only">
-        {t("recordings")}
-      </h2>
-      <label className="relative block">
+    <>
+      <label className="relative mt-2 block lg:col-start-2">
         <Icon name="search" className="absolute start-3 top-3 size-5 text-muted" />
         <input
           type="search"
@@ -53,12 +44,17 @@ export function RecordingSearch({ project, onFinished, onDelete, children }: Pro
           className={`${field} ps-10 text-lg placeholder:font-semibold placeholder:text-ink`}
         />
       </label>
-      {typed.trim() && search ? (
-        <Found project={project} search={search} onFinished={onFinished} onDelete={onDelete} />
-      ) : (
-        children
-      )}
-    </section>
+      <section aria-labelledby="recordings-title" className="min-w-0 lg:col-start-2 lg:-mt-2">
+        <h2 id="recordings-title" className="sr-only">
+          {t("recordings")}
+        </h2>
+        {typed.trim() && search ? (
+          <Found project={project} search={search} onFinished={onFinished} onDelete={onDelete} />
+        ) : (
+          children
+        )}
+      </section>
+    </>
   );
 }
 
@@ -74,7 +70,6 @@ function Found({ project, search, onFinished, onDelete }: Omit<Props, "children"
   return (
     <RecordingList
       recordings={recordings}
-      chosen={undefined}
       emptyText={t("nothingFound")}
       onShowMore={hasMore ? showMore : undefined}
       onDelete={onDelete}

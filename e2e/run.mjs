@@ -21,17 +21,18 @@ manifest.commands = { _execute_action: { suggested_key: { default: "Alt+Shift+V"
 writeFileSync("test-results/dist/manifest.json", JSON.stringify(manifest));
 
 run("docker", ["build", "-q", "-t", "voice-extension-e2e", "e2e"]);
-const scenario = (name) =>
+const scenario = ([name, ...args]) =>
   new Promise((done) => {
-    const args = [
+    const command = [
       "run", "--rm", "--init", "--shm-size=1g", "--network", network,
       "-v", `${resolve("e2e")}/${name}:/e2e/${name}:ro`,
       "-v", `${resolve("e2e")}/browser.mjs:/e2e/browser.mjs:ro`,
       "-v", `${resolve("test-results")}:/results`,
-      "voice-extension-e2e", name,
+      "voice-extension-e2e", name, ...args,
     ];
-    spawn("docker", args, { stdio: "inherit" }).on("exit", done);
+    spawn("docker", command, { stdio: "inherit" }).on("exit", done);
   });
 
-const codes = await Promise.all(["behaviour.mjs", "people.mjs", "layout.mjs"].map(scenario));
+const scenarios = [["behaviour.mjs"], ["people.mjs"], ["layout.mjs", "panel"], ["layout.mjs", "tab"]];
+const codes = await Promise.all(scenarios.map(scenario));
 process.exitCode = codes.every((code) => code === 0) ? 0 : 1;

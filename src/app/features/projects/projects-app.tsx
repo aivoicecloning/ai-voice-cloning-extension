@@ -28,8 +28,8 @@ export function ProjectsApp({ draft, onLocale }: Props) {
 
   return (
     <div className="flex h-dvh flex-col">
-      {/* Everything scrolls here. Its height is known to the projects on a wide screen: they take all of it. */}
-      <div className="@container-size relative min-h-0 flex-1 scroll-pt-20 overflow-y-auto motion-safe:scroll-smooth">
+      {/* Everything scrolls here, above the button of a narrow window. */}
+      <div className="relative min-h-0 flex-1 scroll-pt-20 overflow-y-auto motion-safe:scroll-smooth">
         <Header tokensRef={setTokens} onLocale={onLocale} />
         <main className="mx-auto w-full max-w-6xl px-3 py-2 lg:px-6 lg:py-4">
           {!projects && error !== undefined && (

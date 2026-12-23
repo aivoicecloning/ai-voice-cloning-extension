@@ -41,6 +41,8 @@ export const api = {
   addText: (projectId: string, text: string) => request<TextKey>("POST", `projects/${projectId}/texts`, { text }),
   changeSavedText: (projectId: string, id: string, text: string) =>
     request<TextKey>("PUT", `projects/${projectId}/texts/${id}`, { text }),
+  renameSavedText: (projectId: string, id: string, name: string) =>
+    request<TextKey>("PUT", `projects/${projectId}/texts/${id}/name`, { name }),
   deleteSavedText: (projectId: string, id: string) => request<null>("DELETE", `projects/${projectId}/texts/${id}`),
   mergeSavedTexts: (projectId: string, textIds: string[]) =>
     request<TextKey>("POST", `projects/${projectId}/texts/merge`, { textIds }),

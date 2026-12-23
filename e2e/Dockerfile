@@ -5,4 +5,4 @@ RUN apk add --no-cache chromium xvfb xdotool openbox imagemagick postgresql-clie
 WORKDIR /e2e
 RUN npm init -y > /dev/null && npm pkg set type=module && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm i playwright-core@1.66.1
 ENV DISPLAY=:99
-ENTRYPOINT ["sh", "-c", "Xvfb :99 -screen 0 1400x900x24 >/dev/null 2>&1 & sleep 1; openbox >/dev/null 2>&1 & exec timeout 180 node /e2e/$0"]
+ENTRYPOINT ["sh", "-c", "Xvfb :99 -screen 0 1400x900x24 >/dev/null 2>&1 & sleep 1; openbox >/dev/null 2>&1 & exec timeout 180 node /e2e/$0 $1"]

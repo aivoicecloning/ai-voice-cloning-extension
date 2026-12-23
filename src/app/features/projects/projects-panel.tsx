@@ -1,11 +1,13 @@
 import { useTranslations } from "use-intl";
 import { Icon } from "@/components/icons";
-import { field, iconButton } from "@/components/styles";
+import { field, iconButton, primaryButton } from "@/components/styles";
 import type { Project, SavedText } from "@/lib/api";
 import { useErrorText } from "@/lib/use-error-text";
 import { ProjectMenu } from "./project-menu";
+import { RowActions } from "./row-actions";
 import { SelectionToolbar } from "./selection-toolbar";
 import { TextItem } from "./text-item";
+import { titleOf } from "./title-of";
 
 type Props = {
   projects: Project[];
@@ -22,8 +24,10 @@ type Props = {
   onSearch: (search: string) => void;
   onExpand: (projectId: string) => void;
   /** Without a text opens the editor for a new one. */
-  onOpen: (projectId: string, text?: SavedText, recordingId?: string) => void;
+  onOpen: (projectId: string, text?: SavedText) => void;
   onToggleText: (projectId: string, textId: string) => void;
+  onRenameText: (projectId: string, text: SavedText) => void;
+  onDeleteText: (projectId: string, text: SavedText) => void;
   onSelectAll: (isSelected: boolean) => void;
   onMerge: () => void;
   onDeleteSelected: () => void;
@@ -33,8 +37,8 @@ type Props = {
 };
 
 /**
- * Projects, their texts and the recordings of every text. The side panel and other narrow windows choose the project in
- * a menu and show only its texts.
+ * Projects and their texts. On a wide screen it is as tall as the studio next to it, and the list is scrolled inside. The
+ * side panel and other narrow windows choose the project in a menu and show only its texts.
  */
 export function ProjectsPanel(props: Props) {
   const { projects, current, texts, selected, search, error, isBusy } = props;
@@ -47,14 +51,15 @@ export function ProjectsPanel(props: Props) {
   const found = projects
     .map((project) => {
       const all = texts[project.id] ?? [];
-      return { project, texts: isMatch(project.name) ? all : all.filter(({ text }) => isMatch(text)) };
+      const own = all.filter((text) => isMatch(titleOf(text)) || isMatch(text.text));
+      return { project, texts: isMatch(project.name) ? all : own };
     })
     .filter(({ project, texts }) => isMatch(project.name) || texts.length > 0);
 
   return (
     <nav
       aria-label={t("title")}
-      className="flex min-w-0 flex-col gap-2 lg:sticky lg:top-20.25 lg:h-[calc(100cqh-6.0625rem)] lg:self-start lg:rounded-2xl lg:border lg:border-line lg:bg-surface lg:p-3"
+      className="flex min-w-0 flex-col gap-2 lg:row-span-2 lg:gap-3 lg:rounded-2xl lg:border lg:border-line lg:bg-surface lg:p-3 lg:contain-size"
     >
       <div className="flex lg:hidden">
         <ProjectMenu
@@ -66,54 +71,34 @@ export function ProjectsPanel(props: Props) {
           onDelete={props.onDeleteProject}
         />
       </div>
-      <div className="hidden gap-1 lg:flex">
-        <label className="relative min-w-0 flex-1">
-          <Icon name="search" className="absolute start-3 top-3 size-5 text-muted" />
-          <input
-            type="search"
-            value={search}
-            onChange={(event) => props.onSearch(event.target.value)}
-            aria-label={t("search")}
-            placeholder={t("search")}
-            className={`${field} ps-10`}
-          />
-        </label>
-        <button
-          type="button"
-          onClick={props.onCreateProject}
-          aria-label={t("create")}
-          title={t("create")}
-          className={`${iconButton} size-11 shrink-0`}
-        >
-          <Icon name="plus" />
-        </button>
-      </div>
-
-      {selected.length > 0 && (
-        <SelectionToolbar
-          count={selected.length}
-          total={ownCount}
-          isBusy={isBusy}
-          onSelectAll={props.onSelectAll}
-          onMerge={props.onMerge}
-          onDelete={props.onDeleteSelected}
+      <label className="relative hidden shrink-0 lg:block">
+        <Icon name="search" className="absolute start-3 top-3 size-5 text-muted" />
+        <input
+          type="search"
+          value={search}
+          onChange={(event) => props.onSearch(event.target.value)}
+          aria-label={t("search")}
+          placeholder={t("search")}
+          className={`${field} ps-10`}
         />
-      )}
+      </label>
+
       {error !== undefined && (
         <p role="alert" className="px-2 text-sm text-record">
           {errorText(error)}
         </p>
       )}
 
+      {/* The list cuts off what sticks out, so the frame of a focused button is drawn inside it. */}
       <ul
-        className={`min-h-0 space-y-1 overflow-y-auto [scrollbar-width:thin] max-lg:max-h-46 max-lg:rounded-xl max-lg:border max-lg:border-line max-lg:bg-surface max-lg:p-1 ${ownCount === 0 ? "max-lg:hidden" : ""}`}
+        className={`min-h-0 space-y-1 overflow-y-auto [&_button]:-outline-offset-2 [scrollbar-width:thin] max-lg:max-h-46 max-lg:rounded-xl max-lg:border max-lg:border-line max-lg:bg-surface max-lg:p-1 ${ownCount === 0 ? "max-lg:hidden" : ""}`}
       >
         {found.map(({ project, texts }) => {
           const isCurrent = project.id === current.id;
           const isExpanded = wanted !== "" || props.isExpanded(project.id);
           return (
             <li key={project.id} className={isCurrent ? undefined : "max-lg:hidden"}>
-              <div className="flex items-center rounded-xl transition-colors hover:bg-accent-soft has-aria-current:bg-accent-soft max-lg:hidden">
+              <div className="group/row flex items-center rounded-xl pe-1 transition-colors hover:bg-accent-soft has-aria-current:bg-accent-soft max-lg:hidden">
                 <button
                   type="button"
                   onClick={() => props.onOpen(project.id)}
@@ -122,27 +107,13 @@ export function ProjectsPanel(props: Props) {
                 >
                   {project.name}
                 </button>
-                {isCurrent && !project.isDefault && (
-                  <>
-                    <button
-                      type="button"
-                      onClick={() => props.onRenameProject(project)}
-                      aria-label={t("rename")}
-                      title={t("rename")}
-                      className={`${iconButton} size-8`}
-                    >
-                      <Icon name="edit" className="size-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => props.onDeleteProject(project)}
-                      aria-label={t("delete")}
-                      title={t("delete")}
-                      className={`${iconButton} size-8`}
-                    >
-                      <Icon name="trash" className="size-4" />
-                    </button>
-                  </>
+                {!project.isDefault && (
+                  <RowActions
+                    name={project.name}
+                    deleteLabel={t("delete")}
+                    onRename={() => props.onRenameProject(project)}
+                    onDelete={() => props.onDeleteProject(project)}
+                  />
                 )}
                 <button
                   type="button"
@@ -150,9 +121,9 @@ export function ProjectsPanel(props: Props) {
                   aria-expanded={isExpanded}
                   aria-label={t("showTexts", { name: project.name })}
                   title={t("showTexts", { name: project.name })}
-                  className={`${iconButton} size-10`}
+                  className={`${iconButton} size-9`}
                 >
-                  <Icon name="triangle" className={`size-4 transition-transform ${isExpanded ? "rotate-180" : ""}`} />
+                  <Icon name="triangle" className={`size-4 transition-transform ${isExpanded ? "" : "rotate-180"}`} />
                 </button>
               </div>
               {(isExpanded || isCurrent) && (
@@ -165,7 +136,9 @@ export function ProjectsPanel(props: Props) {
                         isOpened={text.id === props.openedTextId}
                         isSelected={selected.some(({ id }) => id === text.id)}
                         onToggle={() => props.onToggleText(project.id, text.id)}
-                        onOpen={(recordingId) => props.onOpen(project.id, text, recordingId)}
+                        onOpen={() => props.onOpen(project.id, text)}
+                        onRename={() => props.onRenameText(project.id, text)}
+                        onDelete={() => props.onDeleteText(project.id, text)}
                       />
                     ))}
                   </ul>
@@ -186,6 +159,21 @@ export function ProjectsPanel(props: Props) {
         })}
       </ul>
       {found.length === 0 && <p className="px-2 text-[15px] text-muted">{t("nothingFound")}</p>}
+
+      {selected.length > 0 ? (
+        <SelectionToolbar
+          count={selected.length}
+          total={ownCount}
+          isBusy={isBusy}
+          onSelectAll={props.onSelectAll}
+          onMerge={props.onMerge}
+          onDelete={props.onDeleteSelected}
+        />
+      ) : (
+        <button type="button" onClick={props.onCreateProject} className={`${primaryButton} shrink-0 max-lg:hidden`}>
+          {t("create")}
+        </button>
+      )}
     </nav>
   );
 }
