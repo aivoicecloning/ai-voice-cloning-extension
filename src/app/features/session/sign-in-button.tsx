@@ -1,0 +1,43 @@
+import { useState } from "react";
+import { useTranslations } from "use-intl";
+import { secondaryButton } from "@/components/styles";
+import { useErrorText } from "@/lib/use-error-text";
+import { useSession } from "./session";
+
+export function SignInButton() {
+  const t = useTranslations("extension");
+  const errorText = useErrorText();
+  const { signIn } = useSession();
+  const [isWaiting, setIsWaiting] = useState(false);
+  const [error, setError] = useState<unknown>();
+
+  async function start() {
+    setIsWaiting(true);
+    setError(undefined);
+    try {
+      await signIn();
+    } catch (reason) {
+      setError(reason);
+    }
+    setIsWaiting(false);
+  }
+
+  return (
+    <div className="grid gap-2">
+      <button type="button" onClick={start} disabled={isWaiting} className={secondaryButton}>
+        <svg viewBox="0 0 24 24" className="size-5 shrink-0" aria-hidden>
+          <path fill="#4285f4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h5.9a5 5 0 0 1-2.2 3.3v2.8h3.6c2.1-2 3.3-4.8 3.3-8.1Z" />
+          <path fill="#34a853" d="M12 23c3 0 5.5-1 7.3-2.6l-3.6-2.8a6.6 6.6 0 0 1-9.9-3.5H2.2v2.9A11 11 0 0 0 12 23Z" />
+          <path fill="#fbbc05" d="M5.8 14.1a6.6 6.6 0 0 1 0-4.2V7H2.2a11 11 0 0 0 0 9.9l3.6-2.8Z" />
+          <path fill="#ea4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.6l3.2-3.1A11 11 0 0 0 2.2 7l3.6 2.9A6.6 6.6 0 0 1 12 5.4Z" />
+        </svg>
+        {t("signIn")}
+      </button>
+      {error !== undefined && (
+        <p role="alert" className="text-sm text-record">
+          {errorText(error)}
+        </p>
+      )}
+    </div>
+  );
+}

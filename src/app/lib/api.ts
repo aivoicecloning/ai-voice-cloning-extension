@@ -1,0 +1,60 @@
+import type { NewRecording, NewVoice, Project, Recording, SavedText, Session, Voice, VoiceOrder } from "@/shared/api-types";
+import { toBase64 } from "@/shared/base64";
+import { withFullNames } from "@/shared/projects";
+import type { ApiCall } from "@/shared/protocol";
+import { ask } from "./worker";
+
+export * from "@/shared/api-types";
+export { ApiError } from "@/shared/protocol";
+
+const request = <T>(method: ApiCall["method"], path: string, body?: object, file?: ApiCall["file"]) =>
+  ask<T>({ type: "api", method, path, body, file });
+
+/** Recordings of one text, or of a project. Those of a project can be searched by their words and voices. */
+export type RecordingFilter = { projectId: string; textId?: string | undefined; search?: string };
+
+type TextKey = Pick<SavedText, "id" | "text">;
+
+export const api = {
+  getSession: () => request<Session | null>("GET", "session"),
+  startSession: () => request<Session>("POST", "session"),
+  signIn: () => ask<Session>({ type: "sign-in" }),
+  signOut: () => request<null>("DELETE", "session"),
+  deleteAccount: () => request<null>("DELETE", "session/account"),
+
+  getLanguages: () => request<string[]>("GET", "languages"),
+  getVoices: () => request<Voice[]>("GET", "voices"),
+  createVoice: async ({ recording, ...voice }: NewVoice) =>
+    request<Voice>("POST", "voices", voice, {
+      name: recording.name,
+      type: recording.type,
+      base64: await toBase64(recording),
+    }),
+  deleteVoice: (id: string) => request<null>("DELETE", `voices/${id}`),
+  samplePath: (id: string) => `voices/${id}/sample`,
+
+  getProjects: async () => withFullNames(await request<Project[]>("GET", "projects")),
+  createProject: (name: string) => request<Project>("POST", "projects", { name }),
+  renameProject: (id: string, name: string) => request<Project>("PUT", `projects/${id}`, { name }),
+  deleteProject: (id: string) => request<null>("DELETE", `projects/${id}`),
+  getSavedTexts: (projectId: string) => request<SavedText[]>("GET", `projects/${projectId}/texts?all=true`),
+  addText: (projectId: string, text: string) => request<TextKey>("POST", `projects/${projectId}/texts`, { text }),
+  changeSavedText: (projectId: string, id: string, text: string) =>
+    request<TextKey>("PUT", `projects/${projectId}/texts/${id}`, { text }),
+  deleteSavedText: (projectId: string, id: string) => request<null>("DELETE", `projects/${projectId}/texts/${id}`),
+  mergeSavedTexts: (projectId: string, textIds: string[]) =>
+    request<TextKey>("POST", `projects/${projectId}/texts/merge`, { textIds }),
+  voiceSavedTexts: (projectId: string, order: VoiceOrder) =>
+    request<Recording[]>("POST", `projects/${projectId}/texts/voice`, { ...order, again: true }),
+
+  getRecordings: (take: number, { projectId, textId, search }: RecordingFilter) => {
+    const query = new URLSearchParams({ take: String(take) });
+    if (textId) query.set("textId", textId);
+    else query.set("projectId", projectId);
+    if (search) query.set("search", search);
+    return request<{ items: Recording[]; total: number }>("GET", `speech?${query}`);
+  },
+  createRecording: (recording: NewRecording) => request<Recording>("POST", "speech", recording),
+  deleteRecording: (id: string) => request<null>("DELETE", `speech/${id}`),
+  audioPath: (id: string) => `speech/${id}/audio`,
+};

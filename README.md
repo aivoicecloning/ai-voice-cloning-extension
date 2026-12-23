@@ -1,0 +1,65 @@
+# AI Voice Cloning: Chrome extension
+
+The whole service of [aivoicecloning.dev](https://aivoicecloning.dev) in a tab or in the side panel of Chrome, and a menu
+that sends selected text from any website to a project.
+
+## How it behaves
+
+- The icon opens the service in a tab, the second press closes it. A button in the header moves it to the side panel and
+  back; the icon then opens and closes what was chosen last.
+- Select a text, press the right button, choose **AI Voice Cloning** and a project. Nothing opens: a note on the page says
+  that the text is saved.
+- A project keeps texts, and every text keeps its recordings: it can be voiced many times. A tab shows all projects as a
+  tree, the side panel shows a menu of projects and the texts of the chosen one.
+- Texts that are ticked can be merged, deleted or voiced together. A merged text keeps the recordings of all its parts.
+  Nothing is voiced until the person presses the button.
+- The account is shared with the website: whoever has signed in there is signed in here.
+
+## Run
+
+```bash
+cp .env.example .env    # fill in the client identifier of Google
+pnpm install
+pnpm build
+```
+
+Open `chrome://extensions`, turn on the developer mode, press "Load unpacked" and choose the folder `dist`.
+
+Signing in needs `https://<extension id>.chromiumapp.org/` among the authorized redirect URIs of the Google client. The
+identifier of a local build is fixed by `EXTENSION_KEY`; the store gives its own, so its address has to be added too.
+
+## Structure
+
+| Folder | Contents |
+|---|---|
+| `src/background` | The worker: requests to the website, signing in, the menu, the tab and the panel |
+| `src/app` | The interface, one for the tab and the side panel |
+| `src/content` | `page.ts` shows notes on a web page, `site.ts` tells the worker about changes on our website |
+| `src/shared` | Messages between the parts, types, languages |
+| `messages` | Texts in 30 languages |
+
+```
+tab, side panel ──┐
+                  ├─► background worker ─► website
+content scripts ──┘
+```
+
+The parts never talk to each other or to the network directly; a lint rule forbids `fetch` in `app` and `content`.
+Content scripts may ask the worker for two things only, because a web page cannot be trusted.
+
+## Checks
+
+```bash
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm test:e2e   # needs Docker and a running service, see e2e/run.mjs
+```
+
+## Release
+
+`pnpm zip` packs `voice-cloning-extension-<version>.zip` for the Chrome Web Store.
+
+## Licence
+
+[AGPL-3.0](LICENSE)

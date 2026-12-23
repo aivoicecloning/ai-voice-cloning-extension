@@ -1,0 +1,59 @@
+export type Session = {
+  isGuest: boolean;
+  email: string | null;
+  displayName: string | null;
+  balance: number;
+  maxCharacters: number;
+};
+
+export type Voice = { id: string; name: string; language: string; isPreset: boolean };
+
+export type NewVoice = {
+  name: string;
+  language: string;
+  recording: File;
+  transcript: string;
+  consentConfirmed: boolean;
+};
+
+export type Project = { id: string; name: string; isDefault: boolean };
+
+export type RecordingStatus = "queued" | "running" | "completed" | "failed";
+
+/** A text of a project. It can be voiced many times. */
+export type SavedText = {
+  id: string;
+  text: string;
+  createdAt: string;
+  /** The oldest goes first. */
+  recordings: { id: string; voiceName: string; language: string; status: RecordingStatus }[];
+};
+
+/** How to voice several saved texts at once. Those that already have recordings get one more. */
+export type VoiceOrder = { textIds: string[]; voiceId: string; language: string | null; allowExternal: boolean };
+
+export type Recording = {
+  id: string;
+  projectId: string;
+  textId: string;
+  voiceName: string;
+  text: string;
+  translatedText: string | null;
+  language: string;
+  status: RecordingStatus;
+  cost: number;
+  usedFallback: boolean;
+  errorCode: string | null;
+  createdAt: string;
+};
+
+export type NewRecording = {
+  voiceId: string;
+  text: string;
+  language: string | null;
+  allowExternal: boolean;
+  /** The default project when missing. */
+  projectId: string | undefined;
+  /** The saved text to voice, which gets the new words. When missing, a text with the same words is found or added. */
+  textId: string | undefined;
+};
