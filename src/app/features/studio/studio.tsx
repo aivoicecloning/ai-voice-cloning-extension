@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useConfirm } from "@/components/confirm";
 import { card, field, primaryButton } from "@/components/styles";
+import { usePaywall } from "@/features/pricing/paywall-provider";
 import { useSession } from "@/features/session/session";
 import { SignInDialog } from "@/features/session/sign-in-dialog";
 import { api, type NewRecording, type Recording, type SavedText, type Voice, type VoiceOrder } from "@/lib/api";
@@ -15,7 +16,7 @@ import { NewVoiceDialog } from "./new-voice-dialog";
 import { RecordingList } from "./recording-list";
 import { RecordingSearch } from "./recording-search";
 import { SoundWave } from "./sound-wave";
-import { StudioError } from "./studio-error";
+import { isOutOfTokens, StudioError } from "./studio-error";
 import { TextPanel } from "./text-panel";
 import { TokenBadge } from "./token-badge";
 import { isActive, useRecordings } from "./use-recordings";
@@ -69,6 +70,7 @@ export function Studio({ draft, onChange, project, onOrdered, slots }: Props) {
   const tProjects = useTranslations("projects");
   const tErrors = useTranslations("errors");
   const [confirm, confirmDialog] = useConfirm();
+  const openPaywall = usePaywall();
   const { nameOf, sort } = useLanguageNames();
   const { session, account, isSignedIn, allowExternal, refresh } = useSession();
 
@@ -113,6 +115,7 @@ export function Studio({ draft, onChange, project, onOrdered, slots }: Props) {
       await action();
     } catch (reason) {
       setError(reason);
+      if (isOutOfTokens(reason)) openPaywall();
     }
   }
 

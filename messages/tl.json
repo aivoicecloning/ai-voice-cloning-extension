@@ -110,6 +110,23 @@
     "save": "I-save ang boses",
     "saving": "Sine-save…"
   },
+  "pricing": {
+    "buy": "Bumili",
+    "bestValue": "Pinakasulit",
+    "once": "Isang beses lang magbabayad. Hindi nag-e-expire ang mga token.",
+    "tokens": "{tokens, number} token",
+    "perThousand": "{price} kada 1,000 character",
+    "packages": {
+      "start": "Panimula",
+      "creator": "Creator",
+      "studio": "Studio"
+    },
+    "email": "Email para sa resibo",
+    "checking": "Sinusuri ang bayad…",
+    "late": "Pinoproseso pa ang bayad. Kusang lalabas ang mga token sa account mo.",
+    "unpaid": "Hindi natapos ang pagbabayad.",
+    "paid": "Tapos na, nasa account mo na ang mga token."
+  },
   "errors": {
     "unknown": "May nangyaring mali. Pakisubukan ulit.",
     "network": "Walang koneksiyon sa server. Tingnan ang internet at subukan ulit.",
@@ -135,7 +152,8 @@
     "voice_unavailable": "Nabura na ang boses na ito.",
     "external_required": "Hindi nagawa ng mga server namin ang recording. Payagan ang pagproseso ng partner na serbisyo at subukan ulit.",
     "project_limit_reached": "Naabot na ang limitasyon ng mga proyekto. Magbura ng isa para makapagdagdag.",
-    "text_count_invalid": "Masyadong maraming teksto nang sabay-sabay. Bawasan ang napili."
+    "text_count_invalid": "Masyadong maraming teksto nang sabay-sabay. Bawasan ang napili.",
+    "email_invalid": "Maglagay ng tamang email address."
   },
   "projects": {
     "title": "Mga proyekto",

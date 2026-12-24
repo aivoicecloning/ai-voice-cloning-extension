@@ -49,6 +49,11 @@ export type Recording = {
   createdAt: string;
 };
 
+export type TokenPackage = { id: string; tokens: number; price: number; currency: string };
+
+/** "refused" means that the last attempt to pay has failed. */
+export type Order = { state: "pending" | "paid" | "refused"; tokens: number };
+
 export type NewRecording = {
   voiceId: string;
   text: string;

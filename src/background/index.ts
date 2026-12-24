@@ -2,6 +2,7 @@ import { ApiError, type AppRequest, type ContentRequest, type Reply, type StartS
 import { callApi, loadFile } from "./api";
 import { signIn } from "./auth";
 import { rebuildMenu, refreshProjects } from "./menu";
+import { buy, onPaymentReturn, onTabClose } from "./payment";
 import { onMenuClick, sendToNewProject } from "./send-text";
 import { getDraft, getLocale, saveDraft, saveSettings } from "./settings";
 import { applyView, notifyApp, onIconClick, switchView } from "./view";
@@ -21,6 +22,7 @@ chrome.runtime.onInstalled.addListener(setUp);
 chrome.runtime.onStartup.addListener(setUp);
 chrome.action.onClicked.addListener((tab) => void onIconClick(tab.windowId));
 chrome.contextMenus.onClicked.addListener((info, tab) => void onMenuClick(info, tab));
+chrome.tabs.onRemoved.addListener((tabId) => void onTabClose(tabId));
 
 chrome.runtime.onMessage.addListener((message: AppRequest | ContentRequest, sender, respond) => {
   const isApp = sender.origin === location.origin;
@@ -61,6 +63,8 @@ async function handleApp(request: AppRequest): Promise<unknown> {
       return rebuildMenu();
     case "allow-microphone":
       return chrome.tabs.create({ url: "microphone.html" }).then(() => null);
+    case "buy":
+      return buy(request);
   }
 }
 
@@ -69,6 +73,8 @@ async function handleContent(request: ContentRequest, sender: Sender): Promise<u
     case "site-changed":
       await refreshQuietly();
       return notifyApp({ type: "changed" });
+    case "payment-returned":
+      return onPaymentReturn(sender.tab!.id!, request.isUnpaid);
     case "send-to-new-project":
       return sendToNewProject(sender.tab!.id!, request.name, request.text);
   }

@@ -1,4 +1,15 @@
-import type { NewRecording, NewVoice, Project, Recording, SavedText, Session, Voice, VoiceOrder } from "@/shared/api-types";
+import type {
+  NewRecording,
+  NewVoice,
+  Order,
+  Project,
+  Recording,
+  SavedText,
+  Session,
+  TokenPackage,
+  Voice,
+  VoiceOrder,
+} from "@/shared/api-types";
 import { toBase64 } from "@/shared/base64";
 import { withFullNames } from "@/shared/projects";
 import type { ApiCall } from "@/shared/protocol";
@@ -59,4 +70,7 @@ export const api = {
   createRecording: (recording: NewRecording) => request<Recording>("POST", "speech", recording),
   deleteRecording: (id: string) => request<null>("DELETE", `speech/${id}`),
   audioPath: (id: string) => `speech/${id}/audio`,
+
+  getPackages: () => request<TokenPackage[]>("GET", "billing/packages"),
+  getOrder: (id: string) => request<Order>("GET", `billing/orders/${id}`),
 };

@@ -110,6 +110,23 @@
     "save": "Lagre stemmen",
     "saving": "Lagrer…"
   },
+  "pricing": {
+    "buy": "Kjøp",
+    "bestValue": "Beste pris",
+    "once": "Betal én gang. Tokens utløper ikke.",
+    "tokens": "{tokens, number} tokens",
+    "perThousand": "{price} per 1000 tegn",
+    "packages": {
+      "start": "Start",
+      "creator": "Skaper",
+      "studio": "Studio"
+    },
+    "email": "E-post til kvitteringen",
+    "checking": "Sjekker betalingen…",
+    "late": "Betalingen behandles fortsatt. Tokens kommer automatisk inn på kontoen din.",
+    "unpaid": "Betalingen ble ikke fullført.",
+    "paid": "Ferdig, tokens er på kontoen din."
+  },
   "errors": {
     "unknown": "Noe gikk galt. Prøv igjen.",
     "network": "Ingen forbindelse med serveren. Sjekk internett og prøv igjen.",
@@ -135,7 +152,8 @@
     "voice_unavailable": "Denne stemmen er slettet.",
     "external_required": "Våre egne servere kunne ikke lage opptaket. Tillat behandling hos en partnertjeneste og prøv igjen.",
     "project_limit_reached": "Du har nådd grensen for antall prosjekter. Slett et for å legge til et nytt.",
-    "text_count_invalid": "For mange tekster på én gang. Velg færre."
+    "text_count_invalid": "For mange tekster på én gang. Velg færre.",
+    "email_invalid": "Skriv inn en gyldig e-postadresse."
   },
   "projects": {
     "title": "Prosjekter",

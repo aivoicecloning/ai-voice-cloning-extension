@@ -110,6 +110,23 @@
     "save": "Spara rösten",
     "saving": "Sparar…"
   },
+  "pricing": {
+    "buy": "Köp",
+    "bestValue": "Bästa pris",
+    "once": "Betala en gång. Tokens går inte ut.",
+    "tokens": "{tokens, number} tokens",
+    "perThousand": "{price} per 1 000 tecken",
+    "packages": {
+      "start": "Start",
+      "creator": "Kreatör",
+      "studio": "Studio"
+    },
+    "email": "E-post för kvittot",
+    "checking": "Kontrollerar betalningen…",
+    "late": "Betalningen behandlas fortfarande. Dina tokens dyker upp på kontot av sig själva.",
+    "unpaid": "Betalningen slutfördes inte.",
+    "paid": "Klart, dina tokens finns på kontot."
+  },
   "errors": {
     "unknown": "Något gick fel. Försök igen.",
     "network": "Ingen anslutning till servern. Kontrollera internet och försök igen.",
@@ -135,7 +152,8 @@
     "voice_unavailable": "Den här rösten har raderats.",
     "external_required": "Våra egna servrar kunde inte göra inspelningen. Tillåt behandling hos en partnertjänst och försök igen.",
     "project_limit_reached": "Du har nått gränsen för antal projekt. Radera ett för att lägga till ett nytt.",
-    "text_count_invalid": "För många texter på en gång. Välj färre."
+    "text_count_invalid": "För många texter på en gång. Välj färre.",
+    "email_invalid": "Ange en giltig e-postadress."
   },
   "projects": {
     "title": "Projekt",

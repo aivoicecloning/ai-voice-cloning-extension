@@ -11,6 +11,12 @@ async function findTabs(): Promise<number[]> {
   return contexts.filter(({ documentUrl }) => documentUrl?.includes(TAB_PAGE)).map(({ tabId }) => tabId);
 }
 
+export async function isAppOpen(): Promise<boolean> {
+  const { TAB, SIDE_PANEL } = chrome.runtime.ContextType;
+  const contexts = await chrome.runtime.getContexts({ contextTypes: [TAB, SIDE_PANEL] });
+  return contexts.some(({ documentUrl }) => /\/(tab|panel)\.html/.test(documentUrl ?? ""));
+}
+
 /** In the panel mode Chrome opens and closes the panel by itself, and `onIconClick` is not called. */
 export async function applyView() {
   await chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: (await getView()) === "panel" });

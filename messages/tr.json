@@ -110,6 +110,23 @@
     "save": "Sesi kaydet",
     "saving": "Kaydediliyor…"
   },
+  "pricing": {
+    "buy": "Satın al",
+    "bestValue": "En avantajlı",
+    "once": "Bir kez ödeyin. Tokenların süresi dolmaz.",
+    "tokens": "{tokens, number} token",
+    "perThousand": "1.000 karakter için {price}",
+    "packages": {
+      "start": "Başlangıç",
+      "creator": "Üretici",
+      "studio": "Stüdyo"
+    },
+    "email": "Makbuz için e-posta",
+    "checking": "Ödeme kontrol ediliyor…",
+    "late": "Ödeme hâlâ işleniyor. Tokenlar hesabınıza kendiliğinden eklenecek.",
+    "unpaid": "Ödeme tamamlanmadı.",
+    "paid": "Tamam, tokenlar hesabınızda."
+  },
   "errors": {
     "unknown": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
     "network": "Sunucuya bağlanılamıyor. İnternetinizi kontrol edip tekrar deneyin.",
@@ -135,7 +152,8 @@
     "voice_unavailable": "Bu ses silindi.",
     "external_required": "Kendi sunucularımız kaydı yapamadı. İş ortağı bir hizmetin işlemesine izin verip tekrar deneyin.",
     "project_limit_reached": "Proje sınırına ulaştınız. Yeni bir proje eklemek için birini silin.",
-    "text_count_invalid": "Bir seferde çok fazla metin var. Daha azını seçin."
+    "text_count_invalid": "Bir seferde çok fazla metin var. Daha azını seçin.",
+    "email_invalid": "Geçerli bir e-posta adresi girin."
   },
   "projects": {
     "title": "Projeler",

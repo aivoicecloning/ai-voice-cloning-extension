@@ -110,6 +110,23 @@
     "save": "Lưu giọng nói",
     "saving": "Đang lưu…"
   },
+  "pricing": {
+    "buy": "Mua",
+    "bestValue": "Lợi nhất",
+    "once": "Trả một lần. Token không hết hạn.",
+    "tokens": "{tokens, number} token",
+    "perThousand": "{price} cho mỗi 1.000 ký tự",
+    "packages": {
+      "start": "Khởi đầu",
+      "creator": "Sáng tạo",
+      "studio": "Studio"
+    },
+    "email": "Email nhận biên lai",
+    "checking": "Đang kiểm tra thanh toán…",
+    "late": "Khoản thanh toán vẫn đang được xử lý. Token sẽ tự xuất hiện trong tài khoản của bạn.",
+    "unpaid": "Thanh toán chưa hoàn tất.",
+    "paid": "Xong, token đã có trong tài khoản của bạn."
+  },
   "errors": {
     "unknown": "Đã xảy ra lỗi. Vui lòng thử lại.",
     "network": "Không kết nối được với máy chủ. Hãy kiểm tra mạng và thử lại.",
@@ -135,7 +152,8 @@
     "voice_unavailable": "Giọng nói này đã bị xóa.",
     "external_required": "Máy chủ của chúng tôi không tạo được bản ghi. Hãy cho phép dịch vụ đối tác xử lý và thử lại.",
     "project_limit_reached": "Đã đạt giới hạn số dự án. Hãy xóa một dự án để thêm dự án khác.",
-    "text_count_invalid": "Quá nhiều văn bản cùng lúc. Hãy chọn ít hơn."
+    "text_count_invalid": "Quá nhiều văn bản cùng lúc. Hãy chọn ít hơn.",
+    "email_invalid": "Hãy nhập đúng địa chỉ email."
   },
   "projects": {
     "title": "Dự án",

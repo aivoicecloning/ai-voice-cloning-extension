@@ -110,6 +110,23 @@
     "save": "Hifadhi sauti",
     "saving": "Inahifadhi…"
   },
+  "pricing": {
+    "buy": "Nunua",
+    "bestValue": "Nafuu zaidi",
+    "once": "Lipa mara moja. Tokeni haziishi muda.",
+    "tokens": "Tokeni {tokens, number}",
+    "perThousand": "{price} kwa kila herufi 1,000",
+    "packages": {
+      "start": "Mwanzo",
+      "creator": "Mbunifu",
+      "studio": "Studio"
+    },
+    "email": "Barua pepe ya risiti",
+    "checking": "Tunakagua malipo…",
+    "late": "Malipo bado yanashughulikiwa. Tokeni zitaonekana zenyewe kwenye akaunti yako.",
+    "unpaid": "Malipo hayakukamilika.",
+    "paid": "Tayari, tokeni ziko kwenye akaunti yako."
+  },
   "errors": {
     "unknown": "Hitilafu imetokea. Tafadhali jaribu tena.",
     "network": "Hakuna muunganisho na seva. Angalia intaneti yako na ujaribu tena.",
@@ -135,7 +152,8 @@
     "voice_unavailable": "Sauti hii imefutwa.",
     "external_required": "Seva zetu hazikuweza kutengeneza rekodi. Ruhusu huduma mshirika ifanye kazi na ujaribu tena.",
     "project_limit_reached": "Umefikia kikomo cha miradi. Futa mmoja ili kuongeza mwingine.",
-    "text_count_invalid": "Maandishi ni mengi mno kwa mara moja. Chagua machache."
+    "text_count_invalid": "Maandishi ni mengi mno kwa mara moja. Chagua machache.",
+    "email_invalid": "Weka anwani sahihi ya barua pepe."
   },
   "projects": {
     "title": "Miradi",

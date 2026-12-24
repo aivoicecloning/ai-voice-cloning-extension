@@ -1,14 +1,15 @@
 import { useState } from "react";
-import { useLocale, useTranslations } from "use-intl";
+import { useTranslations } from "use-intl";
 import { useConfirm } from "@/components/confirm";
 import { Dropdown } from "@/components/dropdown";
 import { Icon } from "@/components/icons";
 import { field } from "@/components/styles";
 import { useErrorText } from "@/lib/use-error-text";
-import { FREE_LIMITS, SITE_URL } from "@/shared/config";
+import { FREE_LIMITS } from "@/shared/config";
 import { view } from "@/lib/view";
-import { sitePath, type Locale } from "@/shared/locales";
+import type { Locale } from "@/shared/locales";
 import { LanguageSelect } from "../language-select";
+import { usePaywall } from "../pricing/paywall-provider";
 import { ExternalConsent } from "./external-consent";
 import { useSession } from "./session";
 import { SignInButton } from "./sign-in-button";
@@ -18,7 +19,7 @@ const item = "rounded-lg px-2 py-2 text-start transition-colors hover:bg-accent-
 export function AccountMenu({ onLocale }: { onLocale: (locale: Locale) => void }) {
   const t = useTranslations("account");
   const tNav = useTranslations("nav");
-  const locale = useLocale();
+  const openPaywall = usePaywall();
   const errorText = useErrorText();
   const { session, isSignedIn, signOut, deleteAccount } = useSession();
   const [confirm, confirmDialog] = useConfirm();
@@ -50,9 +51,9 @@ export function AccountMenu({ onLocale }: { onLocale: (locale: Locale) => void }
           {isSignedIn && <ExternalConsent />}
           {session && (
             <div className="-mx-2 flex flex-col border-t border-line pt-3 text-[15px]">
-              <a href={SITE_URL + sitePath(locale, "/pricing")} target="_blank" className={item}>
+              <button type="button" data-closes onClick={openPaywall} className={item}>
                 {t("buy")}
-              </a>
+              </button>
               {isSignedIn && (
                 <button type="button" onClick={() => void signOut().catch(setError)} className={item}>
                   {t("signOut")}

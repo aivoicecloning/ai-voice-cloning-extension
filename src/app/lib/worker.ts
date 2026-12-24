@@ -7,9 +7,11 @@ export async function ask<T>(request: AppRequest): Promise<T> {
   return reply.data as T;
 }
 
-export function onAppEvent(type: AppEvent["type"], listener: () => void): () => void {
+type EventOf<T extends AppEvent["type"]> = Extract<AppEvent, { type: T }>;
+
+export function onAppEvent<T extends AppEvent["type"]>(type: T, listener: (event: EventOf<T>) => void): () => void {
   const onMessage = (event: AppEvent) => {
-    if (event.type === type) listener();
+    if (event.type === type) listener(event as EventOf<T>);
   };
   chrome.runtime.onMessage.addListener(onMessage);
   return () => chrome.runtime.onMessage.removeListener(onMessage);

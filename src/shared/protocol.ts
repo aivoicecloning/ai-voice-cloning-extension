@@ -1,3 +1,5 @@
+import type { Locale } from "./locales";
+
 /** Everything the parts of the extension say to each other. Only the background worker talks to the website. */
 
 export type View = "tab" | "panel";
@@ -25,6 +27,14 @@ export type Draft = {
 
 export type StartState = { locale: string; draft: Draft | null };
 
+export type Purchase = {
+  packageId: string;
+  /** Only for accounts without an email address. */
+  email: string | undefined;
+  locale: Locale;
+  windowId: number;
+};
+
 /** From the tab and the side panel to the worker. */
 export type AppRequest =
   | ApiCall
@@ -34,15 +44,23 @@ export type AppRequest =
   | { type: "save-draft"; draft: Draft }
   | { type: "save-locale"; locale: string }
   | { type: "switch-view"; to: View; windowId: number }
-  | { type: "allow-microphone" };
+  | { type: "allow-microphone" }
+  | ({ type: "buy" } & Purchase);
 
 /** From content scripts to the worker. A web page cannot be trusted, so they may ask for very little. */
-export type ContentRequest = { type: "site-changed" } | { type: "send-to-new-project"; name: string; text: string };
+export type ContentRequest =
+  | { type: "site-changed" }
+  | { type: "payment-returned"; isUnpaid: boolean }
+  | { type: "send-to-new-project"; name: string; text: string };
 
 export type Reply = { ok: true; data: unknown } | { ok: false; code: string };
 
 /** From the worker to the tab and the side panel. */
-export type AppEvent = { type: "changed" } | { type: "close-panel" };
+export type AppEvent =
+  | { type: "changed" }
+  | { type: "close-panel" }
+  /** The payment page is closed. It is not known yet whether the order is paid. */
+  | { type: "payment-left"; orderId: string; isUnpaid: boolean };
 
 export type NameForm = { title: string; label: string; placeholder: string; create: string; cancel: string };
 

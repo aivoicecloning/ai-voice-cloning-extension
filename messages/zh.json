@@ -110,6 +110,23 @@
     "save": "保存声音",
     "saving": "正在保存…"
   },
+  "pricing": {
+    "buy": "购买",
+    "bestValue": "最划算",
+    "once": "一次付款，代币不会过期。",
+    "tokens": "{tokens, number} 个代币",
+    "perThousand": "每 1,000 个字符 {price}",
+    "packages": {
+      "start": "入门",
+      "creator": "创作者",
+      "studio": "工作室"
+    },
+    "email": "接收收据的邮箱",
+    "checking": "正在确认付款…",
+    "late": "付款仍在处理中，代币会自动存入你的账户。",
+    "unpaid": "付款未完成。",
+    "paid": "完成，代币已存入你的账户。"
+  },
   "errors": {
     "unknown": "出了点问题，请重试。",
     "network": "无法连接服务器。请检查网络后重试。",
@@ -135,7 +152,8 @@
     "voice_unavailable": "这个声音已被删除。",
     "external_required": "我们的服务器未能生成录音。请允许合作服务处理后重试。",
     "project_limit_reached": "项目数量已达上限。请先删除一个再添加。",
-    "text_count_invalid": "一次处理的文本太多。请少选一些。"
+    "text_count_invalid": "一次处理的文本太多。请少选一些。",
+    "email_invalid": "请输入正确的邮箱地址。"
   },
   "projects": {
     "title": "项目",

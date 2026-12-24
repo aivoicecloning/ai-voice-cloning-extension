@@ -110,6 +110,23 @@
     "save": "Guardar la voz",
     "saving": "Guardando…"
   },
+  "pricing": {
+    "buy": "Comprar",
+    "bestValue": "Mejor precio",
+    "once": "Paga una sola vez. Los tokens no caducan.",
+    "tokens": "{tokens, number} tokens",
+    "perThousand": "{price} por 1000 caracteres",
+    "packages": {
+      "start": "Inicio",
+      "creator": "Creador",
+      "studio": "Estudio"
+    },
+    "email": "Correo para el recibo",
+    "checking": "Comprobando el pago…",
+    "late": "El pago aún se está procesando. Los tokens aparecerán solos en tu cuenta.",
+    "unpaid": "El pago no se ha completado.",
+    "paid": "Listo, los tokens están en tu cuenta."
+  },
   "errors": {
     "unknown": "Algo ha salido mal. Inténtalo de nuevo.",
     "network": "No hay conexión con el servidor. Comprueba internet e inténtalo de nuevo.",
@@ -135,7 +152,8 @@
     "voice_unavailable": "Esta voz se ha eliminado.",
     "external_required": "Nuestros servidores no pudieron hacer la grabación. Permite que la procese un servicio asociado e inténtalo de nuevo.",
     "project_limit_reached": "Has alcanzado el límite de proyectos. Elimina uno para añadir otro.",
-    "text_count_invalid": "Son demasiados textos a la vez. Selecciona menos."
+    "text_count_invalid": "Son demasiados textos a la vez. Selecciona menos.",
+    "email_invalid": "Introduce un correo electrónico válido."
   },
   "projects": {
     "title": "Proyectos",

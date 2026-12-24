@@ -110,6 +110,23 @@
     "save": "Enregistrer la voix",
     "saving": "Enregistrement…"
   },
+  "pricing": {
+    "buy": "Acheter",
+    "bestValue": "Le plus avantageux",
+    "once": "Payez une seule fois. Les jetons n’expirent pas.",
+    "tokens": "{tokens, number} jetons",
+    "perThousand": "{price} pour 1 000 caractères",
+    "packages": {
+      "start": "Départ",
+      "creator": "Créateur",
+      "studio": "Studio"
+    },
+    "email": "E-mail pour le reçu",
+    "checking": "Vérification du paiement…",
+    "late": "Le paiement est encore en cours de traitement. Les jetons apparaîtront automatiquement sur votre compte.",
+    "unpaid": "Le paiement n’a pas abouti.",
+    "paid": "C’est fait, les jetons sont sur votre compte."
+  },
   "errors": {
     "unknown": "Une erreur s’est produite. Veuillez réessayer.",
     "network": "Pas de connexion au serveur. Vérifiez votre accès à internet et réessayez.",
@@ -135,7 +152,8 @@
     "voice_unavailable": "Cette voix a été supprimée.",
     "external_required": "Nos serveurs n’ont pas pu faire l’enregistrement. Autorisez le traitement par un service partenaire et réessayez.",
     "project_limit_reached": "Vous avez atteint la limite de projets. Supprimez-en un pour en ajouter un autre.",
-    "text_count_invalid": "Trop de textes à la fois. Sélectionnez-en moins."
+    "text_count_invalid": "Trop de textes à la fois. Sélectionnez-en moins.",
+    "email_invalid": "Saisissez une adresse e-mail valide."
   },
   "projects": {
     "title": "Projets",

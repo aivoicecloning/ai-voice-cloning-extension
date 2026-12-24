@@ -1,5 +1,6 @@
 import { useTranslations } from "use-intl";
 import { Icon } from "@/components/icons";
+import { usePaywall } from "@/features/pricing/paywall-provider";
 import { useSession } from "@/features/session/session";
 import { FREE_LIMITS } from "@/shared/config";
 
@@ -11,6 +12,8 @@ type Props = {
 /** What the recording costs and how many tokens there are. */
 export function TokenBadge({ cost }: Props) {
   const t = useTranslations("studio");
+  const tAccount = useTranslations("account");
+  const openPaywall = usePaywall();
   const { session, isSignedIn, isLoaded } = useSession();
   if (!isLoaded) return null;
 
@@ -21,12 +24,15 @@ export function TokenBadge({ cost }: Props) {
       <span className={`max-lg:hidden ${isEnough ? "text-muted" : "text-record"}`}>
         {cost === undefined ? t("chooseVoice") : t("cost", { tokens: cost })}
       </span>
-      <span
-        className={`flex items-center gap-1.5 rounded-full py-1.5 ps-2 pe-3 font-semibold ${isEnough ? "bg-accent-soft text-accent" : "bg-record text-on-record"}`}
+      <button
+        type="button"
+        title={tAccount("buy")}
+        onClick={openPaywall}
+        className={`flex items-center gap-1.5 rounded-full py-1.5 ps-2 pe-3 font-semibold transition-colors ${isEnough ? "bg-accent-soft text-accent hover:bg-accent hover:text-on-accent" : "bg-record text-on-record hover:bg-record/85"}`}
       >
         <Icon name="token" className="size-4" />
         {t(isSignedIn ? "balance" : "freeTokens", { tokens })}
-      </span>
+      </button>
     </p>
   );
 }

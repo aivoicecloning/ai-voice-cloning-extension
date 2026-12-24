@@ -18,6 +18,8 @@ that sends selected text from any website to a project.
 - Under the mouse a project or a text shows its buttons for renaming and deleting. The name of a text does not change its
   words.
 - Recordings are shown only under the studio: those of the opened text, or of the whole project when none is opened.
+- Whoever runs out of tokens chooses a package in the extension itself. The page where the card is entered opens in a new
+  tab. After the payment it closes, and the person is back where they were, with the tokens.
 - The account is shared with the website: whoever has signed in there is signed in here.
 
 ## Run
@@ -50,7 +52,9 @@ content scripts ──┘
 ```
 
 The parts never talk to each other or to the network directly; a lint rule forbids `fetch` in `app` and `content`.
-Content scripts may ask the worker for two things only, because a web page cannot be trusted.
+Content scripts may ask the worker for very little, because a web page cannot be trusted. That a payment is over is only a
+hint too: the worker acts on it only in a tab that it has opened itself, and whether the order is paid is asked from the
+website.
 
 ## Checks
 

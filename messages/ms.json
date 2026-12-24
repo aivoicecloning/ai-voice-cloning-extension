@@ -110,6 +110,23 @@
     "save": "Simpan suara",
     "saving": "Menyimpan…"
   },
+  "pricing": {
+    "buy": "Beli",
+    "bestValue": "Paling jimat",
+    "once": "Bayar sekali. Token tidak luput.",
+    "tokens": "{tokens, number} token",
+    "perThousand": "{price} bagi setiap 1,000 aksara",
+    "packages": {
+      "start": "Permulaan",
+      "creator": "Pencipta",
+      "studio": "Studio"
+    },
+    "email": "E-mel untuk resit",
+    "checking": "Menyemak pembayaran…",
+    "late": "Pembayaran masih diproses. Token akan muncul sendiri dalam akaun anda.",
+    "unpaid": "Pembayaran tidak selesai.",
+    "paid": "Siap, token sudah ada dalam akaun anda."
+  },
   "errors": {
     "unknown": "Ada sesuatu yang tidak kena. Sila cuba lagi.",
     "network": "Tiada sambungan ke pelayan. Semak internet dan cuba lagi.",
@@ -135,7 +152,8 @@
     "voice_unavailable": "Suara ini telah dipadam.",
     "external_required": "Pelayan kami tidak dapat membuat rakaman. Benarkan pemprosesan oleh perkhidmatan rakan kongsi dan cuba lagi.",
     "project_limit_reached": "Had bilangan projek telah dicapai. Padam satu untuk menambah yang lain.",
-    "text_count_invalid": "Terlalu banyak teks sekali gus. Pilih lebih sedikit."
+    "text_count_invalid": "Terlalu banyak teks sekali gus. Pilih lebih sedikit.",
+    "email_invalid": "Masukkan alamat e-mel yang betul."
   },
   "projects": {
     "title": "Projek",

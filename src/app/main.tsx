@@ -2,6 +2,7 @@ import "@fontsource-variable/onest";
 import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { IntlProvider } from "use-intl";
+import { PaywallProvider } from "@/features/pricing/paywall-provider";
 import { ProjectsApp } from "@/features/projects/projects-app";
 import { SessionProvider } from "@/features/session/session";
 import { view } from "@/lib/view";
@@ -31,7 +32,9 @@ function App({ draft, initialLanguage }: { draft: Draft | null; initialLanguage:
   return (
     <IntlProvider locale={locale} messages={messages} timeZone={Intl.DateTimeFormat().resolvedOptions().timeZone}>
       <SessionProvider>
-        <ProjectsApp draft={draft} onLocale={changeLocale} />
+        <PaywallProvider>
+          <ProjectsApp draft={draft} onLocale={changeLocale} />
+        </PaywallProvider>
       </SessionProvider>
     </IntlProvider>
   );

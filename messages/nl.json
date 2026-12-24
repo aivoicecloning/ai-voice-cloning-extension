@@ -110,6 +110,23 @@
     "save": "Stem opslaan",
     "saving": "Opslaan…"
   },
+  "pricing": {
+    "buy": "Kopen",
+    "bestValue": "Voordeligst",
+    "once": "Betaal één keer. Tokens verlopen niet.",
+    "tokens": "{tokens, number} tokens",
+    "perThousand": "{price} per 1.000 tekens",
+    "packages": {
+      "start": "Start",
+      "creator": "Maker",
+      "studio": "Studio"
+    },
+    "email": "E-mailadres voor de bon",
+    "checking": "Betaling controleren…",
+    "late": "De betaling wordt nog verwerkt. De tokens verschijnen vanzelf op je account.",
+    "unpaid": "De betaling is niet voltooid.",
+    "paid": "Klaar, de tokens staan op je account."
+  },
   "errors": {
     "unknown": "Er ging iets mis. Probeer het opnieuw.",
     "network": "Geen verbinding met de server. Controleer je internet en probeer het opnieuw.",
@@ -135,7 +152,8 @@
     "voice_unavailable": "Deze stem is verwijderd.",
     "external_required": "Onze eigen servers konden de opname niet maken. Sta verwerking door een partnerdienst toe en probeer het opnieuw.",
     "project_limit_reached": "Je hebt het maximale aantal projecten bereikt. Verwijder er een om een nieuw toe te voegen.",
-    "text_count_invalid": "Te veel teksten tegelijk. Selecteer er minder."
+    "text_count_invalid": "Te veel teksten tegelijk. Selecteer er minder.",
+    "email_invalid": "Vul een geldig e-mailadres in."
   },
   "projects": {
     "title": "Projecten",

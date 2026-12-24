@@ -110,6 +110,23 @@
     "save": "Tallenna ääni",
     "saving": "Tallennetaan…"
   },
+  "pricing": {
+    "buy": "Osta",
+    "bestValue": "Edullisin",
+    "once": "Maksa kerran. Tokenit eivät vanhene.",
+    "tokens": "{tokens, number} tokenia",
+    "perThousand": "{price} / 1 000 merkkiä",
+    "packages": {
+      "start": "Aloitus",
+      "creator": "Tekijä",
+      "studio": "Studio"
+    },
+    "email": "Sähköposti kuittia varten",
+    "checking": "Tarkistetaan maksua…",
+    "late": "Maksua käsitellään vielä. Tokenit ilmestyvät tilillesi itsestään.",
+    "unpaid": "Maksua ei suoritettu loppuun.",
+    "paid": "Valmista, tokenit ovat tililläsi."
+  },
   "errors": {
     "unknown": "Jokin meni vikaan. Yritä uudelleen.",
     "network": "Ei yhteyttä palvelimeen. Tarkista verkkoyhteys ja yritä uudelleen.",
@@ -135,7 +152,8 @@
     "voice_unavailable": "Tämä ääni on poistettu.",
     "external_required": "Omat palvelimemme eivät pystyneet tekemään tallennetta. Salli käsittely kumppanipalvelussa ja yritä uudelleen.",
     "project_limit_reached": "Projektien enimmäismäärä on täynnä. Poista yksi, jotta voit lisätä uuden.",
-    "text_count_invalid": "Liian monta tekstiä kerralla. Valitse vähemmän."
+    "text_count_invalid": "Liian monta tekstiä kerralla. Valitse vähemmän.",
+    "email_invalid": "Anna oikea sähköpostiosoite."
   },
   "projects": {
     "title": "Projektit",

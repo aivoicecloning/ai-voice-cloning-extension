@@ -16,7 +16,7 @@ type SessionContextValue = {
   refresh: () => Promise<void>;
   /** Creates a guest account if there is no account, so that a voice can be saved before signing in. */
   ensure: () => Promise<void>;
-  signIn: () => Promise<void>;
+  signIn: () => Promise<Session>;
   signOut: () => Promise<void>;
   deleteAccount: () => Promise<void>;
 };
@@ -63,7 +63,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       ensure: async () => {
         if (!hasSession) setSession(await api.startSession());
       },
-      signIn: async () => setSession(await api.signIn()),
+      signIn: async () => {
+        const session = await api.signIn();
+        setSession(session);
+        return session;
+      },
       signOut: async () => {
         await api.signOut();
         setSession(null);
