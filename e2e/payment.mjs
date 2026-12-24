@@ -63,12 +63,14 @@ await tab.getByRole("radio").first().check({ force: true });
 await tab.getByRole("textbox", { name: "Text", exact: true }).fill("Costs more than five tokens");
 await tab.getByRole("button", { name: "Generate speech" }).click();
 const paywall = tab.getByRole("dialog", { name: "Buy tokens" });
-/** The button says what is going to be charged. */
-const buy = paywall.getByRole("button", { name: /^Buy · / });
+/** A subscription and a single purchase have different words on the button. */
+const buy = paywall.getByRole("button", { name: /^(Subscribe|Buy)$/ });
 await paywall.getByText("Best value").waitFor();
 assert.equal(await tab.getByText("Not enough tokens").filter({ visible: true }).count(), 1);
 await tab.screenshot({ path: "/results/paywall.png" });
+assert.equal(await buy.innerText(), "Subscribe");
 await paywall.getByText("Pay as You Go").click();
+assert.equal(await buy.innerText(), "Buy");
 const preparing = tab.getByRole("dialog", { name: "Preparing payment for the selected plan…" });
 const cancel = preparing.getByRole("button", { name: "Cancel" });
 const place = await paywall.boundingBox();
@@ -140,7 +142,7 @@ assert.equal(await paywall.getByLabel("Promo code").inputValue(), "MINUS20");
 await buy.click();
 await paywall.getByRole("alert").getByText("This email address cannot be used for the payment. Enter another one.").waitFor();
 const email = paywall.getByLabel("Email for the receipt");
-const pay = paywall.getByRole("button", { name: "Buy", exact: true });
+const pay = paywall.getByRole("button", { name: "Subscribe" });
 assert.equal(await email.inputValue(), sql(`SELECT "Email" FROM identity.users WHERE "Id"='${user}'`));
 await tab.screenshot({ path: "/results/other-email.png" });
 await email.fill("other@example.com");
@@ -199,7 +201,7 @@ async function buyAsGuest() {
   await page.goto(`${origin}/tab.html`);
   await page.getByTitle("Buy tokens").click();
   const packages = page.getByRole("dialog", { name: "Buy tokens" });
-  const button = packages.getByRole("button", { name: /^Buy · / });
+  const button = packages.getByRole("button", { name: "Subscribe" });
   await button.click();
   await until("the packages wait for signing in", () => button.isDisabled());
   await pause(300);

@@ -118,6 +118,7 @@
   },
   "pricing": {
     "buy": "Satın al",
+    "subscribe": "Abone ol",
     "bestValue": "En avantajlı",
     "once": "Bir kez ödeyin. Tokenların süresi dolmaz.",
     "tokens": "{tokens, number} token",

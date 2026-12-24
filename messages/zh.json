@@ -118,6 +118,7 @@
   },
   "pricing": {
     "buy": "购买",
+    "subscribe": "订阅",
     "bestValue": "最划算",
     "once": "一次付款，代币不会过期。",
     "tokens": "{tokens, number} 个代币",

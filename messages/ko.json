@@ -118,6 +118,7 @@
   },
   "pricing": {
     "buy": "구매",
+    "subscribe": "구독",
     "bestValue": "가장 알뜰한 선택",
     "once": "한 번만 결제하세요. 토큰은 만료되지 않습니다.",
     "tokens": "토큰 {tokens, number}개",

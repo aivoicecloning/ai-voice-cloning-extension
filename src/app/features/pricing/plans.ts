@@ -10,6 +10,9 @@ export type Choice = { packageId: string; promoCode?: string };
 /** "studio-year" is the plan "studio" paid once a year. */
 export const planNameOf = (packageId: string) => packageId.replace(/-(month|year)$/, "");
 
+/** Anything else is a single purchase. */
+export const isSubscription = (packageId: string) => /-(month|year)$/.test(packageId);
+
 const periodOf = ({ months }: TokenPackage) => (months === 0 ? "once" : months === 12 ? "year" : "month");
 
 export function groupPlans(packages: TokenPackage[]): Plan[] {

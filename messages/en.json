@@ -118,6 +118,7 @@
   },
   "pricing": {
     "buy": "Buy",
+    "subscribe": "Subscribe",
     "bestValue": "Best value",
     "once": "Pay once. Tokens do not expire.",
     "tokens": "{tokens, number} tokens",

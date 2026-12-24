@@ -118,6 +118,7 @@
   },
   "pricing": {
     "buy": "Kup",
+    "subscribe": "Subskrybuj",
     "bestValue": "Najkorzystniej",
     "once": "Płacisz raz. Tokeny nie wygasają.",
     "tokens": "{tokens, number} tokenów",

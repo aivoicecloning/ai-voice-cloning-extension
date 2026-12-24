@@ -118,6 +118,7 @@
   },
   "pricing": {
     "buy": "Acheter",
+    "subscribe": "S’abonner",
     "bestValue": "Le plus avantageux",
     "once": "Payez une seule fois. Les jetons n’expirent pas.",
     "tokens": "{tokens, number} jetons",

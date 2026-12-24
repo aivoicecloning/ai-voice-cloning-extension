@@ -9,7 +9,7 @@ import { useLoad } from "@/lib/use-load";
 import { openPayment } from "@/lib/view";
 import { sitePath } from "@/shared/locales";
 import { PlanPicker } from "./plan-picker";
-import type { Choice } from "./plans";
+import { isSubscription, type Choice } from "./plans";
 import { PreparingPayment } from "./preparing-payment";
 
 /** With another address the payment will go through. */
@@ -117,7 +117,7 @@ export function Paywall({ onClose }: { onClose: () => void }) {
               />
             </label>
             <button type="submit" disabled={isSigningIn} className={primaryButton}>
-              {t("buy")}
+              {t(chosen && isSubscription(chosen.packageId) ? "subscribe" : "buy")}
             </button>
           </form>
           {alert}

@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { findBestValue, findYearDiscount, groupPlans, offerOf } from "./plans";
+import { findBestValue, findYearDiscount, groupPlans, isSubscription, offerOf } from "./plans";
 
 const offer = (id: string, tokens: number, months: number, price: number) => ({
   id, tokens, months, price, currency: "USD", acceptsPromo: false,
@@ -17,6 +17,10 @@ test("packages become plans with a price for every period", () => {
   expect(offerOf(plans[1]!, "month").id).toBe("studio-month");
   expect(offerOf(plans[1]!, "year").id).toBe("studio-year");
   expect(offerOf(plans[2]!, "year").id).toBe("payg");
+});
+
+test("a single purchase is not a subscription", () => {
+  expect(["start-month", "studio-year", "payg"].map(isSubscription)).toEqual([true, true, false]);
 });
 
 test("a plan without a price for the period keeps the one it has", () => {

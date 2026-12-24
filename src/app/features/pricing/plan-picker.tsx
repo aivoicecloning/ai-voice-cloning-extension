@@ -3,7 +3,7 @@ import { useState, type FormEvent } from "react";
 import { field, primaryButton } from "@/components/styles";
 import { isKnownToBrowsers } from "@/shared/locales";
 import type { TokenPackage } from "@/lib/api";
-import { findBestValue, findYearDiscount, groupPlans, offerOf, planNameOf, type Choice, type Period } from "./plans";
+import { findBestValue, findYearDiscount, groupPlans, isSubscription, offerOf, planNameOf, type Choice, type Period } from "./plans";
 
 type PlanName = Parameters<ReturnType<typeof useTranslations<"pricing.packages">>>[0];
 
@@ -130,7 +130,7 @@ export function PlanPicker({ packages, initial, isBusy, onBuy }: Props) {
           aria-busy={isBusy}
           className={`${primaryButton} aria-busy:cursor-progress aria-busy:opacity-100 ${isBusy ? "animate-pulse" : ""}`}
         >
-          {t("buy")} · {formatPrice(offer.price, offer.currency)}
+          {t(isSubscription(offer.id) ? "subscribe" : "buy")}
         </button>
       </div>
       {isPromoWrong && (

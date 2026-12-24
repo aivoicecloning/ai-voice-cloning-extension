@@ -118,6 +118,7 @@
   },
   "pricing": {
     "buy": "Nunua",
+    "subscribe": "Jisajili",
     "bestValue": "Nafuu zaidi",
     "once": "Lipa mara moja. Tokeni haziishi muda.",
     "tokens": "Tokeni {tokens, number}",

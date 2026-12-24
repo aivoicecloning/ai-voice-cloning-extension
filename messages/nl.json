@@ -118,6 +118,7 @@
   },
   "pricing": {
     "buy": "Kopen",
+    "subscribe": "Abonneren",
     "bestValue": "Voordeligst",
     "once": "Betaal één keer. Tokens verlopen niet.",
     "tokens": "{tokens, number} tokens",

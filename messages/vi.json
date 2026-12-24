@@ -118,6 +118,7 @@
   },
   "pricing": {
     "buy": "Mua",
+    "subscribe": "Đăng ký",
     "bestValue": "Lợi nhất",
     "once": "Trả một lần. Token không hết hạn.",
     "tokens": "{tokens, number} token",

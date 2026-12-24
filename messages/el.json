@@ -118,6 +118,7 @@
   },
   "pricing": {
     "buy": "Αγορά",
+    "subscribe": "Συνδρομή",
     "bestValue": "Πιο συμφέρον",
     "once": "Πληρώνετε μία φορά. Τα token δεν λήγουν.",
     "tokens": "{tokens, number} token",

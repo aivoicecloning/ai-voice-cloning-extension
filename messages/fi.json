@@ -118,6 +118,7 @@
   },
   "pricing": {
     "buy": "Osta",
+    "subscribe": "Tilaa",
     "bestValue": "Edullisin",
     "once": "Maksa kerran. Tokenit eivät vanhene.",
     "tokens": "{tokens, number} tokenia",

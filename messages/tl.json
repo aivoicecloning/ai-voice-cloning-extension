@@ -118,6 +118,7 @@
   },
   "pricing": {
     "buy": "Bumili",
+    "subscribe": "Mag-subscribe",
     "bestValue": "Pinakasulit",
     "once": "Isang beses lang magbabayad. Hindi nag-e-expire ang mga token.",
     "tokens": "{tokens, number} token",

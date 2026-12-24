@@ -118,6 +118,7 @@
   },
   "pricing": {
     "buy": "Kjøp",
+    "subscribe": "Abonner",
     "bestValue": "Beste pris",
     "once": "Betal én gang. Tokens utløper ikke.",
     "tokens": "{tokens, number} tokens",

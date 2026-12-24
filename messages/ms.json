@@ -118,6 +118,7 @@
   },
   "pricing": {
     "buy": "Beli",
+    "subscribe": "Langgan",
     "bestValue": "Paling jimat",
     "once": "Bayar sekali. Token tidak luput.",
     "tokens": "{tokens, number} token",

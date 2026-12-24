@@ -118,6 +118,7 @@
   },
   "pricing": {
     "buy": "Beli",
+    "subscribe": "Berlangganan",
     "bestValue": "Paling hemat",
     "once": "Bayar sekali. Token tidak kedaluwarsa.",
     "tokens": "{tokens, number} token",

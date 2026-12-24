@@ -118,6 +118,7 @@
   },
   "pricing": {
     "buy": "購入",
+    "subscribe": "定期購入",
     "bestValue": "一番お得",
     "once": "お支払いは一度だけ。トークンに期限はありません。",
     "tokens": "{tokens, number} トークン",

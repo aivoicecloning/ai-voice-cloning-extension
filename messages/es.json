@@ -118,6 +118,7 @@
   },
   "pricing": {
     "buy": "Comprar",
+    "subscribe": "Suscribirse",
     "bestValue": "Mejor precio",
     "once": "Paga una sola vez. Los tokens no caducan.",
     "tokens": "{tokens, number} tokens",

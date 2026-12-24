@@ -118,6 +118,7 @@
   },
   "pricing": {
     "buy": "شراء",
+    "subscribe": "اشترك",
     "bestValue": "الأوفر",
     "once": "ادفع مرة واحدة. الرموز لا تنتهي صلاحيتها.",
     "tokens": "{tokens, number} رمز",
