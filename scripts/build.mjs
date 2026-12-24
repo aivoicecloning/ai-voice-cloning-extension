@@ -1,9 +1,9 @@
 import { execFileSync } from "node:child_process";
-import { cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { build, loadEnv } from "vite";
-import { createManifest, storeLocales } from "./manifest.mjs";
+import { createManifest } from "./manifest.mjs";
 
 /** Builds the extension into "dist". With --zip packs a build for the Chrome Web Store and leaves "dist" alone. */
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -50,14 +50,6 @@ await Promise.all([
     sharp("public/icons/icon.svg", { density: 300 }).resize(size).png().toFile(`${outDir}/icons/${size}.png`),
   ),
 ]);
-
-for (const file of await readdir("messages")) {
-  const { extension } = await json(`messages/${file}`);
-  for (const locale of storeLocales(file.replace(".json", ""))) {
-    await mkdir(`${outDir}/_locales/${locale}`, { recursive: true });
-    await save(`_locales/${locale}/messages.json`, { description: { message: extension.description } });
-  }
-}
 
 const { version } = await json("package.json");
 const key = isRelease ? undefined : env.EXTENSION_KEY;

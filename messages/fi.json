@@ -187,7 +187,6 @@
     "signIn": "Kirjaudu sisään, niin voit säilyttää tekstit ja tallenteet projekteissa."
   },
   "extension": {
-    "description": "Kloonaa ääni ja muuta mikä tahansa teksti puheeksi. Lähetä verkkosivulta valittu teksti suoraan projektiisi.",
     "toPanel": "Siirrä sivupaneeliin",
     "toTab": "Siirrä välilehteen",
     "saved": "Teksti tallennettiin projektiin ”{project}”",

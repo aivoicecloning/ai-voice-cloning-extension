@@ -187,7 +187,6 @@
     "signIn": "Đăng nhập để lưu văn bản và bản ghi trong các dự án."
   },
   "extension": {
-    "description": "Sao chép giọng nói và biến mọi văn bản thành giọng đọc. Gửi văn bản đã chọn trên trang web thẳng vào dự án của bạn.",
     "toPanel": "Chuyển sang bảng bên",
     "toTab": "Chuyển sang thẻ",
     "saved": "Đã lưu văn bản vào “{project}”",

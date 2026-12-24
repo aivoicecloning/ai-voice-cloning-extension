@@ -187,7 +187,6 @@
     "signIn": "Logga in för att samla texter och inspelningar i projekt."
   },
   "extension": {
-    "description": "Klona en röst och få vilken text som helst uppläst. Skicka markerad text från en webbplats direkt till ditt projekt.",
     "toPanel": "Flytta till sidopanelen",
     "toTab": "Flytta till en flik",
     "saved": "Texten sparades i ”{project}”",

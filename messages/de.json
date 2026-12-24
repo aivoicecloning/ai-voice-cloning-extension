@@ -187,7 +187,6 @@
     "signIn": "Melden Sie sich an, um Texte und Aufnahmen in Projekten zu ordnen."
   },
   "extension": {
-    "description": "Stimme klonen und jeden Text vertonen. Markierten Text von einer Website direkt an Ihr Projekt senden.",
     "toPanel": "In die Seitenleiste wechseln",
     "toTab": "In einen Tab wechseln",
     "saved": "Text in „{project}“ gespeichert",

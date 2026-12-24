@@ -187,7 +187,6 @@
     "signIn": "Ingia ili kuhifadhi maandishi na rekodi katika miradi."
   },
   "extension": {
-    "description": "Nakili sauti na ugeuze maandishi yoyote kuwa usemi. Tuma maandishi uliyochagua kwenye tovuti hadi kwenye mradi wako.",
     "toPanel": "Hamia kwenye paneli ya kando",
     "toTab": "Hamia kwenye kichupo",
     "saved": "Maandishi yamehifadhiwa katika “{project}”",

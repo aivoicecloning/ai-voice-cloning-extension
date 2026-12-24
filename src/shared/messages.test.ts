@@ -24,7 +24,22 @@ test.each(LOCALES)("%s has all texts", (locale) => {
   expect(projects.deleteConfirm).toContain("{name}");
   for (const name of ["voiceSelected", "selected", "deleteTextsConfirm"]) expect(projects[name]).toContain("{count}");
   for (const name of ["showTexts", "deleteTextConfirm"]) expect(projects[name]).toContain("{name}");
-  expect(extension.description.length).toBeLessThanOrEqual(132);
+});
+
+const LISTINGS = readdirSync("public/_locales");
+
+test("the store has a listing in all of its languages", () => {
+  expect(LISTINGS).toHaveLength(55);
+});
+
+test.each(LISTINGS)("the listing %s fits the store", (locale) => {
+  const { appName, shortDesc, storeDesc } = JSON.parse(readFileSync(`public/_locales/${locale}/messages.json`, "utf8"));
+  expect(appName.message.length).toBeLessThanOrEqual(75);
+  expect(shortDesc.message.length).toBeLessThanOrEqual(132);
+  // People search by the name. With fewer repeats they do not find it, with more the store takes it for spam.
+  const repeats = storeDesc.message.toLowerCase().split(appName.message.toLowerCase()).length - 1;
+  expect(repeats).toBeGreaterThanOrEqual(12);
+  expect(repeats).toBeLessThanOrEqual(14);
 });
 
 test("languages of Chrome are recognised", () => {

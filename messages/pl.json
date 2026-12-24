@@ -187,7 +187,6 @@
     "signIn": "Zaloguj się, aby przechowywać teksty i nagrania w projektach."
   },
   "extension": {
-    "description": "Sklonuj głos i zamień dowolny tekst na mowę. Wyślij zaznaczony tekst ze strony prosto do swojego projektu.",
     "toPanel": "Przenieś do panelu bocznego",
     "toTab": "Przenieś do karty",
     "saved": "Tekst zapisano w „{project}”",

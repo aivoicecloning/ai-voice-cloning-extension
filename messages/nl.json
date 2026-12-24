@@ -187,7 +187,6 @@
     "signIn": "Log in om teksten en opnames in projecten te bewaren."
   },
   "extension": {
-    "description": "Kloon een stem en laat elke tekst voorlezen. Stuur geselecteerde tekst van een website direct naar je project.",
     "toPanel": "Naar het zijpaneel",
     "toTab": "Naar een tabblad",
     "saved": "Tekst opgeslagen in “{project}”",

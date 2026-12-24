@@ -187,7 +187,6 @@
     "signIn": "Masuk untuk menyimpan teks dan rekaman dalam proyek."
   },
   "extension": {
-    "description": "Kloning suara dan ubah teks apa pun menjadi ucapan. Kirim teks yang dipilih di situs web langsung ke proyek Anda.",
     "toPanel": "Pindah ke panel samping",
     "toTab": "Pindah ke tab",
     "saved": "Teks disimpan di “{project}”",

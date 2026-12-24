@@ -187,7 +187,6 @@
     "signIn": "Logg inn for å samle tekster og opptak i prosjekter."
   },
   "extension": {
-    "description": "Klon en stemme og få enhver tekst lest opp. Send merket tekst fra et nettsted rett til prosjektet ditt.",
     "toPanel": "Flytt til sidepanelet",
     "toTab": "Flytt til en fane",
     "saved": "Teksten er lagret i «{project}»",

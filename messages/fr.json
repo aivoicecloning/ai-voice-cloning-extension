@@ -187,7 +187,6 @@
     "signIn": "Connectez-vous pour ranger textes et enregistrements dans des projets."
   },
   "extension": {
-    "description": "Clonez une voix et faites lire n’importe quel texte. Envoyez le texte sélectionné sur un site dans votre projet.",
     "toPanel": "Passer au panneau latéral",
     "toTab": "Passer à un onglet",
     "saved": "Texte enregistré dans « {project} »",

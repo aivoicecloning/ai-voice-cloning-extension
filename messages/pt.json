@@ -187,7 +187,6 @@
     "signIn": "Entre para guardar textos e gravações em projetos."
   },
   "extension": {
-    "description": "Clone uma voz e transforme qualquer texto em áudio. Envie o texto selecionado em um site direto para o seu projeto.",
     "toPanel": "Mover para o painel lateral",
     "toTab": "Mover para uma guia",
     "saved": "Texto salvo em “{project}”",

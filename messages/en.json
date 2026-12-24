@@ -187,7 +187,6 @@
     "signIn": "Sign in to keep texts and recordings in projects."
   },
   "extension": {
-    "description": "Clone a voice and turn any text into speech. Send selected text from a website straight to your project.",
     "toPanel": "Move to the side panel",
     "toTab": "Move to a tab",
     "saved": "Text saved to “{project}”",

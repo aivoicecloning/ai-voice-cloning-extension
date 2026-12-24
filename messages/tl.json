@@ -187,7 +187,6 @@
     "signIn": "Mag-sign in para maitago ang mga teksto at recording sa mga proyekto."
   },
   "extension": {
-    "description": "I-clone ang boses at gawing pagsasalita ang anumang teksto. Ipadala ang napiling teksto mula sa website sa proyekto mo.",
     "toPanel": "Ilipat sa side panel",
     "toTab": "Ilipat sa tab",
     "saved": "Na-save ang teksto sa “{project}”",

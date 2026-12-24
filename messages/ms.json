@@ -187,7 +187,6 @@
     "signIn": "Log masuk untuk menyimpan teks dan rakaman dalam projek."
   },
   "extension": {
-    "description": "Klon suara dan tukar sebarang teks kepada pertuturan. Hantar teks yang dipilih di laman web terus ke projek anda.",
     "toPanel": "Pindah ke panel sisi",
     "toTab": "Pindah ke tab",
     "saved": "Teks disimpan dalam “{project}”",

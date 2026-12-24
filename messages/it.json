@@ -187,7 +187,6 @@
     "signIn": "Accedi per conservare testi e registrazioni nei progetti."
   },
   "extension": {
-    "description": "Clona una voce e trasforma qualsiasi testo in audio. Invia il testo selezionato su un sito direttamente al tuo progetto.",
     "toPanel": "Passa al pannello laterale",
     "toTab": "Passa a una scheda",
     "saved": "Testo salvato in «{project}»",

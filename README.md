@@ -44,6 +44,7 @@ identifier of a local build is fixed by `EXTENSION_KEY`; the store gives its own
 | `src/content` | `page.ts` shows notes on a web page, `site.ts` tells the worker about changes on our website |
 | `src/shared` | Messages between the parts, types, languages |
 | `messages` | Texts in 30 languages |
+| `public/_locales` | Name, short and long description for the Chrome Web Store in 55 languages |
 
 ```
 tab, side panel ──┐

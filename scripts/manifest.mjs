@@ -1,14 +1,10 @@
-/** Names of languages in the Chrome Web Store. The store does not know Burmese, Khmer and Lao. */
-const STORE_LOCALES = { tl: ["fil"], pt: ["pt_BR", "pt_PT"], zh: ["zh_CN", "zh_TW"], my: [], km: [], lo: [] };
-
-export const storeLocales = (locale) => STORE_LOCALES[locale] ?? [locale];
-
 export function createManifest({ version, siteUrl, key }) {
   const site = `${new URL(siteUrl).origin}/*`;
   return {
     manifest_version: 3,
-    name: "AI Voice Cloning",
-    description: "__MSG_description__",
+    // Both come from "public/_locales", in the language of the browser.
+    name: "__MSG_appName__",
+    description: "__MSG_shortDesc__",
     version,
     default_locale: "en",
     minimum_chrome_version: "116",

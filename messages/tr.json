@@ -187,7 +187,6 @@
     "signIn": "Metinleri ve kayıtları projelerde saklamak için giriş yapın."
   },
   "extension": {
-    "description": "Bir sesi klonlayın ve her metni seslendirin. Web sitesinde seçtiğiniz metni doğrudan projenize gönderin.",
     "toPanel": "Yan panele geç",
     "toTab": "Sekmeye geç",
     "saved": "Metin “{project}” projesine kaydedildi",
