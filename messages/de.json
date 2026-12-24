@@ -33,7 +33,11 @@
     "renews": "Verlängert sich am {date}",
     "worksUntil": "Gültig bis {date}",
     "cancelSubscription": "Abo kündigen",
-    "cancelConfirm": "Es wird nichts mehr abgebucht. Das Abo gilt bis {date}. Möchten Sie es kündigen?"
+    "cancelConfirm": "Es wird nichts mehr abgebucht. Das Abo gilt bis {date}. Möchten Sie es kündigen?",
+    "contact": "Support kontaktieren",
+    "terms": "Bedingungen",
+    "privacy": "Datenschutz",
+    "refund": "Rückerstattung"
   },
   "studio": {
     "voices": "Stimme",
@@ -139,7 +143,6 @@
     "month": "Monatlich",
     "year": "Jährlich",
     "perMonth": "/ Monat",
-    "perYear": "/ Jahr",
     "tokensPerMonth": "{tokens, number} Token im Monat",
     "limitNote": "Jeder Monat beginnt mit der vollen Zahl an Token, nicht genutzte verfallen. Das Abo verlängert sich automatisch und ist jederzeit kündbar.",
     "promo": "Gutscheincode"

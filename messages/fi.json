@@ -33,7 +33,11 @@
     "renews": "Uusiutuu {date}",
     "worksUntil": "Voimassa {date} asti",
     "cancelSubscription": "Peru tilaus",
-    "cancelConfirm": "Uusia maksuja ei enää veloiteta. Tilaus on voimassa {date} asti. Perutaanko se?"
+    "cancelConfirm": "Uusia maksuja ei enää veloiteta. Tilaus on voimassa {date} asti. Perutaanko se?",
+    "contact": "Ota yhteyttä tukeen",
+    "terms": "Ehdot",
+    "privacy": "Tietosuoja",
+    "refund": "Palautukset"
   },
   "studio": {
     "voices": "Ääni",
@@ -139,7 +143,6 @@
     "month": "Kuukausi",
     "year": "Vuosi",
     "perMonth": "/ kk",
-    "perYear": "/ v",
     "tokensPerMonth": "{tokens, number} tokenia kuukaudessa",
     "limitNote": "Joka kuukausi alkaa täydellä tokenmäärällä, eivätkä käyttämättömät siirry. Tilaus uusiutuu itsestään, ja voit perua sen milloin tahansa.",
     "promo": "Alennuskoodi"

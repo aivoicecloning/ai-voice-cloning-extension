@@ -4,7 +4,7 @@ import { field, primaryButton } from "@/components/styles";
 import { isKnownToBrowsers } from "@/shared/locales";
 import type { TokenPackage } from "@/lib/api";
 import { CurrencySwitch } from "./currency-switch";
-import { describePrice, findBestValue, findCurrencies, findYearDiscount, groupPlans, inCurrency, isSubscription, offerOf, planNameOf, type Choice, type Period } from "./plans";
+import { findBestValue, findCurrencies, findYearDiscount, groupPlans, inCurrency, isSubscription, offerOf, planNameOf, type Choice, type Period } from "./plans";
 
 type PlanName = Parameters<ReturnType<typeof useTranslations<"pricing.packages">>>[0];
 
@@ -92,8 +92,7 @@ export function PlanPicker({ packages, initial, isBusy, onBuy }: Props) {
       <ul className="mt-7 grid gap-4 sm:grid-cols-3">
         {plans.map((one) => {
           const offered = offerOf(one, period);
-          const { tokens, months } = offered;
-          const { amount, per } = describePrice(offered);
+          const { tokens, price, months } = offered;
           return (
             <li key={one.name} className="grid">
               <label className="relative flex cursor-pointer flex-col rounded-2xl border border-line bg-surface p-4 transition-colors hover:border-accent has-checked:border-accent has-checked:bg-accent-soft has-focus-visible:outline-2 has-focus-visible:outline-accent max-sm:grid max-sm:grid-cols-[minmax(min-content,1fr)_auto] max-sm:gap-x-3 sm:p-5">
@@ -113,9 +112,9 @@ export function PlanPicker({ packages, initial, isBusy, onBuy }: Props) {
                 <span className="text-lg font-medium">{tPlan.has(one.name as PlanName) ? tPlan(one.name as PlanName) : one.name}</span>
                 <span className="max-sm:text-end sm:mt-2">
                   <span className="text-2xl font-semibold tabular-nums sm:text-3xl">
-                    {formatPrice(amount, offered.currency)}
+                    {formatPrice(price / Math.max(months, 1), offered.currency)}
                   </span>
-                  {per && <span className="inline-block text-sm text-muted">&nbsp;{t(per)}</span>}
+                  {months > 0 && <span className="inline-block text-sm text-muted">&nbsp;{t("perMonth")}</span>}
                 </span>
                 <span className="max-sm:col-span-full max-sm:text-sm sm:mt-3">{t(months > 0 ? "tokensPerMonth" : "tokens", { tokens })}</span>
               </label>

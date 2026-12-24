@@ -33,7 +33,11 @@
     "renews": "Si rinnova il {date}",
     "worksUntil": "Attivo fino al {date}",
     "cancelSubscription": "Disdici abbonamento",
-    "cancelConfirm": "Non ci saranno altri addebiti. L’abbonamento resta attivo fino al {date}. Vuoi disdirlo?"
+    "cancelConfirm": "Non ci saranno altri addebiti. L’abbonamento resta attivo fino al {date}. Vuoi disdirlo?",
+    "contact": "Contatta l’assistenza",
+    "terms": "Condizioni",
+    "privacy": "Privacy",
+    "refund": "Rimborsi"
   },
   "studio": {
     "voices": "Voce",
@@ -139,7 +143,6 @@
     "month": "Mensile",
     "year": "Annuale",
     "perMonth": "/ mese",
-    "perYear": "/ anno",
     "tokensPerMonth": "{tokens, number} token al mese",
     "limitNote": "Ogni mese inizia con tutti i token, quelli non usati non si accumulano. L’abbonamento si rinnova da solo e puoi disdirlo in qualsiasi momento.",
     "promo": "Codice promozionale"

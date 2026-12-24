@@ -33,7 +33,11 @@
     "renews": "{date} に更新",
     "worksUntil": "{date} まで有効",
     "cancelSubscription": "定期購入を解約",
-    "cancelConfirm": "今後の支払いはなくなります。定期購入は {date} まで有効です。解約しますか？"
+    "cancelConfirm": "今後の支払いはなくなります。定期購入は {date} まで有効です。解約しますか？",
+    "contact": "サポートに連絡",
+    "terms": "利用規約",
+    "privacy": "プライバシー",
+    "refund": "返金"
   },
   "studio": {
     "voices": "声",
@@ -139,7 +143,6 @@
     "month": "月払い",
     "year": "年払い",
     "perMonth": "/ 月",
-    "perYear": "/ 年",
     "tokensPerMonth": "毎月 {tokens, number} トークン",
     "limitNote": "毎月、すべてのトークンが新しく付与されます。使わなかった分は繰り越されません。自動で更新され、いつでも解約できます。",
     "promo": "プロモコード"

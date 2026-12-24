@@ -33,7 +33,11 @@
     "renews": "Renouvellement le {date}",
     "worksUntil": "Valable jusqu’au {date}",
     "cancelSubscription": "Résilier l’abonnement",
-    "cancelConfirm": "Aucun autre paiement ne sera prélevé. L’abonnement reste valable jusqu’au {date}. Le résilier ?"
+    "cancelConfirm": "Aucun autre paiement ne sera prélevé. L’abonnement reste valable jusqu’au {date}. Le résilier ?",
+    "contact": "Contacter l’assistance",
+    "terms": "Conditions",
+    "privacy": "Confidentialité",
+    "refund": "Remboursements"
   },
   "studio": {
     "voices": "Voix",
@@ -139,7 +143,6 @@
     "month": "Mensuel",
     "year": "Annuel",
     "perMonth": "/ mois",
-    "perYear": "/ an",
     "tokensPerMonth": "{tokens, number} jetons par mois",
     "limitNote": "Chaque mois commence avec tous les jetons, ceux qui restent ne sont pas reportés. L’abonnement se renouvelle tout seul et peut être résilié à tout moment.",
     "promo": "Code promo"

@@ -33,7 +33,11 @@
     "renews": "{date} tarihinde yenilenir",
     "worksUntil": "{date} tarihine kadar geçerli",
     "cancelSubscription": "Aboneliği iptal et",
-    "cancelConfirm": "Başka ödeme alınmayacak. Abonelik {date} tarihine kadar geçerli. İptal edilsin mi?"
+    "cancelConfirm": "Başka ödeme alınmayacak. Abonelik {date} tarihine kadar geçerli. İptal edilsin mi?",
+    "contact": "Desteğe yaz",
+    "terms": "Koşullar",
+    "privacy": "Gizlilik",
+    "refund": "İadeler"
   },
   "studio": {
     "voices": "Ses",
@@ -139,7 +143,6 @@
     "month": "Aylık",
     "year": "Yıllık",
     "perMonth": "/ ay",
-    "perYear": "/ yıl",
     "tokensPerMonth": "Ayda {tokens, number} token",
     "limitNote": "Her ay tam token sayısıyla başlar, kullanılmayanlar devretmez. Abonelik kendiliğinden yenilenir, istediğiniz zaman iptal edebilirsiniz.",
     "promo": "Promosyon kodu"

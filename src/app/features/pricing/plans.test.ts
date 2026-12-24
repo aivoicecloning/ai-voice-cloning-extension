@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { describePrice, findBestValue, findCurrencies, findYearDiscount, groupPlans, inCurrency, isSubscription, offerOf } from "./plans";
+import { findBestValue, findCurrencies, findYearDiscount, groupPlans, inCurrency, isSubscription, offerOf } from "./plans";
 
 const offer = (id: string, tokens: number, months: number, price: number) => ({
   id, tokens, months, price, currency: "USD", acceptsPromo: false,
@@ -42,12 +42,4 @@ test("everything is shown in the chosen currency", () => {
   expect(findCurrencies([offer("payg", 1, 0, 1)])).toEqual([]);
   expect(inCurrency([start, payg], "EUR").map(({ price, currency }) => [price, currency])).toEqual([[5.69, "EUR"], [64.99, "EUR"]]);
   expect(inCurrency([start], undefined)).toEqual([start]);
-});
-
-test("a year costs so much a month, but in rubles the whole sum is shown", () => {
-  const year = offer("studio-year", 700_000, 12, 39_990);
-  expect(describePrice(year)).toEqual({ amount: 3332.5, per: "perMonth" });
-  expect(describePrice({ ...year, currency: "RUB" })).toEqual({ amount: 39_990, per: "perYear" });
-  expect(describePrice({ ...offer("studio-month", 1, 1, 4390), currency: "RUB" })).toEqual({ amount: 4390, per: "perMonth" });
-  expect(describePrice({ ...offer("payg", 1, 0, 7690), currency: "RUB" })).toEqual({ amount: 7690, per: undefined });
 });

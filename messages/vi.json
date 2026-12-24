@@ -33,7 +33,11 @@
     "renews": "Gia hạn vào {date}",
     "worksUntil": "Dùng được đến {date}",
     "cancelSubscription": "Hủy đăng ký",
-    "cancelConfirm": "Sẽ không thu thêm tiền. Gói đăng ký dùng được đến {date}. Hủy gói này?"
+    "cancelConfirm": "Sẽ không thu thêm tiền. Gói đăng ký dùng được đến {date}. Hủy gói này?",
+    "contact": "Liên hệ hỗ trợ",
+    "terms": "Điều khoản",
+    "privacy": "Quyền riêng tư",
+    "refund": "Hoàn tiền"
   },
   "studio": {
     "voices": "Giọng nói",
@@ -139,7 +143,6 @@
     "month": "Hàng tháng",
     "year": "Hàng năm",
     "perMonth": "/ tháng",
-    "perYear": "/ năm",
     "tokensPerMonth": "{tokens, number} token mỗi tháng",
     "limitNote": "Mỗi tháng bắt đầu với đủ số token, phần chưa dùng không chuyển sang tháng sau. Gói đăng ký tự gia hạn và bạn có thể hủy bất cứ lúc nào.",
     "promo": "Mã khuyến mãi"

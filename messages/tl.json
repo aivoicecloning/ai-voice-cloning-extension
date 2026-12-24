@@ -33,7 +33,11 @@
     "renews": "Magre-renew sa {date}",
     "worksUntil": "Gumagana hanggang {date}",
     "cancelSubscription": "Kanselahin ang subscription",
-    "cancelConfirm": "Wala nang sisingilin. Gumagana ang subscription hanggang {date}. Kanselahin ito?"
+    "cancelConfirm": "Wala nang sisingilin. Gumagana ang subscription hanggang {date}. Kanselahin ito?",
+    "contact": "Makipag-ugnayan sa support",
+    "terms": "Mga tuntunin",
+    "privacy": "Privacy",
+    "refund": "Mga refund"
   },
   "studio": {
     "voices": "Boses",
@@ -139,7 +143,6 @@
     "month": "Buwanan",
     "year": "Taunan",
     "perMonth": "/ buwan",
-    "perYear": "/ taon",
     "tokensPerMonth": "{tokens, number} token kada buwan",
     "limitNote": "Nagsisimula ang bawat buwan sa buong bilang ng token, at hindi naililipat ang hindi nagamit. Kusang nagre-renew ang subscription at puwede mo itong kanselahin anumang oras.",
     "promo": "Promo code"

@@ -33,7 +33,11 @@
     "renews": "Odnowi się {date}",
     "worksUntil": "Działa do {date}",
     "cancelSubscription": "Anuluj subskrypcję",
-    "cancelConfirm": "Nie będzie kolejnych opłat. Subskrypcja działa do {date}. Anulować ją?"
+    "cancelConfirm": "Nie będzie kolejnych opłat. Subskrypcja działa do {date}. Anulować ją?",
+    "contact": "Napisz do pomocy",
+    "terms": "Regulamin",
+    "privacy": "Prywatność",
+    "refund": "Zwroty"
   },
   "studio": {
     "voices": "Głos",
@@ -139,7 +143,6 @@
     "month": "Miesięcznie",
     "year": "Rocznie",
     "perMonth": "/ mies.",
-    "perYear": "/ rok",
     "tokensPerMonth": "{tokens, number} tokenów miesięcznie",
     "limitNote": "Każdy miesiąc zaczyna się z pełną liczbą tokenów, niewykorzystane nie przechodzą dalej. Subskrypcja odnawia się sama i możesz ją anulować w każdej chwili.",
     "promo": "Kod promocyjny"

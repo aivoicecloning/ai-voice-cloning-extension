@@ -33,7 +33,11 @@
     "renews": "Renews on {date}",
     "worksUntil": "Works until {date}",
     "cancelSubscription": "Cancel subscription",
-    "cancelConfirm": "No more payments will be taken. The subscription works until {date}. Cancel it?"
+    "cancelConfirm": "No more payments will be taken. The subscription works until {date}. Cancel it?",
+    "contact": "Contact support",
+    "terms": "Terms",
+    "privacy": "Privacy",
+    "refund": "Refunds"
   },
   "studio": {
     "voices": "Voice",
@@ -139,7 +143,6 @@
     "month": "Monthly",
     "year": "Yearly",
     "perMonth": "/ month",
-    "perYear": "/ year",
     "tokensPerMonth": "{tokens, number} tokens a month",
     "limitNote": "Every month starts with the full number of tokens, unused ones do not carry over. The subscription renews by itself, you can cancel it at any time.",
     "promo": "Promo code"

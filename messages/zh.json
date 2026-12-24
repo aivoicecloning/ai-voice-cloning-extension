@@ -33,7 +33,11 @@
     "renews": "{date} 续订",
     "worksUntil": "有效期至 {date}",
     "cancelSubscription": "取消订阅",
-    "cancelConfirm": "不会再扣款。订阅有效期至 {date}。确定取消吗？"
+    "cancelConfirm": "不会再扣款。订阅有效期至 {date}。确定取消吗？",
+    "contact": "联系客服",
+    "terms": "条款",
+    "privacy": "隐私",
+    "refund": "退款"
   },
   "studio": {
     "voices": "声音",
@@ -139,7 +143,6 @@
     "month": "按月",
     "year": "按年",
     "perMonth": "/ 月",
-    "perYear": "/ 年",
     "tokensPerMonth": "每月 {tokens, number} 个代币",
     "limitNote": "每月都会重新获得全部代币，未用完的不会累积。订阅自动续订，可随时取消。",
     "promo": "优惠码"

@@ -33,7 +33,11 @@
     "renews": "Förnyas {date}",
     "worksUntil": "Gäller till {date}",
     "cancelSubscription": "Säg upp abonnemang",
-    "cancelConfirm": "Inga fler betalningar dras. Abonnemanget gäller till {date}. Vill du säga upp det?"
+    "cancelConfirm": "Inga fler betalningar dras. Abonnemanget gäller till {date}. Vill du säga upp det?",
+    "contact": "Kontakta support",
+    "terms": "Villkor",
+    "privacy": "Integritet",
+    "refund": "Återbetalning"
   },
   "studio": {
     "voices": "Röst",
@@ -139,7 +143,6 @@
     "month": "Månadsvis",
     "year": "Årsvis",
     "perMonth": "/ månad",
-    "perYear": "/ år",
     "tokensPerMonth": "{tokens, number} tokens i månaden",
     "limitNote": "Varje månad börjar med alla tokens, och oanvända följer inte med. Abonnemanget förnyas av sig självt och du kan säga upp det när som helst.",
     "promo": "Rabattkod"

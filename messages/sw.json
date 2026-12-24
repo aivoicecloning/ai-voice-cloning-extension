@@ -33,7 +33,11 @@
     "renews": "Utajirudia {date}",
     "worksUntil": "Unatumika hadi {date}",
     "cancelSubscription": "Sitisha usajili",
-    "cancelConfirm": "Hakuna malipo mengine yatakayochukuliwa. Usajili unatumika hadi {date}. Uusitishe?"
+    "cancelConfirm": "Hakuna malipo mengine yatakayochukuliwa. Usajili unatumika hadi {date}. Uusitishe?",
+    "contact": "Wasiliana na msaada",
+    "terms": "Masharti",
+    "privacy": "Faragha",
+    "refund": "Kurudishiwa pesa"
   },
   "studio": {
     "voices": "Sauti",
@@ -139,7 +143,6 @@
     "month": "Kila mwezi",
     "year": "Kila mwaka",
     "perMonth": "/ mwezi",
-    "perYear": "/ mwaka",
     "tokensPerMonth": "Tokeni {tokens, number} kwa mwezi",
     "limitNote": "Kila mwezi huanza na tokeni zote, na ambazo hazikutumika haziendi mwezi ujao. Usajili hujirudia wenyewe na unaweza kuusitisha wakati wowote.",
     "promo": "Msimbo wa ofa"

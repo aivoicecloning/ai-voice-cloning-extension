@@ -33,7 +33,11 @@
     "renews": "Fornyes {date}",
     "worksUntil": "Gjelder til {date}",
     "cancelSubscription": "Si opp abonnement",
-    "cancelConfirm": "Det trekkes ikke flere betalinger. Abonnementet gjelder til {date}. Vil du si det opp?"
+    "cancelConfirm": "Det trekkes ikke flere betalinger. Abonnementet gjelder til {date}. Vil du si det opp?",
+    "contact": "Kontakt support",
+    "terms": "Vilkår",
+    "privacy": "Personvern",
+    "refund": "Refusjon"
   },
   "studio": {
     "voices": "Stemme",
@@ -139,7 +143,6 @@
     "month": "Månedlig",
     "year": "Årlig",
     "perMonth": "/ måned",
-    "perYear": "/ år",
     "tokensPerMonth": "{tokens, number} tokens i måneden",
     "limitNote": "Hver måned starter med fullt antall tokens, og ubrukte overføres ikke. Abonnementet fornyes automatisk, og du kan si det opp når som helst.",
     "promo": "Rabattkode"

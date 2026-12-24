@@ -33,7 +33,11 @@
     "renews": "Diperpanjang {date}",
     "worksUntil": "Berlaku hingga {date}",
     "cancelSubscription": "Batalkan langganan",
-    "cancelConfirm": "Tidak akan ada penagihan lagi. Langganan berlaku hingga {date}. Batalkan?"
+    "cancelConfirm": "Tidak akan ada penagihan lagi. Langganan berlaku hingga {date}. Batalkan?",
+    "contact": "Hubungi dukungan",
+    "terms": "Ketentuan",
+    "privacy": "Privasi",
+    "refund": "Pengembalian dana"
   },
   "studio": {
     "voices": "Suara",
@@ -139,7 +143,6 @@
     "month": "Bulanan",
     "year": "Tahunan",
     "perMonth": "/ bulan",
-    "perYear": "/ tahun",
     "tokensPerMonth": "{tokens, number} token per bulan",
     "limitNote": "Setiap bulan dimulai dengan jumlah token penuh, sisanya tidak terbawa. Langganan diperpanjang otomatis dan bisa dibatalkan kapan saja.",
     "promo": "Kode promo"
