@@ -93,6 +93,17 @@ assert.deepEqual(await paywall.boundingBox(), place);
 step("a click on Buy shows that the payment is being prepared, and after cancelling a late answer opens nothing");
 
 await holdAnswer();
+await tab.keyboard.down("Enter");
+await preparing.waitFor();
+await tab.keyboard.down("Enter"); // A held key is sent again and again, now to the button of the window.
+await tab.keyboard.up("Enter");
+await pause(300);
+assert.equal(await preparing.count(), 1);
+await cancel.press("Enter");
+assert.equal(await preparing.count(), 0);
+step("holding Enter on Buy does not cancel, pressing it once more does");
+
+await holdAnswer();
 // The first press of a double click opens the window, the second one meets its button.
 await buy.evaluate((button, { x, y, width }) => {
   Object.assign(button.style, { position: "fixed", left: `${x}px`, top: `${y}px`, width: `${width}px`, zIndex: 1 });
@@ -105,7 +116,7 @@ let card = await until("the page of the card opens in a tab", cardPage);
 await until("the page of the card is in front", () => isActive(card));
 assert.equal(await tab.getByRole("dialog").count(), 0);
 const order = { packageId: "payg", locale: "en", returnPath: "/app" };
-assert.deepEqual(await worker.evaluate(() => globalThis.orders), [order, order]);
+assert.deepEqual(await worker.evaluate(() => globalThis.orders), [order, order, order]);
 step("without tokens the packages are shown, and the page of the card opens in a new tab, also after a double click");
 
 await setState("paid");

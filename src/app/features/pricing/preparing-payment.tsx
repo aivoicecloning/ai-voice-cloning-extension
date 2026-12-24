@@ -42,9 +42,12 @@ export function PreparingPayment({ onCancel }: { onCancel: () => void }) {
         <p className="mt-2 text-muted">{t("preparingHint")}</p>
         <button
           type="button"
+          // The second half of a double click on "Buy" can land here, and so do the repeats of a held Enter.
           onClick={(event) => {
-            // The second half of a double click on "Buy" can land here.
             if (event.detail < 2) cancel(event);
+          }}
+          onKeyDown={(event) => {
+            if (event.repeat) event.preventDefault();
           }}
           className={`${secondaryButton} mt-6 min-w-40`}
         >
