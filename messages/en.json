@@ -136,7 +136,6 @@
     "year": "Yearly",
     "perMonth": "/ month",
     "tokensPerMonth": "{tokens, number} tokens a month",
-    "billedYearly": "{price} charged once a year",
     "limitNote": "Every month starts with the full number of tokens, unused ones do not carry over. The subscription renews by itself, you can cancel it at any time.",
     "promo": "Promo code"
   },

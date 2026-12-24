@@ -136,7 +136,6 @@
     "year": "Vuosi",
     "perMonth": "/ kk",
     "tokensPerMonth": "{tokens, number} tokenia kuukaudessa",
-    "billedYearly": "{price} kerran vuodessa",
     "limitNote": "Joka kuukausi alkaa täydellä tokenmäärällä, eivätkä käyttämättömät siirry. Tilaus uusiutuu itsestään, ja voit perua sen milloin tahansa.",
     "promo": "Alennuskoodi"
   },

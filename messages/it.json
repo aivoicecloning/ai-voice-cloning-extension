@@ -136,7 +136,6 @@
     "year": "Annuale",
     "perMonth": "/ mese",
     "tokensPerMonth": "{tokens, number} token al mese",
-    "billedYearly": "{price} in un unico pagamento l’anno",
     "limitNote": "Ogni mese inizia con tutti i token, quelli non usati non si accumulano. L’abbonamento si rinnova da solo e puoi disdirlo in qualsiasi momento.",
     "promo": "Codice promozionale"
   },

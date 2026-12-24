@@ -136,7 +136,6 @@
     "year": "Kila mwaka",
     "perMonth": "/ mwezi",
     "tokensPerMonth": "Tokeni {tokens, number} kwa mwezi",
-    "billedYearly": "{price} hulipwa mara moja kwa mwaka",
     "limitNote": "Kila mwezi huanza na tokeni zote, na ambazo hazikutumika haziendi mwezi ujao. Usajili hujirudia wenyewe na unaweza kuusitisha wakati wowote.",
     "promo": "Msimbo wa ofa"
   },

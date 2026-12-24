@@ -136,7 +136,6 @@
     "year": "Hàng năm",
     "perMonth": "/ tháng",
     "tokensPerMonth": "{tokens, number} token mỗi tháng",
-    "billedYearly": "{price} trả một lần mỗi năm",
     "limitNote": "Mỗi tháng bắt đầu với đủ số token, phần chưa dùng không chuyển sang tháng sau. Gói đăng ký tự gia hạn và bạn có thể hủy bất cứ lúc nào.",
     "promo": "Mã khuyến mãi"
   },

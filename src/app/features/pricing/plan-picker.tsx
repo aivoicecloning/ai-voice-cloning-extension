@@ -104,11 +104,6 @@ export function PlanPicker({ packages, initial, isBusy, onBuy }: Props) {
                   {months > 0 && <span className="inline-block text-sm text-muted">&nbsp;{t("perMonth")}</span>}
                 </span>
                 <span className="max-sm:col-span-full max-sm:text-sm sm:mt-3">{t(months > 0 ? "tokensPerMonth" : "tokens", { tokens })}</span>
-                {months === 12 && (
-                  <span className="text-sm text-muted max-sm:col-span-full sm:mt-1">
-                    {t("billedYearly", { price: formatPrice(price, currency) })}
-                  </span>
-                )}
               </label>
             </li>
           );

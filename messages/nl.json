@@ -136,7 +136,6 @@
     "year": "Jaarlijks",
     "perMonth": "/ maand",
     "tokensPerMonth": "{tokens, number} tokens per maand",
-    "billedYearly": "{price} één keer per jaar",
     "limitNote": "Elke maand begint met het volledige aantal tokens, ongebruikte gaan niet mee. Het abonnement wordt vanzelf verlengd en je kunt het altijd opzeggen.",
     "promo": "Kortingscode"
   },

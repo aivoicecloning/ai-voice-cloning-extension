@@ -136,7 +136,6 @@
     "year": "Annuel",
     "perMonth": "/ mois",
     "tokensPerMonth": "{tokens, number} jetons par mois",
-    "billedYearly": "{price} en un seul paiement par an",
     "limitNote": "Chaque mois commence avec tous les jetons, ceux qui restent ne sont pas reportés. L’abonnement se renouvelle tout seul et peut être résilié à tout moment.",
     "promo": "Code promo"
   },

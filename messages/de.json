@@ -136,7 +136,6 @@
     "year": "Jährlich",
     "perMonth": "/ Monat",
     "tokensPerMonth": "{tokens, number} Token im Monat",
-    "billedYearly": "{price} einmal im Jahr",
     "limitNote": "Jeder Monat beginnt mit der vollen Zahl an Token, nicht genutzte verfallen. Das Abo verlängert sich automatisch und ist jederzeit kündbar.",
     "promo": "Gutscheincode"
   },

@@ -136,7 +136,6 @@
     "year": "Tahunan",
     "perMonth": "/ bulan",
     "tokensPerMonth": "{tokens, number} token per bulan",
-    "billedYearly": "{price} dibayar sekali setahun",
     "limitNote": "Setiap bulan dimulai dengan jumlah token penuh, sisanya tidak terbawa. Langganan diperpanjang otomatis dan bisa dibatalkan kapan saja.",
     "promo": "Kode promo"
   },
