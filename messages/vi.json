@@ -56,8 +56,8 @@
     "fileUnreadable": "Chỉ mở được tệp văn bản thuần dung lượng tối đa 1 MB.",
     "counter": "{count, number} trên {max, number} ký tự",
     "speakIn": "Ngôn ngữ đọc",
-    "originalLanguage": "Ngôn ngữ mặc định",
     "translateHint": "Văn bản bằng ngôn ngữ khác sẽ được dịch",
+    "noTranslateHint": "Văn bản phải bằng ngôn ngữ của giọng",
     "allowExternal": "Nhanh hơn: cho phép gửi mẫu giọng và văn bản đến dịch vụ đối tác",
     "allowExternalHint": "Nếu không, quá trình có thể mất vài phút.",
     "generate": "Tạo giọng đọc",
@@ -80,7 +80,6 @@
     "progressSlow": "Không dùng dịch vụ đối tác thì có thể mất vài phút. Bạn có thể đóng trang: bản ghi sẽ xuất hiện trong danh sách bên dưới.",
     "status": {
       "queued": "Đang chờ đến lượt",
-      "running": "Đang tạo",
       "failed": "Không tạo được, đã hoàn token"
     },
     "fallback": "Do dịch vụ đối tác tạo, giọng có thể hơi khác",

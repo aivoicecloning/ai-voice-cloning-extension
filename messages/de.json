@@ -56,8 +56,8 @@
     "fileUnreadable": "Nur einfache Textdateien bis 1 MB können geöffnet werden.",
     "counter": "{count, number} von {max, number} Zeichen",
     "speakIn": "Sprechen auf",
-    "originalLanguage": "Standardsprache",
     "translateHint": "Ein Text in einer anderen Sprache wird übersetzt",
+    "noTranslateHint": "Der Text muss in der Sprache der Stimme sein",
     "allowExternal": "Schneller: Stimmprobe und Text dürfen an einen Partnerdienst gesendet werden",
     "allowExternalHint": "Ohne diese Erlaubnis kann es mehrere Minuten dauern.",
     "generate": "Vertonen",
@@ -80,7 +80,6 @@
     "progressSlow": "Ohne den Partnerdienst kann es mehrere Minuten dauern. Sie können die Seite schließen: Die Aufnahme erscheint in der Liste unten.",
     "status": {
       "queued": "In der Warteschlange",
-      "running": "Wird aufgenommen",
       "failed": "Nicht aufgenommen, Token erstattet"
     },
     "fallback": "Von einem Partnerdienst erstellt, die Stimme kann leicht abweichen",

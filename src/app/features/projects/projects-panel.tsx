@@ -127,7 +127,7 @@ export function ProjectsPanel(props: Props) {
                 </button>
               </div>
               {(isExpanded || isCurrent) && (
-                <div className={isExpanded ? undefined : "lg:hidden"}>
+                <div className={`lg:ms-6 ${isExpanded ? "" : "lg:hidden"}`}>
                   <ul className="lg:mt-1">
                     {texts.map((text) => (
                       <TextItem

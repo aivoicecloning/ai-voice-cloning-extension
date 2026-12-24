@@ -56,8 +56,8 @@
     "fileUnreadable": "Ni faili za maandishi ya kawaida za hadi MB 1 tu zinazoweza kufunguliwa.",
     "counter": "Herufi {count, number} kati ya {max, number}",
     "speakIn": "Lugha ya usemi",
-    "originalLanguage": "Lugha chaguomsingi",
     "translateHint": "Maandishi ya lugha nyingine yatatafsiriwa",
+    "noTranslateHint": "Maandishi lazima yawe katika lugha ya sauti",
     "allowExternal": "Haraka zaidi: ruhusu sampuli ya sauti na maandishi kutumwa kwa huduma mshirika",
     "allowExternalHint": "Bila hii, inaweza kuchukua dakika kadhaa.",
     "generate": "Tengeneza usemi",
@@ -80,7 +80,6 @@
     "progressSlow": "Bila huduma mshirika inaweza kuchukua dakika kadhaa. Unaweza kufunga ukurasa: rekodi itaonekana kwenye orodha hapa chini.",
     "status": {
       "queued": "Inasubiri zamu",
-      "running": "Inatengenezwa",
       "failed": "Haikutengenezwa, tokeni zimerudishwa"
     },
     "fallback": "Imetengenezwa na huduma mshirika, sauti inaweza kutofautiana kidogo",

@@ -23,7 +23,7 @@ const textId = await worker.evaluate(async (site) => {
   for (const text of ["The first text from a website. ".repeat(20), "The second one", "The third one"]) {
     saved = await send(`projects/${projectId}/texts`, { text });
   }
-  // The stand does not speak every language of the voices.
+  // A voice speaks its own language, so a text in another one would have to be translated first.
   const { id: voiceId } = (await load("voices")).find(({ language }) => language === "en");
   for (let number = 0; number < 2; number++) {
     await send("speech", { voiceId, text: saved.text, language: null, allowExternal: true, projectId, textId: saved.id });
@@ -153,6 +153,12 @@ async function check({ page, setWidth }, locale) {
           recordings.getBoundingClientRect().bottom - nav.bottom,
         ];
         if (gaps.some((gap) => Math.abs(gap) > 1)) clipped.push(`the projects do not end with the recordings: ${gaps}`);
+        const startOf = (selector) => {
+          const { left, right } = document.querySelector(selector).getBoundingClientRect();
+          return document.dir === "rtl" ? nav.right - right : left - nav.left;
+        };
+        const shift = startOf("main nav > ul li li input") - startOf("main nav > ul button");
+        if (shift < 24) clipped.push(`texts do not stand under the name of their project: ${shift}`);
       }
       return clipped;
     }, width >= WIDE);

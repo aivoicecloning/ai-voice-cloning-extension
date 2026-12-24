@@ -63,6 +63,10 @@ const draftProject = sql(`SELECT p."Name" FROM speech.project_texts t JOIN speec
 assert.equal(draftProject, "Default");
 await again.getByRole("textbox", { name: "Text", exact: true }).fill("Draft that must survive");
 await again.getByRole("radio").first().check({ force: true });
+const speakIn = again.getByRole("combobox", { name: "Speak in" }).getByRole("option");
+await speakIn.filter({ hasText: "German" }).waitFor({ state: "attached" });
+// Voices speak it, but there is no translator for it.
+assert.equal(await speakIn.filter({ hasText: "Khmer" }).count(), 0);
 await again.getByRole("button", { name: "Generate speech" }).click();
 await again.getByText("Ready to play").waitFor({ timeout: 30_000 });
 await again.getByRole("button", { name: "Play", exact: true }).first().click();

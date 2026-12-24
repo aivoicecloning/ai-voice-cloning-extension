@@ -56,8 +56,8 @@
     "fileUnreadable": "Si possono aprire solo file di testo semplice fino a 1 MB.",
     "counter": "{count, number} di {max, number} caratteri",
     "speakIn": "Parla in",
-    "originalLanguage": "Lingua predefinita",
     "translateHint": "Un testo in un’altra lingua verrà tradotto",
+    "noTranslateHint": "Il testo deve essere nella lingua della voce",
     "allowExternal": "Più veloce: consento l’invio del campione di voce e del testo a un servizio partner",
     "allowExternalHint": "Senza questo consenso possono servire diversi minuti.",
     "generate": "Genera audio",
@@ -80,7 +80,6 @@
     "progressSlow": "Senza il servizio partner possono servire diversi minuti. Puoi chiudere la pagina: la registrazione apparirà nell’elenco qui sotto.",
     "status": {
       "queued": "In coda",
-      "running": "In registrazione",
       "failed": "Non registrato, token restituiti"
     },
     "fallback": "Fatto da un servizio partner, la voce può differire leggermente",

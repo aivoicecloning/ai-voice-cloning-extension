@@ -21,6 +21,7 @@ export type Draft = {
   /** The saved text that is being changed. */
   textId?: string;
   voiceId?: string;
+  /** Empty while the voice speaks its own language. */
   language: string;
   projectId?: string;
 };

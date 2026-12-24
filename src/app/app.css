@@ -47,15 +47,15 @@
   --color-danger: var(--danger);
   --color-on-danger: var(--on-danger);
   --font-sans: var(--font-family);
-  --animate-sound-wave: sound-wave 0.9s ease-in-out infinite;
+  --animate-progress: progress 1.8s linear infinite;
 
-  @keyframes sound-wave {
-    0%,
-    100% {
-      transform: scaleY(0.25);
+  /* From one end of the track to the other for a part as wide as 40% of it. */
+  @keyframes progress {
+    from {
+      transform: translateX(-100%);
     }
-    50% {
-      transform: scaleY(1);
+    to {
+      transform: translateX(250%);
     }
   }
 }
@@ -102,7 +102,19 @@
   ::before,
   ::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  /* Without a sign of work a page looks broken, so these stay and only become slower. */
+  .animate-spin,
+  .animate-progress,
+  .animate-pulse {
+    animation-duration: 3s !important;
+    animation-iteration-count: infinite !important;
+  }
+  .animate-spin {
+    animation-duration: 1.5s !important;
   }
 }
 

@@ -1,12 +1,12 @@
 import { useTranslations } from "use-intl";
 import { Icon } from "@/components/icons";
+import { Spinner } from "@/components/spinner";
 import { iconButton } from "@/components/styles";
 import { api, type Recording } from "@/lib/api";
 import { download } from "@/lib/files";
 import { useErrorText } from "@/lib/use-error-text";
 import { useLanguageNames } from "@/lib/use-language-names";
 import { Player } from "./player";
-import { SoundWave } from "./sound-wave";
 
 type Props = { recording: Recording; onDelete: (id: string) => void };
 
@@ -37,12 +37,19 @@ export function RecordingItem({ recording, onDelete }: Props) {
         {status === "completed" ? (
           <Player path={api.audioPath(id)} />
         ) : (
-          <div role="status" className="flex-1">
-            <p className={`flex items-center gap-3 font-medium ${status === "failed" ? "text-record" : "text-accent"}`}>
-              {!isFinished && <SoundWave />}
-              {t(`status.${status}`)}
-            </p>
-            {recording.errorCode && <p className="text-sm text-muted">{errorText(recording.errorCode)}</p>}
+          <div role="status" className="flex flex-1 items-center gap-3">
+            {!isFinished && (
+              // In the place of the button that will play the recording.
+              <span className="flex size-11 items-center justify-center rounded-full bg-accent-soft text-accent">
+                <Spinner />
+              </span>
+            )}
+            <div>
+              <p className={`font-medium ${status === "failed" ? "text-record" : "text-accent"}`}>
+                {t(status === "running" ? "generating" : `status.${status}`)}
+              </p>
+              {recording.errorCode && <p className="text-sm text-muted">{errorText(recording.errorCode)}</p>}
+            </div>
           </div>
         )}
         {status === "completed" && (

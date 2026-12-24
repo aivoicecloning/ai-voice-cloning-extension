@@ -56,8 +56,8 @@
     "fileUnreadable": "Only plain text files up to 1 MB can be opened.",
     "counter": "{count, number} of {max, number} characters",
     "speakIn": "Speak in",
-    "originalLanguage": "Default language",
     "translateHint": "A text in another language will be translated",
+    "noTranslateHint": "The text must be in the language of the voice",
     "allowExternal": "Make it faster: allow sending the voice sample and the text to a partner service",
     "allowExternalHint": "Without this it may take several minutes.",
     "generate": "Generate speech",
@@ -80,7 +80,6 @@
     "progressSlow": "Without the partner service this may take several minutes. You can close the page: the recording will appear in the list below.",
     "status": {
       "queued": "Waiting in line",
-      "running": "Recording",
       "failed": "Not recorded, tokens returned"
     },
     "fallback": "Made by a partner service, the voice may differ slightly",

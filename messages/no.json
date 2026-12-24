@@ -56,8 +56,8 @@
     "fileUnreadable": "Bare vanlige tekstfiler på opptil 1 MB kan åpnes.",
     "counter": "{count, number} av {max, number} tegn",
     "speakIn": "Snakk på",
-    "originalLanguage": "Standardspråk",
     "translateHint": "En tekst på et annet språk blir oversatt",
+    "noTranslateHint": "Teksten må være på stemmens språk",
     "allowExternal": "Raskere: jeg tillater at stemmeprøven og teksten sendes til en partnertjeneste",
     "allowExternalHint": "Uten dette kan det ta flere minutter.",
     "generate": "Lag tale",
@@ -80,7 +80,6 @@
     "progressSlow": "Uten partnertjenesten kan det ta flere minutter. Du kan lukke siden: opptaket dukker opp i listen nedenfor.",
     "status": {
       "queued": "Venter i kø",
-      "running": "Tas opp",
       "failed": "Ikke tatt opp, tokens returnert"
     },
     "fallback": "Laget av en partnertjeneste, stemmen kan avvike litt",
