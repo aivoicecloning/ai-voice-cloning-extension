@@ -8,6 +8,7 @@ const RETURN = `${SITE}/app?order=1`;
 
 await worker.evaluate((card) => {
   globalThis.orders = [];
+  globalThis.failures = [];
   globalThis.state = "pending";
   const send = globalThis.fetch;
   globalThis.fetch = async (url, options) => {
@@ -22,7 +23,8 @@ await worker.evaluate((card) => {
     }
     if (path === "billing/orders") {
       globalThis.orders.push(JSON.parse(options.body));
-      return json({ orderId: "1", url: card });
+      const failure = globalThis.failures.shift();
+      return failure ? json({ code: failure.code }, failure.status) : json({ orderId: "1", url: card });
     }
     if (path === "billing/orders/1") return json({ state: globalThis.state, tokens: 200_000 });
     return send(url, options);
@@ -76,8 +78,29 @@ await tab.getByRole("status").getByRole("button", { name: "Buy tokens" }).click(
 await paywall.waitFor();
 step("whoever closes the page of the card is told that nothing is paid, and can try again");
 
+await worker.evaluate(() => {
+  globalThis.failures = [{ status: 400, code: "email_refused" }, { status: 503, code: "service_unavailable" }];
+});
 await paywall.getByRole("button", { name: /Buy.*Start/ }).click();
-card = await until("the page of the card opens once more", cardPage);
+await paywall.getByRole("alert").getByText("This email address cannot be used for the payment. Enter another one.").waitFor();
+const email = paywall.getByLabel("Email for the receipt");
+const pay = paywall.getByRole("button", { name: "Buy", exact: true });
+assert.equal(await email.inputValue(), sql(`SELECT "Email" FROM identity.users WHERE "Id"='${user}'`));
+await tab.screenshot({ path: "/results/other-email.png" });
+await email.fill("other@example.com");
+await pay.click();
+await paywall.getByRole("alert").getByText("temporarily unavailable").waitFor();
+assert.equal(await email.inputValue(), "other@example.com");
+await pay.click();
+card = await until("the page of the card opens for the other address", cardPage);
+assert.deepEqual(await worker.evaluate(() => globalThis.orders.at(-1)), {
+  packageId: "start",
+  email: "other@example.com",
+  locale: "en",
+  returnPath: "/app",
+});
+step("an address that the payment system refuses can be replaced, and it is not typed twice");
+
 await tab.close();
 await card.goto(RETURN);
 await pause(1000);

@@ -29,7 +29,7 @@ export type StartState = { locale: string; draft: Draft | null };
 
 export type Purchase = {
   packageId: string;
-  /** Only for accounts without an email address. */
+  /** Only when the account has no email address or has one that the payment system refuses. */
   email: string | undefined;
   locale: Locale;
   windowId: number;

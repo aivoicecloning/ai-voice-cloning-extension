@@ -155,7 +155,8 @@
     "external_required": "Vores egne servere kunne ikke lave optagelsen. Tillad behandling hos en partnertjeneste, og prøv igen.",
     "project_limit_reached": "Du har nået grænsen for antal projekter. Slet et for at tilføje et nyt.",
     "text_count_invalid": "Der er for mange tekster på én gang. Vælg færre.",
-    "email_invalid": "Indtast en gyldig e-mailadresse."
+    "email_invalid": "Indtast en gyldig e-mailadresse.",
+    "email_refused": "Denne e-mailadresse kan ikke bruges til betalingen. Indtast en anden."
   },
   "projects": {
     "title": "Projekter",

@@ -155,7 +155,8 @@
     "external_required": "Hindi nagawa ng mga server namin ang recording. Payagan ang pagproseso ng partner na serbisyo at subukan ulit.",
     "project_limit_reached": "Naabot na ang limitasyon ng mga proyekto. Magbura ng isa para makapagdagdag.",
     "text_count_invalid": "Masyadong maraming teksto nang sabay-sabay. Bawasan ang napili.",
-    "email_invalid": "Maglagay ng tamang email address."
+    "email_invalid": "Maglagay ng tamang email address.",
+    "email_refused": "Hindi magagamit ang email address na ito sa pagbabayad. Maglagay ng iba."
   },
   "projects": {
     "title": "Mga proyekto",

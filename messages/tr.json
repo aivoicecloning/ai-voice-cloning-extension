@@ -155,7 +155,8 @@
     "external_required": "Kendi sunucularımız kaydı yapamadı. İş ortağı bir hizmetin işlemesine izin verip tekrar deneyin.",
     "project_limit_reached": "Proje sınırına ulaştınız. Yeni bir proje eklemek için birini silin.",
     "text_count_invalid": "Bir seferde çok fazla metin var. Daha azını seçin.",
-    "email_invalid": "Geçerli bir e-posta adresi girin."
+    "email_invalid": "Geçerli bir e-posta adresi girin.",
+    "email_refused": "Bu e-posta adresi ödeme için kullanılamaz. Başka bir adres girin."
   },
   "projects": {
     "title": "Projeler",

@@ -155,7 +155,8 @@
     "external_required": "Omat palvelimemme eivät pystyneet tekemään tallennetta. Salli käsittely kumppanipalvelussa ja yritä uudelleen.",
     "project_limit_reached": "Projektien enimmäismäärä on täynnä. Poista yksi, jotta voit lisätä uuden.",
     "text_count_invalid": "Liian monta tekstiä kerralla. Valitse vähemmän.",
-    "email_invalid": "Anna oikea sähköpostiosoite."
+    "email_invalid": "Anna oikea sähköpostiosoite.",
+    "email_refused": "Tätä sähköpostiosoitetta ei voi käyttää maksuun. Anna toinen osoite."
   },
   "projects": {
     "title": "Projektit",

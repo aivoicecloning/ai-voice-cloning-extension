@@ -155,7 +155,8 @@
     "external_required": "Our own servers could not make the recording. Allow processing by a partner service and try again.",
     "project_limit_reached": "You have reached the limit of projects. Delete one to add another.",
     "text_count_invalid": "Too many texts at once. Select fewer.",
-    "email_invalid": "Enter a correct email address."
+    "email_invalid": "Enter a correct email address.",
+    "email_refused": "This email address cannot be used for the payment. Enter another one."
   },
   "projects": {
     "title": "Projects",

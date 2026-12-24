@@ -155,7 +155,8 @@
     "external_required": "Seva zetu hazikuweza kutengeneza rekodi. Ruhusu huduma mshirika ifanye kazi na ujaribu tena.",
     "project_limit_reached": "Umefikia kikomo cha miradi. Futa mmoja ili kuongeza mwingine.",
     "text_count_invalid": "Maandishi ni mengi mno kwa mara moja. Chagua machache.",
-    "email_invalid": "Weka anwani sahihi ya barua pepe."
+    "email_invalid": "Weka anwani sahihi ya barua pepe.",
+    "email_refused": "Anwani hii ya barua pepe haiwezi kutumika kwa malipo. Weka nyingine."
   },
   "projects": {
     "title": "Miradi",

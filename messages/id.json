@@ -155,7 +155,8 @@
     "external_required": "Server kami tidak bisa membuat rekaman. Izinkan pemrosesan oleh layanan mitra dan coba lagi.",
     "project_limit_reached": "Batas jumlah proyek sudah tercapai. Hapus satu untuk menambah yang lain.",
     "text_count_invalid": "Terlalu banyak teks sekaligus. Pilih lebih sedikit.",
-    "email_invalid": "Masukkan alamat email yang benar."
+    "email_invalid": "Masukkan alamat email yang benar.",
+    "email_refused": "Alamat email ini tidak dapat digunakan untuk pembayaran. Masukkan alamat lain."
   },
   "projects": {
     "title": "Proyek",

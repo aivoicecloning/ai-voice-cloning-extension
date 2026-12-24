@@ -155,7 +155,8 @@
     "external_required": "Våra egna servrar kunde inte göra inspelningen. Tillåt behandling hos en partnertjänst och försök igen.",
     "project_limit_reached": "Du har nått gränsen för antal projekt. Radera ett för att lägga till ett nytt.",
     "text_count_invalid": "För många texter på en gång. Välj färre.",
-    "email_invalid": "Ange en giltig e-postadress."
+    "email_invalid": "Ange en giltig e-postadress.",
+    "email_refused": "Den här e-postadressen kan inte användas för betalningen. Ange en annan."
   },
   "projects": {
     "title": "Projekt",

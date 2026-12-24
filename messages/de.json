@@ -155,7 +155,8 @@
     "external_required": "Unsere eigenen Server konnten die Aufnahme nicht erstellen. Erlauben Sie die Verarbeitung durch einen Partnerdienst und versuchen Sie es erneut.",
     "project_limit_reached": "Sie haben die Höchstzahl an Projekten erreicht. Löschen Sie eines, um ein neues hinzuzufügen.",
     "text_count_invalid": "Das sind zu viele Texte auf einmal. Wählen Sie weniger aus.",
-    "email_invalid": "Bitte geben Sie eine gültige E-Mail-Adresse ein."
+    "email_invalid": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+    "email_refused": "Mit dieser E-Mail-Adresse kann nicht bezahlt werden. Bitte geben Sie eine andere ein."
   },
   "projects": {
     "title": "Projekte",

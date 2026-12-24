@@ -155,7 +155,8 @@
     "external_required": "Pelayan kami tidak dapat membuat rakaman. Benarkan pemprosesan oleh perkhidmatan rakan kongsi dan cuba lagi.",
     "project_limit_reached": "Had bilangan projek telah dicapai. Padam satu untuk menambah yang lain.",
     "text_count_invalid": "Terlalu banyak teks sekali gus. Pilih lebih sedikit.",
-    "email_invalid": "Masukkan alamat e-mel yang betul."
+    "email_invalid": "Masukkan alamat e-mel yang betul.",
+    "email_refused": "Alamat e-mel ini tidak boleh digunakan untuk pembayaran. Masukkan alamat lain."
   },
   "projects": {
     "title": "Projek",

@@ -9,6 +9,10 @@ import { useLoad } from "@/lib/use-load";
 import { openPayment } from "@/lib/view";
 import { findBestValue, PackageCard } from "./package-card";
 
+/** With another address the payment will go through. */
+const isAboutEmail = (error: unknown) =>
+  error instanceof ApiError && ["email_invalid", "email_refused"].includes(error.code);
+
 /** A package is chosen, the person signs in if needed, and the page where the card is entered opens by itself. */
 export function Paywall({ onClose }: { onClose: () => void }) {
   const t = useTranslations("pricing");
@@ -37,7 +41,8 @@ export function Paywall({ onClose }: { onClose: () => void }) {
       setIsEmailNeeded(true);
     } catch (reason) {
       setError(reason);
-      setIsEmailNeeded(reason instanceof ApiError && reason.code === "email_invalid");
+      // A failure of another kind leaves the form open, so that the address is not typed again.
+      setIsEmailNeeded((isNeeded) => isNeeded || isAboutEmail(reason));
     }
     setIsBusy(false);
   }
@@ -59,7 +64,17 @@ export function Paywall({ onClose }: { onClose: () => void }) {
         <form onSubmit={submitEmail} className="mt-5 grid gap-5">
           <label className="grid gap-1.5 text-[15px]">
             {t("email")}
-            <input name="email" type="email" autoComplete="email" required maxLength={254} autoFocus dir="ltr" className={field} />
+            <input
+              name="email"
+              type="email"
+              defaultValue={session?.email ?? undefined}
+              autoComplete="email"
+              required
+              maxLength={254}
+              autoFocus
+              dir="ltr"
+              className={field}
+            />
           </label>
           <button type="submit" disabled={isBusy} className={primaryButton}>
             {t("buy")}

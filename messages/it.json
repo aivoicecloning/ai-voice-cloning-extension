@@ -155,7 +155,8 @@
     "external_required": "I nostri server non sono riusciti a creare la registrazione. Consenti l’elaborazione da parte di un servizio partner e riprova.",
     "project_limit_reached": "Hai raggiunto il limite di progetti. Eliminane uno per aggiungerne un altro.",
     "text_count_invalid": "Troppi testi in una volta. Selezionane di meno.",
-    "email_invalid": "Inserisci un indirizzo email valido."
+    "email_invalid": "Inserisci un indirizzo email valido.",
+    "email_refused": "Questo indirizzo email non può essere usato per il pagamento. Inseriscine un altro."
   },
   "projects": {
     "title": "Progetti",

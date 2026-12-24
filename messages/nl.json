@@ -155,7 +155,8 @@
     "external_required": "Onze eigen servers konden de opname niet maken. Sta verwerking door een partnerdienst toe en probeer het opnieuw.",
     "project_limit_reached": "Je hebt het maximale aantal projecten bereikt. Verwijder er een om een nieuw toe te voegen.",
     "text_count_invalid": "Te veel teksten tegelijk. Selecteer er minder.",
-    "email_invalid": "Vul een geldig e-mailadres in."
+    "email_invalid": "Vul een geldig e-mailadres in.",
+    "email_refused": "Dit e-mailadres kan niet voor de betaling worden gebruikt. Vul een ander adres in."
   },
   "projects": {
     "title": "Projecten",

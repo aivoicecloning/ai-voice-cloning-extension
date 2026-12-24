@@ -155,7 +155,8 @@
     "external_required": "Nossos servidores não conseguiram fazer a gravação. Permita o processamento por um serviço parceiro e tente novamente.",
     "project_limit_reached": "Você atingiu o limite de projetos. Exclua um para adicionar outro.",
     "text_count_invalid": "São textos demais de uma vez. Selecione menos.",
-    "email_invalid": "Digite um endereço de e-mail válido."
+    "email_invalid": "Digite um endereço de e-mail válido.",
+    "email_refused": "Este endereço de e-mail não pode ser usado para o pagamento. Digite outro."
   },
   "projects": {
     "title": "Projetos",

@@ -155,7 +155,8 @@
     "external_required": "Nasze serwery nie mogły wykonać nagrania. Zezwól na przetwarzanie przez serwis partnerski i spróbuj ponownie.",
     "project_limit_reached": "Osiągnięto limit projektów. Usuń jeden, aby dodać kolejny.",
     "text_count_invalid": "Zbyt wiele tekstów naraz. Zaznacz mniej.",
-    "email_invalid": "Podaj poprawny adres e-mail."
+    "email_invalid": "Podaj poprawny adres e-mail.",
+    "email_refused": "Tego adresu e-mail nie można użyć do płatności. Podaj inny."
   },
   "projects": {
     "title": "Projekty",
