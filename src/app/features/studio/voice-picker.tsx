@@ -13,7 +13,7 @@ type Props = {
   voices: Voice[] | undefined;
   hasFailed: boolean;
   selectedId: string | undefined;
-  onSelect: (id: string) => void;
+  onSelect: (voice: Voice) => void;
   /** With a sample that is already chosen, or without one to record it. */
   onAdd: (sample?: File) => void;
   onDelete: (voice: Voice) => void;
@@ -109,7 +109,7 @@ export function VoicePicker({ voices, hasFailed, selectedId, onSelect, onAdd, on
                 type="radio"
                 name="voice"
                 checked={voice.id === selectedId}
-                onChange={() => onSelect(voice.id)}
+                onChange={() => onSelect(voice)}
                 className="sr-only"
               />
               <span className="truncate font-medium">{voice.name}</span>

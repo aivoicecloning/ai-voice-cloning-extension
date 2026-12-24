@@ -52,8 +52,8 @@
     "fileUnreadable": "Yalnızca 1 MB’a kadar düz metin dosyaları açılabilir.",
     "counter": "{count, number} / {max, number} karakter",
     "speakIn": "Konuşma dili",
-    "originalLanguage": "Varsayılan dil",
     "translateHint": "Başka dildeki metin çevrilir",
+    "noTranslateHint": "Metin, sesin dilinde olmalı",
     "allowExternal": "Daha hızlı: ses örneğinin ve metnin iş ortağı bir hizmete gönderilmesine izin veriyorum",
     "allowExternalHint": "Bu izin olmadan birkaç dakika sürebilir.",
     "generate": "Seslendir",
@@ -76,7 +76,6 @@
     "progressSlow": "İş ortağı hizmeti olmadan birkaç dakika sürebilir. Sayfayı kapatabilirsiniz: kayıt aşağıdaki listede görünecek.",
     "status": {
       "queued": "Sırada bekliyor",
-      "running": "Kaydediliyor",
       "failed": "Kaydedilemedi, tokenlar iade edildi"
     },
     "fallback": "İş ortağı bir hizmet tarafından yapıldı, ses biraz farklı olabilir",

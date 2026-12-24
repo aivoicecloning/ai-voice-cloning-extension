@@ -52,8 +52,8 @@
     "fileUnreadable": "Plain text file na hanggang 1 MB lang ang mabubuksan.",
     "counter": "{count, number} sa {max, number} character",
     "speakIn": "Wika ng pagsasalita",
-    "originalLanguage": "Default na wika",
     "translateHint": "Isasalin ang tekstong nasa ibang wika",
+    "noTranslateHint": "Dapat nasa wika ng boses ang teksto",
     "allowExternal": "Mas mabilis: payagang ipadala ang sample ng boses at teksto sa partner na serbisyo",
     "allowExternalHint": "Kung wala ito, puwedeng umabot ng ilang minuto.",
     "generate": "Gumawa ng pagsasalita",
@@ -76,7 +76,6 @@
     "progressSlow": "Kung walang partner na serbisyo, puwedeng umabot ng ilang minuto. Puwede mong isara ang page: lalabas ang recording sa listahan sa ibaba.",
     "status": {
       "queued": "Naghihintay ng turno",
-      "running": "Ginagawa",
       "failed": "Hindi nagawa, ibinalik ang mga token"
     },
     "fallback": "Gawa ng partner na serbisyo, maaaring bahagyang iba ang boses",

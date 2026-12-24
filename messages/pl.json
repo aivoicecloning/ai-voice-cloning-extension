@@ -52,8 +52,8 @@
     "fileUnreadable": "Można otwierać tylko zwykłe pliki tekstowe do 1 MB.",
     "counter": "{count, number} z {max, number} znaków",
     "speakIn": "Język nagrania",
-    "originalLanguage": "Język domyślny",
     "translateHint": "Tekst w innym języku zostanie przetłumaczony",
+    "noTranslateHint": "Tekst musi być w języku głosu",
     "allowExternal": "Szybciej: zgadzam się na wysłanie próbki głosu i tekstu do serwisu partnerskiego",
     "allowExternalHint": "Bez tej zgody może to potrwać kilka minut.",
     "generate": "Generuj mowę",
@@ -76,7 +76,6 @@
     "progressSlow": "Bez serwisu partnerskiego może to potrwać kilka minut. Możesz zamknąć stronę: nagranie pojawi się na liście poniżej.",
     "status": {
       "queued": "W kolejce",
-      "running": "Nagrywanie",
       "failed": "Nie nagrano, tokeny zwrócone"
     },
     "fallback": "Wykonane przez serwis partnerski, głos może się nieco różnić",

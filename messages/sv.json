@@ -52,8 +52,8 @@
     "fileUnreadable": "Endast vanliga textfiler upp till 1 MB kan öppnas.",
     "counter": "{count, number} av {max, number} tecken",
     "speakIn": "Tala på",
-    "originalLanguage": "Standardspråk",
     "translateHint": "En text på ett annat språk översätts",
+    "noTranslateHint": "Texten måste vara på röstens språk",
     "allowExternal": "Snabbare: jag tillåter att röstprovet och texten skickas till en partnertjänst",
     "allowExternalHint": "Utan detta kan det ta flera minuter.",
     "generate": "Skapa tal",
@@ -76,7 +76,6 @@
     "progressSlow": "Utan partnertjänsten kan det ta flera minuter. Du kan stänga sidan: inspelningen dyker upp i listan nedan.",
     "status": {
       "queued": "Väntar i kö",
-      "running": "Spelas in",
       "failed": "Inte inspelat, tokens återlämnade"
     },
     "fallback": "Gjord av en partnertjänst, rösten kan skilja sig något",

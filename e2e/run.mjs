@@ -33,6 +33,8 @@ const scenario = ([name, ...args]) =>
     spawn("docker", command, { stdio: "inherit" }).on("exit", done);
   });
 
-const scenarios = [["behaviour.mjs"], ["people.mjs"], ["payment.mjs"], ["layout.mjs", "panel"], ["layout.mjs", "tab"]];
+const scenarios = [
+  ["behaviour.mjs"], ["people.mjs"], ["generation.mjs"], ["payment.mjs"], ["layout.mjs", "panel"], ["layout.mjs", "tab"],
+];
 const codes = await Promise.all(scenarios.map(scenario));
 process.exitCode = codes.every((code) => code === 0) ? 0 : 1;

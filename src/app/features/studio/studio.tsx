@@ -2,6 +2,7 @@ import { useTranslations } from "use-intl";
 import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useConfirm } from "@/components/confirm";
+import { Spinner } from "@/components/spinner";
 import { card, field, primaryButton } from "@/components/styles";
 import { usePaywall } from "@/features/pricing/paywall-provider";
 import { useSession } from "@/features/session/session";
@@ -15,7 +16,6 @@ import { CurrentRecording } from "./current-recording";
 import { NewVoiceDialog } from "./new-voice-dialog";
 import { RecordingList } from "./recording-list";
 import { RecordingSearch } from "./recording-search";
-import { SoundWave } from "./sound-wave";
 import { isOutOfTokens, StudioError } from "./studio-error";
 import { TextPanel } from "./text-panel";
 import { TokenBadge } from "./token-badge";
@@ -100,11 +100,20 @@ export function Studio({ draft, onChange, project, onOrdered, slots }: Props) {
     void reloadRecordings();
   }, [account, reloadRecordings]);
 
+  const chosenVoice = voices.data?.find(({ id }) => id === voiceId);
+  const spoken = language || chosenVoice?.language || "";
+  const canTranslate = !spoken || (translations.data?.includes(spoken) ?? true);
+  // Nobody translates into some languages, but a voice still speaks its own.
+  const spokenLanguages = [...new Set([...(translations.data ?? []), chosenVoice?.language ?? "", spoken])].filter(Boolean);
+
   const maxLength = session?.maxCharacters ?? FREE_LIMITS.characters;
   const selected = project?.selected ?? [];
   const cost = text.trim().length;
   const request = voiceId ? { voiceId, text, language: language || null, allowExternal } : undefined;
   const ordered = recordings.find(({ id }) => id === order?.recordingId);
+  const translated = recordings.find(
+    (recording) => recording.translatedText && recording.text === text.trim() && recording.language === spoken,
+  );
   // The same text cannot be ordered twice by impatient clicks, but a changed one can join the queue.
   const isGenerating =
     isSending || (ordered !== undefined && isActive(ordered) && !!request && isSame(request, order!.request));
@@ -162,9 +171,15 @@ export function Studio({ draft, onChange, project, onOrdered, slots }: Props) {
     setIsSending(false);
   }
 
+  function chooseVoice(voice: Voice) {
+    // Another language was chosen for the previous voice, the new one starts with its own.
+    const isAnotherLanguage = chosenVoice !== undefined && chosenVoice.language !== voice.language;
+    onChange({ voiceId: voice.id, ...(isAnotherLanguage && { language: "" }) });
+  }
+
   function addVoice(voice: Voice) {
     setNewVoice(undefined);
-    onChange({ voiceId: voice.id });
+    chooseVoice(voice);
     void reloadVoices();
   }
 
@@ -209,8 +224,14 @@ export function Studio({ draft, onChange, project, onOrdered, slots }: Props) {
         title={!voiceId ? t("chooseVoice") : cost === 0 ? tErrors("text_empty") : undefined}
         className={mainButton}
       >
-        {isGenerating && <SoundWave />}
-        {t(isGenerating ? "generating" : "generate")}
+        {/* The hidden label keeps the button as wide as it was. */}
+        <span className="grid justify-items-center *:[grid-area:1/1]">
+          <span className={isGenerating ? "invisible" : ""}>{t("generate")}</span>
+          <span className={isGenerating ? "flex items-center gap-2" : "invisible ps-7"}>
+            {isGenerating && <Spinner />}
+            {t("generating")}
+          </span>
+        </span>
       </button>
     );
 
@@ -223,7 +244,7 @@ export function Studio({ draft, onChange, project, onOrdered, slots }: Props) {
             voices={voices.data}
             hasFailed={voices.error !== undefined}
             selectedId={voiceId}
-            onSelect={(voiceId) => onChange({ voiceId })}
+            onSelect={chooseVoice}
             onAdd={(sample) => setNewVoice({ sample })}
             onDelete={deleteVoice}
             onRetry={reloadVoices}
@@ -231,6 +252,7 @@ export function Studio({ draft, onChange, project, onOrdered, slots }: Props) {
           <TextPanel
             text={text}
             maxLength={maxLength}
+            translation={translated?.translatedText ?? undefined}
             onChange={(text) => onChange({ text })}
             onSave={project?.onSave}
           />
@@ -240,19 +262,19 @@ export function Studio({ draft, onChange, project, onOrdered, slots }: Props) {
           <label className="grid gap-1 text-sm text-muted">
             {t("speakIn")}
             <select
-              value={language}
-              onChange={(event) => onChange({ language: event.target.value })}
+              value={spoken}
+              onChange={({ target }) => onChange({ language: target.value === chosenVoice?.language ? "" : target.value })}
               className={`${field} text-base text-ink`}
             >
-              <option value="">{t("originalLanguage")}</option>
-              {sort(translations.data ?? []).map((code) => (
+              {!spoken && <option value="">{t("filter")}</option>}
+              {sort(spokenLanguages).map((code) => (
                 <option key={code} value={code}>
                   {nameOf(code)}
                 </option>
               ))}
             </select>
           </label>
-          <p className="text-[15px] text-muted max-lg:empty:hidden">{language && t("translateHint")}</p>
+          <p className="text-[15px] text-muted">{t(canTranslate ? "translateHint" : "noTranslateHint")}</p>
           <div className="max-lg:hidden">{button}</div>
           {error !== undefined && <StudioError error={error} className="col-span-full text-[15px] max-lg:hidden" />}
         </div>

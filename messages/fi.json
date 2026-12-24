@@ -52,8 +52,8 @@
     "fileUnreadable": "Vain tavallisia tekstitiedostoja voi avata, enintään 1 Mt.",
     "counter": "{count, number} / {max, number} merkkiä",
     "speakIn": "Puhekieli",
-    "originalLanguage": "Oletuskieli",
     "translateHint": "Muunkielinen teksti käännetään",
+    "noTranslateHint": "Tekstin on oltava äänen kielellä",
     "allowExternal": "Nopeammin: ääninäytteen ja tekstin saa lähettää kumppanipalveluun",
     "allowExternalHint": "Ilman tätä voi mennä useita minuutteja.",
     "generate": "Luo puhe",
@@ -76,7 +76,6 @@
     "progressSlow": "Ilman kumppanipalvelua voi mennä useita minuutteja. Voit sulkea sivun: tallenne ilmestyy alla olevaan luetteloon.",
     "status": {
       "queued": "Odottaa jonossa",
-      "running": "Tallennetaan",
       "failed": "Ei tallennettu, tokenit palautettu"
     },
     "fallback": "Kumppanipalvelun tekemä, ääni voi poiketa hieman",

@@ -52,8 +52,8 @@
     "fileUnreadable": "Hanya fail teks biasa sehingga 1 MB boleh dibuka.",
     "counter": "{count, number} daripada {max, number} aksara",
     "speakIn": "Bahasa pertuturan",
-    "originalLanguage": "Bahasa lalai",
     "translateHint": "Teks dalam bahasa lain akan diterjemahkan",
+    "noTranslateHint": "Teks mestilah dalam bahasa suara",
     "allowExternal": "Lebih pantas: benarkan sampel suara dan teks dihantar kepada perkhidmatan rakan kongsi",
     "allowExternalHint": "Tanpa ini, ia mungkin mengambil beberapa minit.",
     "generate": "Jana pertuturan",
@@ -76,7 +76,6 @@
     "progressSlow": "Tanpa perkhidmatan rakan kongsi, ia mungkin mengambil beberapa minit. Anda boleh menutup halaman: rakaman akan muncul dalam senarai di bawah.",
     "status": {
       "queued": "Menunggu giliran",
-      "running": "Merakam",
       "failed": "Tidak dirakam, token dipulangkan"
     },
     "fallback": "Dibuat oleh perkhidmatan rakan kongsi, suara mungkin sedikit berbeza",

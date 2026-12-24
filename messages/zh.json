@@ -52,8 +52,8 @@
     "fileUnreadable": "只能打开不超过 1 MB 的纯文本文件。",
     "counter": "{count, number} / {max, number} 个字符",
     "speakIn": "朗读语言",
-    "originalLanguage": "默认语言",
     "translateHint": "其他语言的文本会先翻译",
+    "noTranslateHint": "文本需要使用声音的语言",
     "allowExternal": "更快：允许把声音样本和文本发送给合作服务",
     "allowExternalHint": "不勾选的话，可能需要几分钟。",
     "generate": "生成语音",
@@ -76,7 +76,6 @@
     "progressSlow": "不使用合作服务时可能需要几分钟。你可以关闭页面：录音会出现在下面的列表里。",
     "status": {
       "queued": "排队中",
-      "running": "生成中",
       "failed": "生成失败，代币已退回"
     },
     "fallback": "由合作服务生成，声音可能略有不同",

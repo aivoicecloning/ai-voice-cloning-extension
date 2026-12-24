@@ -52,8 +52,8 @@
     "fileUnreadable": "開けるのは 1 MB までのプレーンテキストだけです。",
     "counter": "{count, number} / {max, number} 文字",
     "speakIn": "読み上げる言語",
-    "originalLanguage": "既定の言語",
     "translateHint": "別の言語のテキストは翻訳されます",
+    "noTranslateHint": "テキストは声の言語で入力してください",
     "allowExternal": "より速く：声のサンプルとテキストを提携サービスに送ることを許可する",
     "allowExternalHint": "許可しない場合、数分かかることがあります。",
     "generate": "音声を作成",
@@ -76,7 +76,6 @@
     "progressSlow": "提携サービスを使わない場合、数分かかることがあります。ページを閉じても、音声は下の一覧に表示されます。",
     "status": {
       "queued": "順番待ち",
-      "running": "作成中",
       "failed": "作成できませんでした。トークンは戻りました"
     },
     "fallback": "提携サービスが作成したため、声が少し異なる場合があります",

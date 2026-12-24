@@ -52,8 +52,8 @@
     "fileUnreadable": "1MB 이하의 일반 텍스트 파일만 열 수 있습니다.",
     "counter": "{max, number}자 중 {count, number}자",
     "speakIn": "말하는 언어",
-    "originalLanguage": "기본 언어",
     "translateHint": "다른 언어의 텍스트는 번역됩니다",
+    "noTranslateHint": "텍스트는 목소리 언어로 입력해 주세요",
     "allowExternal": "더 빠르게: 목소리 샘플과 텍스트를 제휴 서비스로 보내도록 허용",
     "allowExternalHint": "허용하지 않으면 몇 분이 걸릴 수 있습니다.",
     "generate": "음성 만들기",
@@ -76,7 +76,6 @@
     "progressSlow": "제휴 서비스를 쓰지 않으면 몇 분이 걸릴 수 있습니다. 페이지를 닫아도 음성은 아래 목록에 나타납니다.",
     "status": {
       "queued": "대기 중",
-      "running": "만드는 중",
       "failed": "만들지 못했습니다. 토큰을 돌려드렸습니다"
     },
     "fallback": "제휴 서비스가 만들어 목소리가 조금 다를 수 있습니다",

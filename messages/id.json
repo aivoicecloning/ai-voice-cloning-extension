@@ -52,8 +52,8 @@
     "fileUnreadable": "Hanya berkas teks biasa hingga 1 MB yang bisa dibuka.",
     "counter": "{count, number} dari {max, number} karakter",
     "speakIn": "Bahasa ucapan",
-    "originalLanguage": "Bahasa bawaan",
     "translateHint": "Teks dalam bahasa lain akan diterjemahkan",
+    "noTranslateHint": "Teks harus dalam bahasa suara",
     "allowExternal": "Lebih cepat: izinkan pengiriman sampel suara dan teks ke layanan mitra",
     "allowExternalHint": "Tanpa ini, prosesnya bisa beberapa menit.",
     "generate": "Buat ucapan",
@@ -76,7 +76,6 @@
     "progressSlow": "Tanpa layanan mitra, prosesnya bisa beberapa menit. Anda boleh menutup halaman: rekaman akan muncul di daftar di bawah.",
     "status": {
       "queued": "Menunggu antrean",
-      "running": "Merekam",
       "failed": "Tidak terekam, token dikembalikan"
     },
     "fallback": "Dibuat oleh layanan mitra, suaranya mungkin sedikit berbeda",
