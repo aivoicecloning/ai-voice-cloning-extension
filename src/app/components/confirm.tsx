@@ -7,7 +7,7 @@ type Question = { title: string; text: string; onConfirm: () => void };
 
 /** Returns a function that asks before something is deleted, and the window to render. */
 export function useConfirm(): [ask: (question: Question) => void, dialog: ReactNode] {
-  const t = useTranslations("projects");
+  const t = useTranslations("dialog");
   const [question, setQuestion] = useState<Question>();
   const close = () => setQuestion(undefined);
 

@@ -11,6 +11,7 @@
     "theme": "밝은 테마와 어두운 테마 전환"
   },
   "dialog": {
+    "cancel": "취소",
     "close": "닫기"
   },
   "signIn": {
@@ -127,6 +128,8 @@
       "payg": "Pay as You Go"
     },
     "email": "영수증을 받을 이메일",
+    "preparing": "선택한 요금제의 결제를 준비하는 중…",
+    "preparingHint": "보통 몇 초 정도 걸립니다.",
     "checking": "결제를 확인하는 중…",
     "late": "결제가 아직 처리 중입니다. 토큰은 계정에 자동으로 들어옵니다.",
     "unpaid": "결제가 완료되지 않았습니다.",
@@ -179,7 +182,6 @@
     "add": "만들기",
     "rename": "이름 바꾸기",
     "save": "저장",
-    "cancel": "취소",
     "delete": "프로젝트 삭제",
     "deleteConfirm": "“{name}” 프로젝트를 모든 텍스트와 음성까지 함께 삭제할까요?",
     "newText": "새 텍스트",

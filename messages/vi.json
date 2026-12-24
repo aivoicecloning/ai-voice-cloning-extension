@@ -11,6 +11,7 @@
     "theme": "Đổi giao diện sáng hoặc tối"
   },
   "dialog": {
+    "cancel": "Hủy",
     "close": "Đóng"
   },
   "signIn": {
@@ -127,6 +128,8 @@
       "payg": "Pay as You Go"
     },
     "email": "Email nhận biên lai",
+    "preparing": "Đang chuẩn bị thanh toán cho gói đã chọn…",
+    "preparingHint": "Thường chỉ mất vài giây.",
     "checking": "Đang kiểm tra thanh toán…",
     "late": "Khoản thanh toán vẫn đang được xử lý. Token sẽ tự xuất hiện trong tài khoản của bạn.",
     "unpaid": "Thanh toán chưa hoàn tất.",
@@ -179,7 +182,6 @@
     "add": "Tạo",
     "rename": "Đổi tên",
     "save": "Lưu",
-    "cancel": "Hủy",
     "delete": "Xóa dự án",
     "deleteConfirm": "Xóa dự án “{name}” cùng toàn bộ văn bản và bản ghi trong đó?",
     "newText": "Văn bản mới",

@@ -11,6 +11,7 @@
     "theme": "切换浅色或深色"
   },
   "dialog": {
+    "cancel": "取消",
     "close": "关闭"
   },
   "signIn": {
@@ -127,6 +128,8 @@
       "payg": "Pay as You Go"
     },
     "email": "接收收据的邮箱",
+    "preparing": "正在为所选套餐准备付款…",
+    "preparingHint": "通常只需几秒钟。",
     "checking": "正在确认付款…",
     "late": "付款仍在处理中，代币会自动存入你的账户。",
     "unpaid": "付款未完成。",
@@ -179,7 +182,6 @@
     "add": "创建",
     "rename": "重命名",
     "save": "保存",
-    "cancel": "取消",
     "delete": "删除项目",
     "deleteConfirm": "要删除项目“{name}”及其所有文本和录音吗？",
     "newText": "新文本",

@@ -11,6 +11,7 @@
     "theme": "Cambiar entre claro y oscuro"
   },
   "dialog": {
+    "cancel": "Cancelar",
     "close": "Cerrar"
   },
   "signIn": {
@@ -127,6 +128,8 @@
       "payg": "Pay as You Go"
     },
     "email": "Correo para el recibo",
+    "preparing": "Preparando el pago del plan elegido…",
+    "preparingHint": "Suele tardar unos segundos.",
     "checking": "Comprobando el pago…",
     "late": "El pago aún se está procesando. Los tokens aparecerán solos en tu cuenta.",
     "unpaid": "El pago no se ha completado.",
@@ -179,7 +182,6 @@
     "add": "Crear",
     "rename": "Cambiar nombre",
     "save": "Guardar",
-    "cancel": "Cancelar",
     "delete": "Eliminar proyecto",
     "deleteConfirm": "¿Eliminar el proyecto «{name}» con todos sus textos y grabaciones?",
     "newText": "Texto nuevo",

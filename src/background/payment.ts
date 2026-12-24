@@ -1,6 +1,3 @@
-import { sitePath } from "../shared/locales";
-import type { Purchase } from "../shared/protocol";
-import { callApi } from "./api";
 import { isAppOpen, notifyApp } from "./view";
 
 /** What the tab with the payment page was opened for. */
@@ -16,13 +13,8 @@ async function take(tabId: number): Promise<Payment | undefined> {
   return payment;
 }
 
-/** Opens the page where the card is entered. The website allows it only to people who have signed in. */
-export async function buy({ packageId, promoCode, email, locale, windowId }: Purchase) {
-  const { orderId, url } = await callApi<{ orderId: string; url: string }>({
-    method: "POST",
-    path: "billing/orders",
-    body: { packageId, promoCode, email, locale, returnPath: sitePath(locale, "/app") },
-  });
+/** Opens the page where the card is entered. */
+export async function openPayment({ orderId, url, windowId }: { orderId: string; url: string; windowId: number }) {
   const [current] = await chrome.tabs.query({ active: true, windowId });
   const { id } = await chrome.tabs.create({ url, windowId });
   await chrome.storage.session.set({ [keyOf(id!)]: { orderId, cameFrom: current?.id } satisfies Payment });

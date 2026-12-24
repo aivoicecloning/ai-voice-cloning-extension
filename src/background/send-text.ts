@@ -92,7 +92,8 @@ export async function onMenuClick(info: chrome.contextMenus.OnClickData, tab: ch
 
   if (itemId === NEW_PROJECT) {
     const { messages, dir } = await getTexts();
-    const { create, name, namePlaceholder, add, cancel } = messages.projects;
+    const { create, name, namePlaceholder, add } = messages.projects;
+    const { cancel } = messages.dialog;
     const form = { title: create, label: name, placeholder: namePlaceholder, create: add, cancel };
     if (await command(tabId, { type: "ask-project-name", form, text, dir })) return;
     // The page cannot ask for a name, so the project is named after the page. It can be renamed later.

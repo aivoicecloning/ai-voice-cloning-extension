@@ -1,5 +1,3 @@
-import type { Locale } from "./locales";
-
 /** Everything the parts of the extension say to each other. Only the background worker talks to the website. */
 
 export type View = "tab" | "panel";
@@ -28,15 +26,6 @@ export type Draft = {
 
 export type StartState = { locale: string; draft: Draft | null };
 
-export type Purchase = {
-  packageId: string;
-  promoCode: string | undefined;
-  /** Only when the account has no email address or has one that the payment system refuses. */
-  email: string | undefined;
-  locale: Locale;
-  windowId: number;
-};
-
 /** From the tab and the side panel to the worker. */
 export type AppRequest =
   | ApiCall
@@ -47,7 +36,7 @@ export type AppRequest =
   | { type: "save-locale"; locale: string }
   | { type: "switch-view"; to: View; windowId: number }
   | { type: "allow-microphone" }
-  | ({ type: "buy" } & Purchase);
+  | { type: "open-payment"; orderId: string; url: string; windowId: number };
 
 /** From content scripts to the worker. A web page cannot be trusted, so they may ask for very little. */
 export type ContentRequest =

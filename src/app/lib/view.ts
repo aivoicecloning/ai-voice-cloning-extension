@@ -1,4 +1,4 @@
-import type { Purchase, View } from "@/shared/protocol";
+import type { View } from "@/shared/protocol";
 import { ask } from "./worker";
 
 /** The tab and the side panel are the same application at two addresses. */
@@ -11,4 +11,4 @@ void chrome.windows.getCurrent().then(({ id }) => (windowId = id!));
 export const switchView = () => ask<void>({ type: "switch-view", to: view === "tab" ? "panel" : "tab", windowId });
 
 /** The page where the card is entered opens in the window of the person. */
-export const openPayment = (purchase: Omit<Purchase, "windowId">) => ask<void>({ type: "buy", ...purchase, windowId });
+export const openPayment = (orderId: string, url: string) => ask<void>({ type: "open-payment", orderId, url, windowId });

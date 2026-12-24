@@ -11,6 +11,7 @@
     "theme": "Zwischen hell und dunkel wechseln"
   },
   "dialog": {
+    "cancel": "Abbrechen",
     "close": "Schließen"
   },
   "signIn": {
@@ -127,6 +128,8 @@
       "payg": "Pay as You Go"
     },
     "email": "E-Mail für den Beleg",
+    "preparing": "Zahlung für den gewählten Tarif wird vorbereitet …",
+    "preparingHint": "Das dauert in der Regel ein paar Sekunden.",
     "checking": "Zahlung wird geprüft …",
     "late": "Die Zahlung wird noch bearbeitet. Die Token erscheinen automatisch auf Ihrem Konto.",
     "unpaid": "Die Zahlung wurde nicht abgeschlossen.",
@@ -179,7 +182,6 @@
     "add": "Erstellen",
     "rename": "Umbenennen",
     "save": "Speichern",
-    "cancel": "Abbrechen",
     "delete": "Projekt löschen",
     "deleteConfirm": "Projekt „{name}“ mit allen Texten und Aufnahmen löschen?",
     "newText": "Neuer Text",

@@ -11,6 +11,7 @@
     "theme": "Switch between light and dark"
   },
   "dialog": {
+    "cancel": "Cancel",
     "close": "Close"
   },
   "signIn": {
@@ -127,6 +128,8 @@
       "payg": "Pay as You Go"
     },
     "email": "Email for the receipt",
+    "preparing": "Preparing payment for the selected plan…",
+    "preparingHint": "This usually takes a few seconds.",
     "checking": "Checking the payment…",
     "late": "The payment is still being processed. The tokens will appear on your account by themselves.",
     "unpaid": "The payment was not completed.",
@@ -179,7 +182,6 @@
     "add": "Create",
     "rename": "Rename",
     "save": "Save",
-    "cancel": "Cancel",
     "delete": "Delete project",
     "deleteConfirm": "Delete the project “{name}” with all its texts and recordings?",
     "newText": "New text",

@@ -11,6 +11,7 @@
     "theme": "Magpalit ng maliwanag o madilim"
   },
   "dialog": {
+    "cancel": "Kanselahin",
     "close": "Isara"
   },
   "signIn": {
@@ -127,6 +128,8 @@
       "payg": "Pay as You Go"
     },
     "email": "Email para sa resibo",
+    "preparing": "Inihahanda ang bayad para sa napiling package…",
+    "preparingHint": "Karaniwang ilang segundo lang ito.",
     "checking": "Sinusuri ang bayad…",
     "late": "Pinoproseso pa ang bayad. Kusang lalabas ang mga token sa account mo.",
     "unpaid": "Hindi natapos ang pagbabayad.",
@@ -179,7 +182,6 @@
     "add": "Gumawa",
     "rename": "Palitan ang pangalan",
     "save": "I-save",
-    "cancel": "Kanselahin",
     "delete": "Burahin ang proyekto",
     "deleteConfirm": "Burahin ang proyektong “{name}” kasama ang lahat ng teksto at recording nito?",
     "newText": "Bagong teksto",

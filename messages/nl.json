@@ -11,6 +11,7 @@
     "theme": "Wisselen tussen licht en donker"
   },
   "dialog": {
+    "cancel": "Annuleren",
     "close": "Sluiten"
   },
   "signIn": {
@@ -127,6 +128,8 @@
       "payg": "Pay as You Go"
     },
     "email": "E-mailadres voor de bon",
+    "preparing": "Betaling voor het gekozen pakket voorbereiden…",
+    "preparingHint": "Dit duurt meestal een paar seconden.",
     "checking": "Betaling controleren…",
     "late": "De betaling wordt nog verwerkt. De tokens verschijnen vanzelf op je account.",
     "unpaid": "De betaling is niet voltooid.",
@@ -179,7 +182,6 @@
     "add": "Maken",
     "rename": "Naam wijzigen",
     "save": "Opslaan",
-    "cancel": "Annuleren",
     "delete": "Project verwijderen",
     "deleteConfirm": "Het project “{name}” met alle teksten en opnames verwijderen?",
     "newText": "Nieuwe tekst",

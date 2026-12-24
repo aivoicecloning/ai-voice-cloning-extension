@@ -1,4 +1,4 @@
-/** Class names shared by links and buttons that must look the same. */
+/** Class names shared by elements that must look the same. */
 const button =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 font-medium transition-colors disabled:opacity-50";
 
@@ -10,3 +10,4 @@ export const iconButton =
 export const field =
   "min-h-11 w-full rounded-xl border border-line bg-surface px-3 transition-colors placeholder:text-muted hover:border-accent";
 export const card = "rounded-2xl border border-line bg-surface";
+export const dialogFrame = "m-auto max-h-[92dvh] rounded-3xl bg-surface p-6 text-ink sm:p-8";

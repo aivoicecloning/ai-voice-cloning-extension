@@ -11,6 +11,7 @@
     "theme": "Beralih antara terang dan gelap"
   },
   "dialog": {
+    "cancel": "Batal",
     "close": "Tutup"
   },
   "signIn": {
@@ -127,6 +128,8 @@
       "payg": "Pay as You Go"
     },
     "email": "Email untuk tanda terima",
+    "preparing": "Menyiapkan pembayaran untuk paket yang dipilih…",
+    "preparingHint": "Biasanya hanya perlu beberapa detik.",
     "checking": "Memeriksa pembayaran…",
     "late": "Pembayaran masih diproses. Token akan muncul sendiri di akun Anda.",
     "unpaid": "Pembayaran tidak selesai.",
@@ -179,7 +182,6 @@
     "add": "Buat",
     "rename": "Ganti nama",
     "save": "Simpan",
-    "cancel": "Batal",
     "delete": "Hapus proyek",
     "deleteConfirm": "Hapus proyek “{name}” beserta semua teks dan rekamannya?",
     "newText": "Teks baru",

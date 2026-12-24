@@ -14,6 +14,11 @@ await worker.evaluate((card) => {
   globalThis.fetch = async (url, options) => {
     const path = String(url).split("/api/")[1];
     const json = (data, status = 200) => new Response(JSON.stringify(data), { status });
+    if (path === "session" && globalThis.isGuest) return json(null);
+    if (path === "session/google") {
+      globalThis.isGuest = false;
+      return send(url.replace("/google", ""), { credentials: "include" });
+    }
     if (path === "billing/packages") {
       return json([
         { id: "start-month", tokens: 50_000, months: 1, price: 5.99, currency: "USD", acceptsPromo: false },
@@ -25,6 +30,7 @@ await worker.evaluate((card) => {
     }
     if (path === "billing/orders") {
       globalThis.orders.push(JSON.parse(options.body));
+      await globalThis.isAnswered;
       const failure = globalThis.failures.shift();
       return failure ? json({ code: failure.code }, failure.status) : json({ orderId: "1", url: card });
     }
@@ -33,7 +39,18 @@ await worker.evaluate((card) => {
   };
 }, CARD);
 const setState = (state) => worker.evaluate((state) => (globalThis.state = state), state);
+/** The payment system takes its time, until it is let to answer. */
+const holdAnswer = () =>
+  worker.evaluate(() => {
+    globalThis.isAnswered = new Promise((done) => (globalThis.answer = done));
+  });
+const answer = () => worker.evaluate(() => globalThis.answer());
+const countOrders = () => worker.evaluate(() => globalThis.orders.length);
 const cardPage = () => browser.pages().find((page) => page.url() === CARD);
+async function assertNothingOpens() {
+  await pause(700);
+  assert.equal(!!cardPage(), false);
+}
 const isActive = (page) => page.evaluate(() => document.visibilityState === "visible");
 const step = (name) => console.log(`ok  ${name}`);
 
@@ -52,12 +69,42 @@ await paywall.getByText("Best value").waitFor();
 assert.equal(await tab.getByText("Not enough tokens").filter({ visible: true }).count(), 1);
 await tab.screenshot({ path: "/results/paywall.png" });
 await paywall.getByText("Pay as You Go").click();
+const preparing = tab.getByRole("dialog", { name: "Preparing payment for the selected plan…" });
+const cancel = preparing.getByRole("button", { name: "Cancel" });
+const place = await paywall.boundingBox();
+await holdAnswer();
 await buy.click();
+await preparing.waitFor();
+assert.equal(
+  (await preparing.innerText()).replace(/\s+/g, " "),
+  "Preparing payment for the selected plan… This usually takes a few seconds. Cancel",
+);
+assert.deepEqual(await paywall.boundingBox(), place);
+await tab.screenshot({ path: "/results/preparing.png" });
+const cancelPlace = await cancel.boundingBox();
+await cancel.click();
+await answer();
+await assertNothingOpens();
+assert.equal(await preparing.count(), 0);
+assert.equal(await buy.evaluate((button) => button === document.activeElement), true);
+assert.deepEqual(await paywall.boundingBox(), place);
+step("a click on Buy shows that the payment is being prepared, and after cancelling a late answer opens nothing");
+
+await holdAnswer();
+// The first press of a double click opens the window, the second one meets its button.
+await buy.evaluate((button, { x, y, width }) => {
+  Object.assign(button.style, { position: "fixed", left: `${x}px`, top: `${y}px`, width: `${width}px`, zIndex: 1 });
+}, cancelPlace);
+await tab.mouse.dblclick(cancelPlace.x + cancelPlace.width / 2, cancelPlace.y + cancelPlace.height / 2);
+await pause(500);
+assert.equal(await preparing.count(), 1);
+await answer();
 let card = await until("the page of the card opens in a tab", cardPage);
 await until("the page of the card is in front", () => isActive(card));
-assert.equal(await paywall.count(), 0);
-assert.deepEqual(await worker.evaluate(() => globalThis.orders), [{ packageId: "payg", locale: "en", returnPath: "/app" }]);
-step("without tokens the packages are shown, and the page of the card opens in a new tab");
+assert.equal(await tab.getByRole("dialog").count(), 0);
+const order = { packageId: "payg", locale: "en", returnPath: "/app" };
+assert.deepEqual(await worker.evaluate(() => globalThis.orders), [order, order]);
+step("without tokens the packages are shown, and the page of the card opens in a new tab, also after a double click");
 
 await setState("paid");
 sql(`UPDATE billing.wallets SET "Balance"=1000005 WHERE "UserId"='${user}'`);
@@ -100,6 +147,14 @@ await email.fill("other@example.com");
 await pay.click();
 await paywall.getByRole("alert").getByText("temporarily unavailable").waitFor();
 assert.equal(await email.inputValue(), "other@example.com");
+await holdAnswer();
+await pay.click();
+await preparing.waitFor();
+await tab.keyboard.press("Escape");
+await answer();
+await assertNothingOpens();
+assert.equal(await preparing.count(), 0);
+assert.equal(await email.inputValue(), "other@example.com");
 await pay.click();
 card = await until("the page of the card opens for the other address", cardPage);
 assert.deepEqual(await worker.evaluate(() => globalThis.orders.at(-1)), {
@@ -122,4 +177,53 @@ await stranger.goto(RETURN);
 await pause(1000);
 assert.equal(stranger.isClosed(), false);
 step("a page that the extension has not opened cannot make it close tabs");
+
+await card.close();
+await worker.evaluate(() => {
+  /** Google cannot be used in a test. Its window stays open until an account is chosen. */
+  chrome.identity.launchWebAuthFlow = async ({ url }) => {
+    await new Promise((done) => (globalThis.chooseAccount = done));
+    globalThis.chooseAccount = undefined;
+    const token = ["{}", JSON.stringify({ nonce: new URL(url).searchParams.get("nonce") }), ""].map(btoa).join(".");
+    return `https://extension.test/#id_token=${token}`;
+  };
+});
+const chooseAccount = () =>
+  until("the window of Google", () => worker.evaluate(() => !!globalThis.chooseAccount && (globalThis.chooseAccount(), true)));
+/** Somebody who has not signed in opens the packages and chooses one. */
+async function buyAsGuest() {
+  await worker.evaluate(() => {
+    globalThis.isGuest = true;
+  });
+  const page = await browser.newPage();
+  await page.goto(`${origin}/tab.html`);
+  await page.getByTitle("Buy tokens").click();
+  const packages = page.getByRole("dialog", { name: "Buy tokens" });
+  const button = packages.getByRole("button", { name: /^Buy · / });
+  await button.click();
+  await until("the packages wait for signing in", () => button.isDisabled());
+  await pause(300);
+  assert.equal(await page.getByRole("dialog").count(), 1);
+  return { page, packages };
+}
+
+const count = await countOrders();
+const left = await buyAsGuest();
+await left.packages.getByRole("button", { name: "Close" }).click();
+await chooseAccount();
+await left.page.getByRole("button", { name: /left$/ }).waitFor();
+await assertNothingOpens();
+assert.equal(await countOrders(), count);
+await left.page.close();
+step("whoever closes the packages while signing in has not ordered anything");
+
+await holdAnswer();
+const guest = await buyAsGuest();
+await chooseAccount();
+await guest.page.getByRole("dialog", { name: "Preparing payment" }).waitFor();
+assert.equal(await countOrders(), count + 1);
+await guest.page.close();
+await answer();
+await assertNothingOpens();
+step("the payment is prepared only after signing in, and nothing opens when the extension is closed meanwhile");
 await browser.close();

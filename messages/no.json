@@ -11,6 +11,7 @@
     "theme": "Bytt mellom lyst og mørkt"
   },
   "dialog": {
+    "cancel": "Avbryt",
     "close": "Lukk"
   },
   "signIn": {
@@ -127,6 +128,8 @@
       "payg": "Pay as You Go"
     },
     "email": "E-post til kvitteringen",
+    "preparing": "Forbereder betalingen for den valgte pakken…",
+    "preparingHint": "Det tar vanligvis noen sekunder.",
     "checking": "Sjekker betalingen…",
     "late": "Betalingen behandles fortsatt. Tokens kommer automatisk inn på kontoen din.",
     "unpaid": "Betalingen ble ikke fullført.",
@@ -179,7 +182,6 @@
     "add": "Opprett",
     "rename": "Gi nytt navn",
     "save": "Lagre",
-    "cancel": "Avbryt",
     "delete": "Slett prosjekt",
     "deleteConfirm": "Slette prosjektet «{name}» med alle tekster og opptak?",
     "newText": "Ny tekst",

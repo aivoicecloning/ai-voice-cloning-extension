@@ -11,6 +11,7 @@
     "theme": "Tukar antara cerah dan gelap"
   },
   "dialog": {
+    "cancel": "Batal",
     "close": "Tutup"
   },
   "signIn": {
@@ -127,6 +128,8 @@
       "payg": "Pay as You Go"
     },
     "email": "E-mel untuk resit",
+    "preparing": "Menyediakan pembayaran untuk pakej yang dipilih…",
+    "preparingHint": "Biasanya mengambil masa beberapa saat.",
     "checking": "Menyemak pembayaran…",
     "late": "Pembayaran masih diproses. Token akan muncul sendiri dalam akaun anda.",
     "unpaid": "Pembayaran tidak selesai.",
@@ -179,7 +182,6 @@
     "add": "Cipta",
     "rename": "Namakan semula",
     "save": "Simpan",
-    "cancel": "Batal",
     "delete": "Padam projek",
     "deleteConfirm": "Padam projek “{name}” bersama semua teks dan rakamannya?",
     "newText": "Teks baharu",

@@ -11,6 +11,7 @@
     "theme": "Przełącz jasny i ciemny motyw"
   },
   "dialog": {
+    "cancel": "Anuluj",
     "close": "Zamknij"
   },
   "signIn": {
@@ -127,6 +128,8 @@
       "payg": "Pay as You Go"
     },
     "email": "E-mail do potwierdzenia",
+    "preparing": "Przygotowujemy płatność za wybrany plan…",
+    "preparingHint": "Zwykle trwa to kilka sekund.",
     "checking": "Sprawdzamy płatność…",
     "late": "Płatność jest jeszcze przetwarzana. Tokeny same pojawią się na Twoim koncie.",
     "unpaid": "Płatność nie została dokończona.",
@@ -179,7 +182,6 @@
     "add": "Utwórz",
     "rename": "Zmień nazwę",
     "save": "Zapisz",
-    "cancel": "Anuluj",
     "delete": "Usuń projekt",
     "deleteConfirm": "Usunąć projekt „{name}” ze wszystkimi tekstami i nagraniami?",
     "newText": "Nowy tekst",

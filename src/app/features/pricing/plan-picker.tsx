@@ -1,5 +1,5 @@
 import { useLocale, useTranslations } from "use-intl";
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { field, primaryButton } from "@/components/styles";
 import { isKnownToBrowsers } from "@/shared/locales";
 import type { TokenPackage } from "@/lib/api";
@@ -11,6 +11,7 @@ type Props = {
   packages: TokenPackage[];
   /** What was chosen before, if the window is shown again. */
   initial?: Choice;
+  /** The person is signing in. */
   isBusy: boolean;
   onBuy: (choice: Choice) => void;
 };
@@ -41,17 +42,14 @@ export function PlanPicker({ packages, initial, isBusy, onBuy }: Props) {
   const formatPrice = (value: number, currency: string) =>
     new Intl.NumberFormat(numbers, { style: "currency", currency, trailingZeroDisplay: "stripIfInteger" }).format(value);
 
-  /** The form is the truth: it may have been filled in before the scripts have loaded. */
-  function submit(form: FormData) {
-    const chosen = plans.find((one) => one.name === form.get("plan")) ?? plan!;
-    const { id, acceptsPromo } = offerOf(chosen, form.get("period") === "month" ? "month" : "year");
-    const code = String(form.get("promo") ?? "").trim();
-    if (!code || acceptsPromo) onBuy({ packageId: id, promoCode: code || undefined });
+  function submit(event: FormEvent) {
+    event.preventDefault();
+    onBuy({ packageId: offer.id, promoCode: promoCode.trim() || undefined });
   }
 
   return (
-    // React remembers a form sent before the scripts have loaded and handles it as soon as it can.
-    <form action={submit}>
+    // Not an action: React would show what follows a little later, and a double click would order twice.
+    <form onSubmit={submit}>
       {hasPeriods && (
         <div role="radiogroup" className="mx-auto flex w-fit max-w-full rounded-full border border-line p-1">
           {PERIODS.map((one) => (

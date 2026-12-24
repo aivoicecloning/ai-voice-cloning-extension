@@ -11,6 +11,7 @@
     "theme": "Basculer entre clair et sombre"
   },
   "dialog": {
+    "cancel": "Annuler",
     "close": "Fermer"
   },
   "signIn": {
@@ -127,6 +128,8 @@
       "payg": "Pay as You Go"
     },
     "email": "E-mail pour le reçu",
+    "preparing": "Préparation du paiement du forfait choisi…",
+    "preparingHint": "Cela prend généralement quelques secondes.",
     "checking": "Vérification du paiement…",
     "late": "Le paiement est encore en cours de traitement. Les jetons apparaîtront automatiquement sur votre compte.",
     "unpaid": "Le paiement n’a pas abouti.",
@@ -179,7 +182,6 @@
     "add": "Créer",
     "rename": "Renommer",
     "save": "Enregistrer",
-    "cancel": "Annuler",
     "delete": "Supprimer le projet",
     "deleteConfirm": "Supprimer le projet « {name} » avec tous ses textes et enregistrements ?",
     "newText": "Nouveau texte",

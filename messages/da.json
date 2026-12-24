@@ -11,6 +11,7 @@
     "theme": "Skift mellem lyst og mørkt"
   },
   "dialog": {
+    "cancel": "Annuller",
     "close": "Luk"
   },
   "signIn": {
@@ -127,6 +128,8 @@
       "payg": "Pay as You Go"
     },
     "email": "E-mail til kvitteringen",
+    "preparing": "Forbereder betalingen for den valgte pakke…",
+    "preparingHint": "Det tager normalt et par sekunder.",
     "checking": "Kontrollerer betalingen…",
     "late": "Betalingen behandles stadig. Dine tokens kommer automatisk ind på kontoen.",
     "unpaid": "Betalingen blev ikke gennemført.",
@@ -179,7 +182,6 @@
     "add": "Opret",
     "rename": "Omdøb",
     "save": "Gem",
-    "cancel": "Annuller",
     "delete": "Slet projekt",
     "deleteConfirm": "Slet projektet “{name}” med alle tekster og optagelser?",
     "newText": "Ny tekst",

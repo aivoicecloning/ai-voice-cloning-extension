@@ -11,6 +11,7 @@
     "theme": "Açık ve koyu tema arasında geçiş yap"
   },
   "dialog": {
+    "cancel": "İptal",
     "close": "Kapat"
   },
   "signIn": {
@@ -127,6 +128,8 @@
       "payg": "Pay as You Go"
     },
     "email": "Makbuz için e-posta",
+    "preparing": "Seçilen paket için ödeme hazırlanıyor…",
+    "preparingHint": "Bu genellikle birkaç saniye sürer.",
     "checking": "Ödeme kontrol ediliyor…",
     "late": "Ödeme hâlâ işleniyor. Tokenlar hesabınıza kendiliğinden eklenecek.",
     "unpaid": "Ödeme tamamlanmadı.",
@@ -179,7 +182,6 @@
     "add": "Oluştur",
     "rename": "Yeniden adlandır",
     "save": "Kaydet",
-    "cancel": "İptal",
     "delete": "Projeyi sil",
     "deleteConfirm": "“{name}” projesi tüm metinleri ve kayıtlarıyla silinsin mi?",
     "newText": "Yeni metin",

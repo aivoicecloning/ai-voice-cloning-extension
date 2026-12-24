@@ -1,4 +1,5 @@
 import type {
+  NewOrder,
   NewRecording,
   NewVoice,
   Order,
@@ -75,6 +76,7 @@ export const api = {
   audioPath: (id: string) => `speech/${id}/audio`,
 
   getPackages: () => request<TokenPackage[]>("GET", "billing/packages"),
+  createOrder: (order: NewOrder) => request<{ orderId: string; url: string }>("POST", "billing/orders", order),
   getOrder: (id: string) => request<Order>("GET", `billing/orders/${id}`),
   /** Stops the payments. The tokens stay until the end of the paid time. */
   cancelSubscription: () => request<null>("DELETE", "billing/subscription"),

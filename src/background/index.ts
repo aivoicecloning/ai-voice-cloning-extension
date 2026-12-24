@@ -2,7 +2,7 @@ import { ApiError, type AppRequest, type ContentRequest, type Reply, type StartS
 import { callApi, loadFile } from "./api";
 import { signIn } from "./auth";
 import { rebuildMenu, refreshProjects } from "./menu";
-import { buy, onPaymentReturn, onTabClose } from "./payment";
+import { onPaymentReturn, onTabClose, openPayment } from "./payment";
 import { onMenuClick, sendToNewProject } from "./send-text";
 import { getDraft, getLocale, saveDraft, saveSettings } from "./settings";
 import { applyView, notifyApp, onIconClick, switchView } from "./view";
@@ -63,8 +63,8 @@ async function handleApp(request: AppRequest): Promise<unknown> {
       return rebuildMenu();
     case "allow-microphone":
       return chrome.tabs.create({ url: "microphone.html" }).then(() => null);
-    case "buy":
-      return buy(request);
+    case "open-payment":
+      return openPayment(request);
   }
 }
 

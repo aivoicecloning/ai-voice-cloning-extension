@@ -11,6 +11,7 @@
     "theme": "Växla mellan ljust och mörkt"
   },
   "dialog": {
+    "cancel": "Avbryt",
     "close": "Stäng"
   },
   "signIn": {
@@ -127,6 +128,8 @@
       "payg": "Pay as You Go"
     },
     "email": "E-post för kvittot",
+    "preparing": "Förbereder betalningen för det valda paketet…",
+    "preparingHint": "Det tar oftast några sekunder.",
     "checking": "Kontrollerar betalningen…",
     "late": "Betalningen behandlas fortfarande. Dina tokens dyker upp på kontot av sig själva.",
     "unpaid": "Betalningen slutfördes inte.",
@@ -179,7 +182,6 @@
     "add": "Skapa",
     "rename": "Byt namn",
     "save": "Spara",
-    "cancel": "Avbryt",
     "delete": "Radera projekt",
     "deleteConfirm": "Radera projektet ”{name}” med alla texter och inspelningar?",
     "newText": "Ny text",

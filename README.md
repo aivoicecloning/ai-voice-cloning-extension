@@ -19,7 +19,8 @@ that sends selected text from any website to a project.
   words.
 - Recordings are shown only under the studio: those of the opened text, or of the whole project when none is opened.
 - Whoever runs out of tokens chooses a package in the extension itself. The page where the card is entered opens in a new
-  tab. After the payment it closes, and the person is back where they were, with the tokens.
+  tab. Preparing it takes the payment system several seconds, and until then the person can cancel. After the payment the
+  tab closes, and the person is back where they were, with the tokens.
 - The account is shared with the website: whoever has signed in there is signed in here.
 
 ## Run

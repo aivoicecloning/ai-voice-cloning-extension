@@ -11,6 +11,7 @@
     "theme": "Vaihda vaalean ja tumman välillä"
   },
   "dialog": {
+    "cancel": "Peruuta",
     "close": "Sulje"
   },
   "signIn": {
@@ -127,6 +128,8 @@
       "payg": "Pay as You Go"
     },
     "email": "Sähköposti kuittia varten",
+    "preparing": "Valmistellaan valitun paketin maksua…",
+    "preparingHint": "Tämä kestää yleensä muutaman sekunnin.",
     "checking": "Tarkistetaan maksua…",
     "late": "Maksua käsitellään vielä. Tokenit ilmestyvät tilillesi itsestään.",
     "unpaid": "Maksua ei suoritettu loppuun.",
@@ -179,7 +182,6 @@
     "add": "Luo",
     "rename": "Nimeä uudelleen",
     "save": "Tallenna",
-    "cancel": "Peruuta",
     "delete": "Poista projekti",
     "deleteConfirm": "Poistetaanko projekti ”{name}” ja kaikki sen tekstit ja tallenteet?",
     "newText": "Uusi teksti",

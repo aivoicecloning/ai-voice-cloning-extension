@@ -11,6 +11,7 @@
     "theme": "Badilisha mwanga au giza"
   },
   "dialog": {
+    "cancel": "Ghairi",
     "close": "Funga"
   },
   "signIn": {
@@ -127,6 +128,8 @@
       "payg": "Pay as You Go"
     },
     "email": "Barua pepe ya risiti",
+    "preparing": "Tunaandaa malipo ya kifurushi ulichochagua…",
+    "preparingHint": "Kwa kawaida huchukua sekunde chache.",
     "checking": "Tunakagua malipo…",
     "late": "Malipo bado yanashughulikiwa. Tokeni zitaonekana zenyewe kwenye akaunti yako.",
     "unpaid": "Malipo hayakukamilika.",
@@ -179,7 +182,6 @@
     "add": "Unda",
     "rename": "Badilisha jina",
     "save": "Hifadhi",
-    "cancel": "Ghairi",
     "delete": "Futa mradi",
     "deleteConfirm": "Ufute mradi “{name}” pamoja na maandishi na rekodi zake zote?",
     "newText": "Maandishi mapya",

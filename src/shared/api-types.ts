@@ -71,6 +71,16 @@ export type TokenPackage = {
   acceptsPromo: boolean;
 };
 
+export type NewOrder = {
+  packageId: string;
+  promoCode?: string;
+  /** Where the payment system leads after the payment. */
+  returnPath: string;
+  /** Only when the account has no email address or has one that the payment system refuses. */
+  email: string | undefined;
+  locale: string;
+};
+
 /** "refused" means that the last attempt to pay has failed. */
 export type Order = { state: "pending" | "paid" | "refused"; tokens: number };
 
