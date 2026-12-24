@@ -13,14 +13,11 @@ type Props = {
   project: StudioProject;
   onFinished: () => void;
   onDelete: (id: string) => void;
-  /** Shown while nothing is searched for. */
+  /** Shown while nothing is searched for or found yet. */
   children: ReactNode;
 };
 
-/**
- * A search among all recordings of the project, and the list below it. They are two cells of the grid of the page: the
- * projects end together with the first one.
- */
+/** A search among all recordings of the project, and the list below it. They are two cells of the grid of the page. */
 export function RecordingSearch({ project, onFinished, onDelete, children }: Props) {
   const t = useTranslations("studio");
   const tProjects = useTranslations("projects");
@@ -49,7 +46,9 @@ export function RecordingSearch({ project, onFinished, onDelete, children }: Pro
           {t("recordings")}
         </h2>
         {typed.trim() && search ? (
-          <Found project={project} search={search} onFinished={onFinished} onDelete={onDelete} />
+          <Found project={project} search={search} onFinished={onFinished} onDelete={onDelete}>
+            {children}
+          </Found>
         ) : (
           children
         )}
@@ -58,14 +57,14 @@ export function RecordingSearch({ project, onFinished, onDelete, children }: Pro
   );
 }
 
-function Found({ project, search, onFinished, onDelete }: Omit<Props, "children"> & { search: string }) {
+function Found({ project, search, onFinished, onDelete, children }: Props & { search: string }) {
   const t = useTranslations("projects");
   const { recordings, isLoaded, hasMore, showMore } = useRecordings(
     onFinished,
     { projectId: project.id, search },
     project.contents,
   );
-  if (!isLoaded) return null;
+  if (!isLoaded) return children;
 
   return (
     <RecordingList

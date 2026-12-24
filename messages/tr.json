@@ -36,6 +36,8 @@
     "recordOwnHint": "Kayıt veya dosya",
     "filter": "Sesin dili",
     "allLanguages": "Tüm diller",
+    "uploadVoice": "Ses örneği yükle",
+    "recordVoice": "Ses kaydet",
     "noVoices": "Burada henüz hazır ses yok. Kendi sesinizi ekleyin: bir klon her dili konuşabilir.",
     "loadFailed": "Sesler yüklenemedi.",
     "retry": "Tekrar dene",

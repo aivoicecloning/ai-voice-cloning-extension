@@ -160,10 +160,11 @@ const list = panel.getByRole("navigation", { name: "Projects" });
 const ticks = list.getByRole("listitem").getByRole("checkbox");
 const editor = panel.getByRole("textbox", { name: "Text", exact: true });
 const recordings = panel.getByRole("region", { name: "Your recordings" }).getByRole("listitem");
-const openMenu = () => panel.locator('summary[aria-label="Menu"]').click();
+const openMenu = () => panel.getByRole("region", { name: "Text", exact: true }).locator("summary").click();
+const saveButton = panel.getByRole("region", { name: "Text", exact: true }).getByRole("button", { name: "Save", exact: true });
 const save = async () => {
-  await openMenu();
-  await panel.getByRole("button", { name: "Save", exact: true }).click();
+  await saveButton.click();
+  await saveButton.waitFor({ state: "hidden" });
 };
 const mergeAll = async () => {
   await ticks.first().check();
@@ -176,6 +177,7 @@ await until("the typed text and both sent ones are in the list", async () => (aw
 assert.equal(await list.getByRole("toolbar").count(), 0);
 await mergeAll();
 await until("the merged text is opened", async () => (await editor.inputValue()) === `Draft that must survive\n\n${selected}\n\n${selected}`);
+assert.equal(await saveButton.count(), 0);
 await editor.fill("Changed by hand");
 await save();
 await list.getByRole("button", { name: "Changed by hand", exact: true }).waitFor();
@@ -244,6 +246,29 @@ await save();
 await list.getByRole("button", { name: "Typed, changed and closed", exact: true }).waitFor();
 assert.equal(await ticks.count(), 2);
 step("typed text is saved when another one is opened, and belongs to the same text after a restart");
+
+// Words typed before the server has answered.
+await panel.exposeFunction("typeMore", () => editor.fill("Typed while it was being saved"));
+await panel.evaluate(() => {
+  const send = chrome.runtime.sendMessage.bind(chrome.runtime);
+  chrome.runtime.sendMessage = async (message) => {
+    const reply = await send(message);
+    if (message.method === "PUT") {
+      chrome.runtime.sendMessage = send;
+      await globalThis.typeMore();
+    }
+    return reply;
+  };
+});
+await editor.fill("Typed, changed and saved");
+await saveButton.click();
+await list.getByRole("button", { name: "Typed, changed and saved", exact: true }).waitFor();
+assert.equal(await editor.inputValue(), "Typed while it was being saved");
+await editor.fill("Typed, changed and closed");
+await save();
+await list.getByRole("button", { name: "Typed, changed and closed", exact: true }).waitFor();
+assert.equal(await ticks.count(), 2);
+step("words typed while the text is being saved stay, and the button offers to save them too");
 
 await openMenu();
 const [chooser] = await Promise.all([panel.waitForEvent("filechooser"), panel.getByText("Open a text file").click()]);

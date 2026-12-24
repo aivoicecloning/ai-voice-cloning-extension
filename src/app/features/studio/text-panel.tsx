@@ -1,8 +1,7 @@
 import { useTranslations } from "use-intl";
-import { useState, type ChangeEvent } from "react";
-import { Dropdown } from "@/components/dropdown";
-import { Icon } from "@/components/icons";
-import { card, iconButton } from "@/components/styles";
+import { useState } from "react";
+import { CardMenu, CardMenuUpload } from "@/components/card-menu";
+import { card, primaryButton } from "@/components/styles";
 import { readTextFile } from "@/lib/read-text-file";
 
 type Props = {
@@ -13,22 +12,16 @@ type Props = {
   onSave: (() => void) | undefined;
 };
 
-const menuItem =
-  "flex min-h-10 w-full items-center gap-2 rounded-lg px-3 text-[15px] transition-colors hover:bg-accent-soft focus-within:outline-2 focus-within:outline-accent";
-
 export function TextPanel({ text, maxLength, onChange, onSave }: Props) {
   const t = useTranslations("studio");
-  const tNav = useTranslations("nav");
   const tProjects = useTranslations("projects");
   const [isUnreadable, setIsUnreadable] = useState(false);
+  const isTooLong = text.length > maxLength;
 
-  async function openFile({ target }: ChangeEvent<HTMLInputElement>) {
-    const file = target.files?.[0];
-    if (!file) return;
+  async function openFile(file: File) {
     const content = await readTextFile(file);
     setIsUnreadable(content === null);
     if (content !== null) onChange(content);
-    target.value = "";
   }
 
   return (
@@ -38,24 +31,9 @@ export function TextPanel({ text, maxLength, onChange, onSave }: Props) {
         <h2 id="text-title" className="text-lg font-semibold lg:sr-only">
           {t("text")}
         </h2>
-        <Dropdown
-          label={tNav("menu")}
-          triggerClassName={`${iconButton} lg:w-5 lg:hover:bg-transparent`}
-          panelClassName="end-0 z-10 w-max max-w-[calc(100vw-4rem)] p-1.5 lg:end-2"
-          trigger={<Icon name="more" className="size-6 shrink-0 stroke-[3.5] lg:rotate-90" />}
-        >
-          <label data-closes className={menuItem}>
-            <Icon name="upload" className="size-4" />
-            {t("openFile")}
-            <input type="file" accept=".txt,.md,text/plain" onChange={openFile} className="sr-only" />
-          </label>
-          {onSave && (
-            <button type="button" data-closes onClick={onSave} className={menuItem}>
-              <Icon name="save" className="size-4" />
-              {tProjects("save")}
-            </button>
-          )}
-        </Dropdown>
+        <CardMenu>
+          <CardMenuUpload label={t("openFile")} accept=".txt,.md,text/plain" onChoose={openFile} />
+        </CardMenu>
       </div>
       <textarea
         dir={text ? "auto" : undefined}
@@ -66,12 +44,25 @@ export function TextPanel({ text, maxLength, onChange, onSave }: Props) {
         placeholder={t("textPlaceholder")}
         className="min-h-68 flex-1 resize-none rounded-xl border border-muted/50 bg-bg px-3.5 py-3 text-lg leading-relaxed outline-none transition-colors placeholder:text-muted hover:border-accent focus:border-accent lg:rounded-2xl lg:border-line lg:bg-transparent lg:p-4"
       />
-      <p
-        id="text-counter"
-        className={`mt-1 text-end text-sm tabular-nums lg:mt-3 ${text.length > maxLength ? "text-record" : "text-muted"}`}
-      >
-        {isUnreadable ? t("fileUnreadable") : t("counter", { count: text.length, max: maxLength })}
-      </p>
+      {/* As tall as the button and as two lines of the counter, so that nothing moves when the button appears. */}
+      <div className="mt-1 flex min-h-9 items-center justify-end gap-3 lg:mt-2 lg:gap-4">
+        <p
+          id="text-counter"
+          className={`text-end text-sm leading-tight tabular-nums ${isTooLong ? "text-record" : "text-muted"}`}
+        >
+          {isUnreadable ? t("fileUnreadable") : t("counter", { count: text.length, max: maxLength })}
+        </p>
+        {onSave && (
+          <button
+            type="button"
+            onClick={onSave}
+            disabled={isTooLong}
+            className={`${primaryButton} min-h-8! shrink-0 rounded-full! px-4! text-sm`}
+          >
+            {tProjects("save")}
+          </button>
+        )}
+      </div>
     </section>
   );
 }

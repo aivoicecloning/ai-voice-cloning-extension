@@ -36,6 +36,8 @@
     "recordOwnHint": "Micro ou fichier",
     "filter": "Langue de la voix",
     "allLanguages": "Toutes les langues",
+    "uploadVoice": "Envoyer un échantillon de voix",
+    "recordVoice": "Enregistrer une voix",
     "noVoices": "Pas encore de voix prêtes ici. Ajoutez la vôtre : un clone peut parler n’importe quelle langue.",
     "loadFailed": "Les voix n’ont pas pu être chargées.",
     "retry": "Réessayer",

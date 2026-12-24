@@ -36,6 +36,8 @@
     "recordOwnHint": "Grave ou envie",
     "filter": "Idioma da voz",
     "allLanguages": "Todos os idiomas",
+    "uploadVoice": "Enviar uma amostra de voz",
+    "recordVoice": "Gravar uma voz",
     "noVoices": "Ainda não há vozes prontas aqui. Adicione a sua: um clone pode falar qualquer idioma.",
     "loadFailed": "Não foi possível carregar as vozes.",
     "retry": "Tentar de novo",

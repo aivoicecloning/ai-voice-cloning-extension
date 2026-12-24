@@ -36,6 +36,8 @@
     "recordOwnHint": "Nagraj lub prześlij",
     "filter": "Język głosu",
     "allLanguages": "Wszystkie języki",
+    "uploadVoice": "Prześlij próbkę głosu",
+    "recordVoice": "Nagraj głos",
     "noVoices": "Nie ma tu jeszcze gotowych głosów. Dodaj własny: klon może mówić w każdym języku.",
     "loadFailed": "Nie udało się wczytać głosów.",
     "retry": "Spróbuj ponownie",

@@ -74,10 +74,11 @@ export function Workspace({ projects, start, slots, onProjectsChange }: Props) {
 
   async function saveDraft() {
     if (!project || !isUnsaved) return;
-    const { id, text } = stored
+    const { id } = stored
       ? await api.changeSavedText(project.id, stored.id, words)
       : await api.addText(project.id, words);
-    changeDraft({ textId: id, text });
+    // The person may have typed more meanwhile.
+    changeDraft({ textId: id });
   }
 
   async function run(action: () => Promise<unknown>) {
@@ -258,7 +259,8 @@ export function Workspace({ projects, start, slots, onProjectsChange }: Props) {
               .map(({ id, recordings }) => [id, ...recordings.map(({ id }) => id)].join())
               .join(";"),
             selected,
-            onSave: isUnsaved && !isBusy ? () => void run(saveDraft) : undefined,
+            // Until the texts are loaded it is not known whether the draft differs from the saved one.
+            onSave: isUnsaved && texts[project.id] ? () => void run(saveDraft) : undefined,
             onRecordingDeleted: reloadTexts,
             onVoice: (order) => voice(project.id, order),
           }

@@ -36,6 +36,8 @@
     "recordOwnHint": "Mikrofon eller fil",
     "filter": "Stemmens sprog",
     "allLanguages": "Alle sprog",
+    "uploadVoice": "Upload en stemmeprøve",
+    "recordVoice": "Optag en stemme",
     "noVoices": "Der er ingen færdige stemmer her endnu. Tilføj din egen: en klon kan tale alle sprog.",
     "loadFailed": "Stemmerne kunne ikke indlæses.",
     "retry": "Prøv igen",

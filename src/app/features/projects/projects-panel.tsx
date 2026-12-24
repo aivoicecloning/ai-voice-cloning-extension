@@ -37,8 +37,8 @@ type Props = {
 };
 
 /**
- * Projects and their texts. On a wide screen it is as tall as the studio next to it, and the list is scrolled inside. The
- * side panel and other narrow windows choose the project in a menu and show only its texts.
+ * Projects and their texts. On a wide screen it ends together with the list of recordings next to it, and a longer list is
+ * scrolled inside. The side panel and other narrow windows choose the project in a menu and show only its texts.
  */
 export function ProjectsPanel(props: Props) {
   const { projects, current, texts, selected, search, error, isBusy } = props;
@@ -59,7 +59,7 @@ export function ProjectsPanel(props: Props) {
   return (
     <nav
       aria-label={t("title")}
-      className="flex min-w-0 flex-col gap-2 lg:row-span-2 lg:gap-3 lg:rounded-2xl lg:border lg:border-line lg:bg-surface lg:p-3 lg:contain-size"
+      className="flex min-w-0 flex-col gap-2 lg:row-span-3 lg:gap-3 lg:rounded-2xl lg:border lg:border-line lg:bg-surface lg:p-3 lg:contain-size"
     >
       <div className="flex lg:hidden">
         <ProjectMenu

@@ -36,6 +36,8 @@
     "recordOwnHint": "Äänitä tai lataa",
     "filter": "Äänen kieli",
     "allLanguages": "Kaikki kielet",
+    "uploadVoice": "Lataa ääninäyte",
+    "recordVoice": "Äänitä uusi ääni",
     "noVoices": "Täällä ei ole vielä valmiita ääniä. Lisää omasi: klooni voi puhua mitä tahansa kieltä.",
     "loadFailed": "Ääniä ei voitu ladata.",
     "retry": "Yritä uudelleen",

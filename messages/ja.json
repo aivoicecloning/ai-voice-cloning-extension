@@ -36,6 +36,8 @@
     "recordOwnHint": "録音・ファイル",
     "filter": "声の言語",
     "allLanguages": "すべての言語",
+    "uploadVoice": "声のサンプルをアップロード",
+    "recordVoice": "声を録音",
     "noVoices": "ここにはまだ用意された声がありません。自分の声を追加してください。クローンした声はどの言語でも話せます。",
     "loadFailed": "声を読み込めませんでした。",
     "retry": "再試行",

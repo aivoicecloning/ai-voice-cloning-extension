@@ -36,6 +36,8 @@
     "recordOwnHint": "Mikropono o file",
     "filter": "Wika ng boses",
     "allLanguages": "Lahat ng wika",
+    "uploadVoice": "Mag-upload ng sample ng boses",
+    "recordVoice": "Mag-record ng boses",
     "noVoices": "Wala pang handang boses dito. Idagdag ang sa iyo: kayang magsalita ng kopya sa anumang wika.",
     "loadFailed": "Hindi ma-load ang mga boses.",
     "retry": "Subukan ulit",

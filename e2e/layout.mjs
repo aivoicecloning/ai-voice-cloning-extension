@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readdirSync } from "node:fs";
-import { signIn, SITE, start } from "./browser.mjs";
+import { signIn, SITE, start, until } from "./browser.mjs";
 
 /** The narrowest side panel and a usual one, a tab from small to full. */
 const PAGES = { panel: [320, 400, 700], tab: [400, 768, 1024, 1400] };
@@ -12,13 +12,28 @@ const WIDE = 1024;
 
 const { browser, worker, origin } = await start();
 await signIn(worker);
-await worker.evaluate(async (site) => {
-  const [{ id }] = await (await fetch(`${site}/api/projects`)).json();
-  for (const text of ["The first text from a website. ".repeat(20), "The second one", "The third one"]) {
+const textId = await worker.evaluate(async (site) => {
+  const load = async (path) => (await fetch(`${site}/api/${path}`)).json();
+  const send = async (path, body) => {
     const headers = { "Content-Type": "application/json" };
-    await fetch(`${site}/api/projects/${id}/texts`, { method: "POST", headers, body: JSON.stringify({ text }) });
+    return (await fetch(`${site}/api/${path}`, { method: "POST", headers, body: JSON.stringify(body) })).json();
+  };
+  const [{ id: projectId }] = await load("projects");
+  let saved;
+  for (const text of ["The first text from a website. ".repeat(20), "The second one", "The third one"]) {
+    saved = await send(`projects/${projectId}/texts`, { text });
   }
+  const [{ id: voiceId }] = await load("voices");
+  for (let number = 0; number < 2; number++) {
+    await send("speech", { voiceId, text: saved.text, language: null, allowExternal: true, projectId, textId: saved.id });
+  }
+  return saved.id;
 }, SITE);
+await until("the third text has two recordings", () =>
+  worker.evaluate(async ([site, textId]) => {
+    const { items } = await (await fetch(`${site}/api/speech?take=10&textId=${textId}`)).json();
+    return items.filter(({ status }) => status === "completed").length === 2;
+  }, [SITE, textId]), 60_000);
 const locales = readdirSync("/results/dist/messages").map((file) => file.replace(".json", ""));
 const problems = [];
 
@@ -43,7 +58,8 @@ async function open() {
   await page.locator("nav li input[type=checkbox]").nth(2).waitFor();
   await page.locator("nav li li label + button").nth(2).click();
   await page.waitForFunction(() => document.querySelector("textarea").value === "The third one");
-  await page.locator("textarea").fill("Changed");
+  await page.locator("textarea").fill("Changed ".repeat(620));
+  await page.locator("section[aria-labelledby=recordings-title] li").nth(1).waitFor();
   const cdp = await browser.newCDPSession(page);
   return {
     page,
@@ -100,19 +116,42 @@ async function check({ page, setWidth }, locale) {
       const hasScrolled = content.scrollTop > 0 || content.scrollHeight <= content.clientHeight;
       if (!hasScrolled || (!isWide && places[0] !== places[1])) clipped.push(`the button moves: ${places}`);
       content.scrollTo({ top: 0, behavior: "instant" });
-      const voices = document.querySelector("section[aria-labelledby=voices-title] input").closest(".grid");
+      const voices = document.querySelector("section[aria-labelledby=voices-title] input[type=radio]").closest(".grid");
       const { bottom } = voices.getBoundingClientRect();
       const tops = [...voices.children].map((e) => e.getBoundingClientRect().top).filter((top) => top < bottom);
       const rows = new Set(tops.map(Math.round)).size;
       if (rows !== (isWide ? 3 : 2)) clipped.push(`${rows} rows of voices`);
+      const filter = document.querySelector("#voices-title").parentElement.querySelector("select");
+      const { font, paddingInlineStart, paddingInlineEnd } = getComputedStyle(filter);
+      const ruler = document.createElement("canvas").getContext("2d");
+      ruler.font = font;
+      const words = ruler.measureText(filter.selectedOptions[0].text).width;
+      const room = filter.clientWidth - parseFloat(paddingInlineStart) - parseFloat(paddingInlineEnd);
+      // The narrowest panel is allowed to cut them.
+      if (innerWidth > 320 && words > room + 1) clipped.push(`the words of the filter are cut: ${words} in ${room}`);
+      for (const menu of document.querySelectorAll("main section details")) {
+        menu.open = true;
+        const { left, right } = menu.lastElementChild.getBoundingClientRect();
+        if (left < 0 || right > content.clientWidth) clipped.push(`the menu of a card sticks out: ${left} ${right}`);
+        menu.open = false;
+      }
+      const counter = document.querySelector("#text-counter");
+      const save = counter.nextElementSibling;
+      const row = counter.parentElement;
+      const place = row.getBoundingClientRect();
+      const ends = [counter, save].flatMap((e) => [e.getBoundingClientRect().left, e.getBoundingClientRect().right]);
+      if (Math.min(...ends) < place.left - 1 || Math.max(...ends) > place.right + 1) clipped.push("the save button does not fit");
+      save.style.display = "none";
+      if (row.offsetHeight !== place.height) clipped.push(`the text jumps when it can be saved: ${row.offsetHeight} ${place.height}`);
+      save.style.display = "";
       if (isWide) {
         const nav = document.querySelector("main nav").getBoundingClientRect();
-        const recordings = document.querySelector("section[aria-labelledby=recordings-title]").previousElementSibling;
+        const recordings = document.querySelector("section[aria-labelledby=recordings-title]");
         const gaps = [
           nav.top - document.querySelector("header").getBoundingClientRect().bottom - 16,
           recordings.getBoundingClientRect().bottom - nav.bottom,
         ];
-        if (gaps.some((gap) => Math.abs(gap) > 1)) clipped.push(`the projects do not end with the recordings field: ${gaps}`);
+        if (gaps.some((gap) => Math.abs(gap) > 1)) clipped.push(`the projects do not end with the recordings: ${gaps}`);
       }
       return clipped;
     }, width >= WIDE);

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { writeFileSync } from "node:fs";
 import { signIn, start } from "./browser.mjs";
 
 const { browser, worker, origin } = await start();
@@ -20,6 +21,8 @@ async function signInToGenerate() {
   await page.getByRole("radio").first().check({ force: true });
   await page.getByRole("textbox", { name: "Text", exact: true }).fill("Typed by a guest");
   assert.equal(await page.getByRole("navigation").count(), 0);
+  // There is no project to save it in.
+  assert.equal(await page.getByRole("button", { name: "Save", exact: true }).count(), 0);
   await page.getByRole("button", { name: "Generate speech" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Google" }).click();
   await page.getByText("Ready to play").waitFor({ timeout: 30_000 });
@@ -27,20 +30,25 @@ async function signInToGenerate() {
   await list.locator('[aria-current="true"]', { hasText: "Typed by a guest" }).waitFor();
   assert.equal(await page.getByRole("textbox", { name: "Text", exact: true }).inputValue(), "Typed by a guest");
   await page.getByRole("region", { name: "Your recordings" }).getByRole("listitem").waitFor();
-  await page.locator('summary[aria-label="Menu"]').click();
+  await page.getByRole("region", { name: "Text", exact: true }).locator("summary").click();
   await page.getByText("Open a text file").waitFor();
   assert.equal(await page.getByRole("button", { name: "Save", exact: true }).count(), 0);
   await page.close();
   console.log("ok  a text of a guest is voiced after signing in and is kept in the project");
 }
 
-/** The panel at its usual width, used like a person does. */
-async function manageProjects() {
+/** The panel at its usual width. */
+async function openPanel() {
   const page = await browser.newPage();
   await (await browser.newCDPSession(page)).send("Emulation.setDeviceMetricsOverride", {
     width: 360, height: 800, deviceScaleFactor: 1, mobile: false,
   });
   await page.goto(`${origin}/panel.html`);
+  return page;
+}
+
+async function manageProjects() {
+  const page = await openPanel();
   const menu = page.locator('main summary[aria-label^="Project:"]');
   await menu.click();
   await page.getByRole("button", { name: "New project" }).click();
@@ -58,6 +66,74 @@ async function manageProjects() {
   await menu.filter({ hasText: "Default Project" }).waitFor();
   await page.close();
   console.log("ok  projects are created, renamed and deleted from the menu of the panel");
+}
+
+/** A tone as a WAV file: 8,000 samples a second, 8 bits each. */
+function tone(seconds) {
+  const length = 8000 * seconds;
+  const header = Buffer.alloc(44);
+  header.write("RIFF");
+  header.writeUInt32LE(36 + length, 4);
+  header.write("WAVEfmt ", 8);
+  header.writeUInt32LE(16, 16);
+  header.writeUInt16LE(1, 20);
+  header.writeUInt16LE(1, 22);
+  header.writeUInt32LE(8000, 24);
+  header.writeUInt32LE(8000, 28);
+  header.writeUInt16LE(1, 32);
+  header.writeUInt16LE(8, 34);
+  header.write("data", 36);
+  header.writeUInt32LE(length, 40);
+  return Buffer.concat([header, Uint8Array.from({ length }, (_, index) => 128 + 60 * Math.sin(index / 3))]);
+}
+
+/** A file is chosen right in the menu, becomes a voice and speaks. */
+async function uploadVoice() {
+  const page = await openPanel();
+  const voices = page.getByRole("region", { name: "Voice", exact: true });
+  const openMenu = () => voices.locator("summary").click();
+  const dialog = page.getByRole("dialog", { name: "Add a voice" });
+  const save = dialog.getByRole("button", { name: "Save the voice" });
+  const fileName = "Interview_with_my_grandmother_about_the_old_town_and_the_market_by_the_river_part_two";
+  /** On the disk: Playwright sends a large file from memory for too long when the computer is busy. */
+  const file = (content) => {
+    const path = `/tmp/${fileName}.wav`;
+    writeFileSync(path, content);
+    return path;
+  };
+
+  await openMenu();
+  await page.screenshot({ path: "/results/panel-voice-menu.png" });
+  const chooser = page.waitForEvent("filechooser");
+  await voices.getByText("Upload a voice sample").click();
+  await (await chooser).setFiles(file(Buffer.alloc(20 * 1024 * 1024 + 1)));
+  await dialog.getByRole("alert").getByText("larger than 20 MB").waitFor();
+  assert.equal(await voices.locator("details[open]").count(), 0);
+  assert.equal(await save.isDisabled(), true);
+
+  await dialog.locator("input[type=file]").setInputFiles(file(tone(6)));
+  await dialog.getByRole("alert").waitFor({ state: "hidden" });
+  assert.equal(await dialog.getByLabel("Voice name").inputValue(), fileName.slice(0, 60));
+  assert.ok(await dialog.evaluate((e) => e.scrollWidth <= e.clientWidth), "a long name of a file widens the window");
+  await page.screenshot({ path: "/results/panel-new-voice.png" });
+  await save.click();
+  await dialog.getByRole("checkbox", { name: "my own voice" }).and(page.locator(":invalid")).check();
+  await save.click();
+  await dialog.waitFor({ state: "detached" });
+  assert.equal(await voices.getByRole("radio", { name: /^Interview_with/ }).isChecked(), true);
+
+  await page.getByRole("textbox", { name: "Text", exact: true }).fill("Spoken with the uploaded voice");
+  await page.getByRole("button", { name: "Generate speech" }).click();
+  await page.getByText("Ready to play").waitFor({ timeout: 30_000 });
+  const recordings = page.getByRole("region", { name: "Your recordings" }).getByRole("listitem");
+  await recordings.filter({ hasText: "Interview_with" }).filter({ hasText: "Spoken with the uploaded voice" }).waitFor();
+
+  await openMenu();
+  await voices.getByRole("button", { name: "Record a voice" }).click();
+  await dialog.getByRole("button", { name: "Start recording" }).waitFor();
+  assert.equal(await dialog.getByLabel("Voice name").inputValue(), "");
+  await page.close();
+  console.log("ok  a voice is uploaded from the menu of the voices, only with the permission, and speaks");
 }
 
 /** People who signed in with Telegram have no email, and the list of voices must still follow the account. */
@@ -136,5 +212,6 @@ await browser.clearCookies();
 await signIn(worker);
 await changeAccount();
 await manageProjects();
+await uploadVoice();
 await allowPartnerService();
 await browser.close();

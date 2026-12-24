@@ -36,6 +36,8 @@
     "recordOwnHint": "Opname / upload",
     "filter": "Taal van de stem",
     "allLanguages": "Alle talen",
+    "uploadVoice": "Stemfragment uploaden",
+    "recordVoice": "Stem opnemen",
     "noVoices": "Hier zijn nog geen kant-en-klare stemmen. Voeg je eigen stem toe: een kloon kan elke taal spreken.",
     "loadFailed": "De stemmen konden niet worden geladen.",
     "retry": "Opnieuw proberen",

@@ -36,6 +36,8 @@
     "recordOwnHint": "Record or upload",
     "filter": "Voice language",
     "allLanguages": "All languages",
+    "uploadVoice": "Upload a voice sample",
+    "recordVoice": "Record a voice",
     "noVoices": "No ready voices here yet. Add your own: a clone can speak any language.",
     "loadFailed": "Voices did not load.",
     "retry": "Try again",

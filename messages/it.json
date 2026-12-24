@@ -36,6 +36,8 @@
     "recordOwnHint": "Registra o carica",
     "filter": "Lingua della voce",
     "allLanguages": "Tutte le lingue",
+    "uploadVoice": "Carica un campione vocale",
+    "recordVoice": "Registra una voce",
     "noVoices": "Qui non ci sono ancora voci pronte. Aggiungi la tua: un clone può parlare qualsiasi lingua.",
     "loadFailed": "Impossibile caricare le voci.",
     "retry": "Riprova",

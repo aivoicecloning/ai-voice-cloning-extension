@@ -36,6 +36,8 @@
     "recordOwnHint": "Rekam / unggah",
     "filter": "Bahasa suara",
     "allLanguages": "Semua bahasa",
+    "uploadVoice": "Unggah sampel suara",
+    "recordVoice": "Rekam suara",
     "noVoices": "Belum ada suara siap pakai di sini. Tambahkan suara Anda: hasil kloning bisa berbicara dalam bahasa apa pun.",
     "loadFailed": "Suara gagal dimuat.",
     "retry": "Coba lagi",

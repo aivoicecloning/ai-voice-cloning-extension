@@ -36,6 +36,8 @@
     "recordOwnHint": "Rekodi au pakia",
     "filter": "Lugha ya sauti",
     "allLanguages": "Lugha zote",
+    "uploadVoice": "Pakia sampuli ya sauti",
+    "recordVoice": "Rekodi sauti",
     "noVoices": "Bado hakuna sauti zilizo tayari hapa. Ongeza yako: nakala inaweza kuzungumza lugha yoyote.",
     "loadFailed": "Sauti hazikuweza kupakiwa.",
     "retry": "Jaribu tena",

@@ -36,6 +36,8 @@
     "recordOwnHint": "Mikrofon eller fil",
     "filter": "Röstens språk",
     "allLanguages": "Alla språk",
+    "uploadVoice": "Ladda upp ett röstprov",
+    "recordVoice": "Spela in en röst",
     "noVoices": "Här finns inga färdiga röster än. Lägg till din egen: en klon kan tala alla språk.",
     "loadFailed": "Rösterna kunde inte laddas.",
     "retry": "Försök igen",

@@ -36,6 +36,8 @@
     "recordOwnHint": "Thu âm hoặc tệp",
     "filter": "Ngôn ngữ của giọng",
     "allLanguages": "Mọi ngôn ngữ",
+    "uploadVoice": "Tải mẫu giọng nói lên",
+    "recordVoice": "Thu giọng nói",
     "noVoices": "Chưa có giọng dựng sẵn nào ở đây. Hãy thêm giọng của bạn: bản sao nói được mọi ngôn ngữ.",
     "loadFailed": "Không tải được danh sách giọng nói.",
     "retry": "Thử lại",

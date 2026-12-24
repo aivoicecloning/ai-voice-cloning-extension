@@ -36,6 +36,8 @@
     "recordOwnHint": "录音或上传",
     "filter": "声音的语言",
     "allLanguages": "所有语言",
+    "uploadVoice": "上传声音样本",
+    "recordVoice": "录制声音",
     "noVoices": "这里还没有现成的声音。添加你自己的吧：克隆后的声音可以说任何语言。",
     "loadFailed": "声音加载失败。",
     "retry": "重试",

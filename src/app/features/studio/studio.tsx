@@ -83,7 +83,7 @@ export function Studio({ draft, onChange, project, onOrdered, slots }: Props) {
     project?.contents,
   );
 
-  const [isAddingVoice, setIsAddingVoice] = useState(false);
+  const [newVoice, setNewVoice] = useState<{ sample: File | undefined }>();
   const [isSending, setIsSending] = useState(false);
   const [order, setOrder] = useState<Order>();
   const [requestToSignInFor, setRequestToSignInFor] = useState<Request>();
@@ -162,7 +162,7 @@ export function Studio({ draft, onChange, project, onOrdered, slots }: Props) {
   }
 
   function addVoice(voice: Voice) {
-    setIsAddingVoice(false);
+    setNewVoice(undefined);
     onChange({ voiceId: voice.id });
     void reloadVoices();
   }
@@ -223,7 +223,7 @@ export function Studio({ draft, onChange, project, onOrdered, slots }: Props) {
             hasFailed={voices.error !== undefined}
             selectedId={voiceId}
             onSelect={(voiceId) => onChange({ voiceId })}
-            onAdd={() => setIsAddingVoice(true)}
+            onAdd={(sample) => setNewVoice({ sample })}
             onDelete={deleteVoice}
             onRetry={reloadVoices}
           />
@@ -300,11 +300,12 @@ export function Studio({ draft, onChange, project, onOrdered, slots }: Props) {
         />
       )}
       {confirmDialog}
-      {isAddingVoice && (
+      {newVoice && (
         <NewVoiceDialog
+          sample={newVoice.sample}
           languages={languages.data ?? []}
           onCreated={addVoice}
-          onClose={() => setIsAddingVoice(false)}
+          onClose={() => setNewVoice(undefined)}
         />
       )}
     </>

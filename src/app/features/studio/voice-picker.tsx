@@ -1,11 +1,12 @@
 import { useLocale, useTranslations } from "use-intl";
 import { useRef, useState } from "react";
+import { CardMenu, CardMenuAction, CardMenuUpload } from "@/components/card-menu";
 import { Icon } from "@/components/icons";
 import { card, iconButton, secondaryButton } from "@/components/styles";
 import { Voiceprint } from "@/components/voiceprint";
 import { api, type Voice } from "@/lib/api";
 import { useLanguageNames } from "@/lib/use-language-names";
-import { playAlone } from "@/lib/audio";
+import { playAlone, SAMPLE_TYPES } from "@/lib/audio";
 import { loadFile } from "@/lib/files";
 
 type Props = {
@@ -13,7 +14,8 @@ type Props = {
   hasFailed: boolean;
   selectedId: string | undefined;
   onSelect: (id: string) => void;
-  onAdd: () => void;
+  /** With a sample that is already chosen, or without one to record it. */
+  onAdd: (sample?: File) => void;
   onDelete: (voice: Voice) => void;
   onRetry: () => void;
 };
@@ -53,27 +55,33 @@ export function VoicePicker({ voices, hasFailed, selectedId, onSelect, onAdd, on
 
   return (
     <section aria-labelledby="voices-title" className={`${card} @container flex flex-col p-4 lg:p-5`}>
-      <div className="mb-4 flex h-10 items-center justify-between gap-3">
+      <div className="mb-4 flex h-10 items-center justify-between gap-2">
         <h2 id="voices-title" className="text-lg font-semibold">
           {t("voices")}
         </h2>
-        <div className="relative min-w-0">
-          <select
-            aria-label={t("filter")}
-            value={language}
-            onChange={(event) => setLanguage(event.target.value)}
-            className="h-10 w-full max-w-44 appearance-none rounded-xl border border-line bg-surface ps-4 pe-12 text-[15px] text-ellipsis transition-colors hover:border-accent"
-          >
-            <option value="">{t("allLanguages")}</option>
-            {languages.map((code) => (
-              <option key={code} value={code}>
-                {nameOf(code)}
-              </option>
-            ))}
-          </select>
-          <span className="pointer-events-none absolute inset-y-2.5 end-0 flex w-9 items-center justify-center border-s border-muted/50">
-            <Icon name="chevron" className="size-4" />
-          </span>
+        <div className="flex min-w-0 gap-1">
+          <div className="relative min-w-0">
+            <select
+              aria-label={t("filter")}
+              value={language}
+              onChange={(event) => setLanguage(event.target.value)}
+              className="h-10 w-full max-w-52 appearance-none rounded-xl border border-line bg-surface ps-3 pe-10 text-[15px] text-ellipsis transition-colors hover:border-accent"
+            >
+              <option value="">{t("allLanguages")}</option>
+              {languages.map((code) => (
+                <option key={code} value={code}>
+                  {nameOf(code)}
+                </option>
+              ))}
+            </select>
+            <span className="pointer-events-none absolute inset-y-2.5 end-0 flex w-8 items-center justify-center border-s border-muted/50">
+              <Icon name="chevron" className="size-4" />
+            </span>
+          </div>
+          <CardMenu>
+            <CardMenuUpload label={t("uploadVoice")} accept={SAMPLE_TYPES} onChoose={onAdd} />
+            <CardMenuAction icon="microphone" label={t("recordVoice")} onClick={() => onAdd()} />
+          </CardMenu>
         </div>
       </div>
 
@@ -81,7 +89,7 @@ export function VoicePicker({ voices, hasFailed, selectedId, onSelect, onAdd, on
       <div className="-m-1 grid max-h-[15.25rem] auto-rows-max grid-cols-2 content-start gap-3 overflow-y-auto p-1 [scrollbar-width:thin] @min-[26rem]:grid-cols-3 lg:h-[23rem] lg:max-h-none">
         <button
           type="button"
-          onClick={onAdd}
+          onClick={() => onAdd()}
           className={`${tile} flex flex-col justify-between border-transparent bg-accent px-2.5 text-on-accent hover:bg-accent/85`}
         >
           <Icon name="microphone" className="size-6" />

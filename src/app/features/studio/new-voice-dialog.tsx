@@ -7,26 +7,38 @@ import { useSession } from "@/features/session/session";
 import { api, type Voice } from "@/lib/api";
 import { useErrorText } from "@/lib/use-error-text";
 import { useLanguageNames } from "@/lib/use-language-names";
-import { formatTime } from "@/lib/audio";
+import { formatTime, SAMPLE_TYPES } from "@/lib/audio";
 import { MAX_SECONDS, useRecorder } from "./use-recorder";
 
 const MIN_SECONDS = 5;
 const MAX_FILE_BYTES = 20 * 1024 * 1024;
+const NAME_LENGTH = 60;
 const SOURCES = ["record", "upload"] as const;
 
-type Props = { languages: string[]; onCreated: (voice: Voice) => void; onClose: () => void };
+type Props = {
+  /** A file that has been chosen before the window was opened. */
+  sample: File | undefined;
+  languages: string[];
+  onCreated: (voice: Voice) => void;
+  onClose: () => void;
+};
 
-export function NewVoiceDialog({ languages, onCreated, onClose }: Props) {
+const nameFrom = (file: File) => file.name.replace(/\.\w+$/, "").slice(0, NAME_LENGTH);
+
+export function NewVoiceDialog({ sample, languages, onCreated, onClose }: Props) {
   const t = useTranslations("newVoice");
   const tExtension = useTranslations("extension");
   const locale = useLocale();
   const errorText = useErrorText();
   const { ensure } = useSession();
   const { nameOf, sort } = useLanguageNames();
-  const [source, setSource] = useState<(typeof SOURCES)[number]>("record");
-  const [recording, setRecording] = useState<File | null>(null);
+  const [source, setSource] = useState<(typeof SOURCES)[number]>(sample ? "upload" : "record");
+  const [recording, setRecording] = useState(sample);
+  const [name, setName] = useState(sample ? nameFrom(sample) : "");
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState("");
+
+  const isTooLarge = recording !== undefined && recording.size > MAX_FILE_BYTES;
 
   const recorder = useRecorder((file, seconds) => {
     if (seconds < MIN_SECONDS) setError(t("tooShort", { seconds: MIN_SECONDS }));
@@ -36,21 +48,22 @@ export function NewVoiceDialog({ languages, onCreated, onClose }: Props) {
   function changeSource(next: typeof source) {
     recorder.stop();
     setSource(next);
-    setRecording(null);
+    setRecording(undefined);
     setError("");
   }
 
   function startRecording() {
-    setRecording(null);
+    setRecording(undefined);
     setError("");
     void recorder.start();
   }
 
   function chooseFile({ target }: ChangeEvent<HTMLInputElement>) {
-    const file = target.files?.[0] ?? null;
-    const isTooLarge = file !== null && file.size > MAX_FILE_BYTES;
-    setError(isTooLarge ? t("fileTooLarge") : "");
-    setRecording(isTooLarge ? null : file);
+    const file = target.files?.[0];
+    if (!file) return;
+    setRecording(file);
+    setName((current) => current || nameFrom(file));
+    setError("");
   }
 
   async function save(event: FormEvent<HTMLFormElement>) {
@@ -62,7 +75,7 @@ export function NewVoiceDialog({ languages, onCreated, onClose }: Props) {
     try {
       await ensure();
       const voice = await api.createVoice({
-        name: String(form.get("name")),
+        name,
         language: String(form.get("language")),
         transcript: String(form.get("transcript")),
         consentConfirmed: form.has("consent"),
@@ -77,7 +90,7 @@ export function NewVoiceDialog({ languages, onCreated, onClose }: Props) {
 
   return (
     <Dialog title={t("title")} onClose={onClose} className="w-[min(36rem,calc(100vw-2rem))]">
-      <form onSubmit={save} className="mt-5 grid gap-5">
+      <form onSubmit={save} className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-5">
         <div className="grid grid-cols-2 gap-1 rounded-xl bg-bg p-1">
           {SOURCES.map((value) => (
             <button
@@ -120,22 +133,29 @@ export function NewVoiceDialog({ languages, onCreated, onClose }: Props) {
             )}
           </div>
         ) : (
-          <div className="grid gap-3">
+          <div className="flex flex-col gap-3">
             <p className="text-[15px] text-muted">{t("uploadHint")}</p>
             <label className={`${secondaryButton} focus-within:outline-2 focus-within:outline-accent`}>
               <Icon name="upload" />
               <span className="truncate">{recording?.name ?? t("chooseFile")}</span>
-              <input type="file" accept="audio/*,video/webm,video/mp4" onChange={chooseFile} className="sr-only" />
+              <input type="file" accept={SAMPLE_TYPES} onChange={chooseFile} className="sr-only" />
             </label>
           </div>
         )}
 
-        {recording && <Preview recording={recording} label={t("recorded")} />}
+        {recording && !isTooLarge && <Preview recording={recording} label={t("recorded")} />}
 
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="grid gap-1.5 text-[15px]">
             {t("name")}
-            <input name="name" required maxLength={60} placeholder={t("namePlaceholder")} className={field} />
+            <input
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+              required
+              maxLength={NAME_LENGTH}
+              placeholder={t("namePlaceholder")}
+              className={field}
+            />
           </label>
           <label className="grid gap-1.5 text-[15px]">
             {t("language")}
@@ -165,10 +185,12 @@ export function NewVoiceDialog({ languages, onCreated, onClose }: Props) {
             ? t("microphoneDenied")
             : recorder.status === "asking"
               ? tExtension("allowMicrophone")
-              : error}
+              : isTooLarge
+                ? t("fileTooLarge")
+                : error}
         </p>
 
-        <button type="submit" disabled={!recording || isSaving} className={primaryButton}>
+        <button type="submit" disabled={!recording || isTooLarge || isSaving} className={primaryButton}>
           {isSaving ? t("saving") : t("save")}
         </button>
       </form>

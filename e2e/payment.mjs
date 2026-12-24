@@ -43,6 +43,7 @@ await tab.getByRole("textbox", { name: "Text", exact: true }).fill("Costs more t
 await tab.getByRole("button", { name: "Generate speech" }).click();
 const paywall = tab.getByRole("dialog", { name: "Buy tokens" });
 await paywall.getByText("Best value").waitFor();
+assert.equal(await tab.getByText("Not enough tokens").filter({ visible: true }).count(), 1);
 await tab.screenshot({ path: "/results/paywall.png" });
 await paywall.getByRole("button", { name: /Buy.*Creator/ }).click();
 let card = await until("the page of the card opens in a tab", cardPage);
@@ -58,6 +59,7 @@ await until("the tab of the payment closes", () => card.isClosed());
 await until("the extension is in front again", () => isActive(tab));
 await tab.getByRole("status").getByText("200,000 tokens").waitFor();
 await tab.getByRole("button", { name: "200,005 left" }).waitFor();
+assert.equal(await tab.getByText("Not enough tokens").count(), 0);
 assert.equal(await tab.getByRole("textbox", { name: "Text", exact: true }).inputValue(), "Costs more than five tokens");
 await tab.screenshot({ path: "/results/paid.png" });
 await tab.getByRole("button", { name: "Generate speech" }).click();

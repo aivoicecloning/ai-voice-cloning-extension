@@ -36,6 +36,8 @@
     "recordOwnHint": "녹음 또는 업로드",
     "filter": "목소리 언어",
     "allLanguages": "모든 언어",
+    "uploadVoice": "목소리 샘플 업로드",
+    "recordVoice": "목소리 녹음",
     "noVoices": "아직 준비된 목소리가 없습니다. 내 목소리를 추가하세요. 복제된 목소리는 어떤 언어로든 말할 수 있습니다.",
     "loadFailed": "목소리를 불러오지 못했습니다.",
     "retry": "다시 시도",

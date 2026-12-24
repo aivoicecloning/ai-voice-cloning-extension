@@ -36,6 +36,8 @@
     "recordOwnHint": "Mikro oder Datei",
     "filter": "Sprache der Stimme",
     "allLanguages": "Alle Sprachen",
+    "uploadVoice": "Stimmprobe hochladen",
+    "recordVoice": "Stimme aufnehmen",
     "noVoices": "Hier gibt es noch keine fertigen Stimmen. Fügen Sie Ihre eigene hinzu: Ein Klon kann jede Sprache sprechen.",
     "loadFailed": "Die Stimmen konnten nicht geladen werden.",
     "retry": "Erneut versuchen",

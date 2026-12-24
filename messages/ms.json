@@ -36,6 +36,8 @@
     "recordOwnHint": "Rakam / fail",
     "filter": "Bahasa suara",
     "allLanguages": "Semua bahasa",
+    "uploadVoice": "Muat naik sampel suara",
+    "recordVoice": "Rakam suara",
     "noVoices": "Belum ada suara sedia guna di sini. Tambah suara anda sendiri: klon boleh bertutur dalam apa-apa bahasa.",
     "loadFailed": "Suara tidak dapat dimuatkan.",
     "retry": "Cuba lagi",
