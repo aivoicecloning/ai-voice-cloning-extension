@@ -11,6 +11,7 @@ import type { Draft } from "@/shared/protocol";
 import { NAME_LENGTH, NameDialog } from "./name-dialog";
 import { ProjectsPanel } from "./projects-panel";
 import { titleOf } from "./title-of";
+import { useExpanded } from "./use-expanded";
 import { useTexts } from "./use-texts";
 
 const NEW_TEXT = { text: "", textId: undefined };
@@ -41,14 +42,12 @@ export function Workspace({ projects, start, slots, onProjectsChange }: Props) {
 
   /** Only texts of the opened project can be selected. */
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
-  /** What the person has expanded or collapsed. By default only the opened project is expanded. */
-  const [expansion, setExpansion] = useState<Partial<Record<string, boolean>>>({});
   const [search, setSearch] = useState("");
   const [nameRequest, setNameRequest] = useState<NameRequest>();
   const [isBusy, setIsBusy] = useState(false);
   const [error, setError] = useState<unknown>();
 
-  const isExpanded = (id: string) => expansion[id] ?? id === project?.id;
+  const { isExpanded, toggleExpanded } = useExpanded(project?.id);
   const {
     texts,
     error: loadError,
@@ -97,7 +96,6 @@ export function Workspace({ projects, start, slots, onProjectsChange }: Props) {
   /** The texts of the project are shown, and `selectedIds` of them are ticked. */
   function enter(projectId: string, selectedIds: string[] = []) {
     setSelectedIds(selectedIds);
-    setExpansion((all) => ({ ...all, [projectId]: true }));
     changeDraft({ projectId });
   }
 
@@ -222,7 +220,7 @@ export function Workspace({ projects, start, slots, onProjectsChange }: Props) {
           isBusy={isBusy}
           isExpanded={isExpanded}
           onSearch={setSearch}
-          onExpand={(id) => setExpansion({ ...expansion, [id]: !isExpanded(id) })}
+          onExpand={toggleExpanded}
           onOpen={open}
           onToggleText={toggleText}
           onRenameText={(projectId, saved) => setNameRequest({ text: { projectId, saved } })}

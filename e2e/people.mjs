@@ -69,7 +69,7 @@ async function manageProjects() {
 }
 
 /** The tab shows all projects next to the studio. */
-async function markProject() {
+async function openProjects() {
   await worker.evaluate(async (site) => {
     const send = async (path, body) => {
       const headers = { "Content-Type": "application/json" };
@@ -95,8 +95,14 @@ async function markProject() {
   await list.getByRole("button", { name: "Chapter", exact: true }).click();
   await until("the other project has it instead", isMarked("Book"));
   await page.screenshot({ path: "/results/tab-projects.png" });
+  const texts = list.getByRole("listitem").getByRole("checkbox");
+  assert.equal(await texts.count(), 2);
+  await page.reload();
+  await until("both projects are expanded again", async () => (await texts.count()) === 2);
+  await list.getByRole("button", { name: "Texts of the project “Default Project”" }).click();
+  await until("the triangle collapses a project", async () => (await texts.count()) === 1);
   await page.close();
-  console.log("ok  only the project of the opened text has a background");
+  console.log("ok  only the project of the opened text has a background, only the triangle collapses a project");
 }
 
 /** A tone as a WAV file: 8,000 samples a second, 8 bits each. */
@@ -243,7 +249,7 @@ await browser.clearCookies();
 await signIn(worker);
 await changeAccount();
 await manageProjects();
-await markProject();
+await openProjects();
 await uploadVoice();
 await allowPartnerService();
 await browser.close();
