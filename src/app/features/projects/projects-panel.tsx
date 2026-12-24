@@ -98,10 +98,7 @@ export function ProjectsPanel(props: Props) {
           const isExpanded = wanted !== "" || props.isExpanded(project.id);
           return (
             <li key={project.id} className={isCurrent ? undefined : "max-lg:hidden"}>
-              {/* A project is a heading for its texts. The default one stands out only while it is open. */}
-              <div
-                className={`group/row flex items-center rounded-xl pe-1 transition-colors hover:bg-accent-soft has-aria-current:bg-accent-soft max-lg:hidden ${project.isDefault ? "" : "bg-accent-soft"}`}
-              >
+              <div className="group/row flex items-center rounded-xl pe-1 transition-colors hover:bg-accent-soft has-aria-current:bg-accent-soft max-lg:hidden">
                 <button
                   type="button"
                   onClick={() => props.onOpen(project.id)}
