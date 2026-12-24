@@ -98,7 +98,10 @@ export function ProjectsPanel(props: Props) {
           const isExpanded = wanted !== "" || props.isExpanded(project.id);
           return (
             <li key={project.id} className={isCurrent ? undefined : "max-lg:hidden"}>
-              <div className="group/row flex items-center rounded-xl pe-1 transition-colors hover:bg-accent-soft has-aria-current:bg-accent-soft max-lg:hidden">
+              {/* A project is a heading for its texts. The default one stands out only while it is open. */}
+              <div
+                className={`group/row flex items-center rounded-xl pe-1 transition-colors hover:bg-accent-soft has-aria-current:bg-accent-soft max-lg:hidden ${project.isDefault ? "" : "bg-accent-soft"}`}
+              >
                 <button
                   type="button"
                   onClick={() => props.onOpen(project.id)}
@@ -127,7 +130,7 @@ export function ProjectsPanel(props: Props) {
                 </button>
               </div>
               {(isExpanded || isCurrent) && (
-                <div className={isExpanded ? undefined : "lg:hidden"}>
+                <div className={`lg:ms-6 ${isExpanded ? "" : "lg:hidden"}`}>
                   <ul className="lg:mt-1">
                     {texts.map((text) => (
                       <TextItem

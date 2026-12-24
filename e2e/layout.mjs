@@ -152,6 +152,12 @@ async function check({ page, setWidth }, locale) {
           recordings.getBoundingClientRect().bottom - nav.bottom,
         ];
         if (gaps.some((gap) => Math.abs(gap) > 1)) clipped.push(`the projects do not end with the recordings: ${gaps}`);
+        const startOf = (selector) => {
+          const { left, right } = document.querySelector(selector).getBoundingClientRect();
+          return document.dir === "rtl" ? nav.right - right : left - nav.left;
+        };
+        const shift = startOf("main nav > ul li li input") - startOf("main nav > ul button");
+        if (shift < 24) clipped.push(`texts do not stand under the name of their project: ${shift}`);
       }
       return clipped;
     }, width >= WIDE);
