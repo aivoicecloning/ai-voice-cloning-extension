@@ -321,7 +321,7 @@ await page.goto(SITE + "/app");
 await page.locator('main summary[aria-label^="Project:"]').click();
 await page.getByRole("button", { name: "New project" }).click();
 await page.getByLabel("Project name").fill("From the website");
-await page.getByRole("button", { name: "Create", exact: true }).click();
+await page.keyboard.press("Enter");
 await until("the menu follows the website", async () => {
   const { projects } = await worker.evaluate(() => chrome.storage.local.get("projects"));
   return projects.some(({ name }) => name === "From the website");

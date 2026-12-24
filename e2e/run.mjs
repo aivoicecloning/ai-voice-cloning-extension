@@ -2,7 +2,10 @@ import { execFileSync, spawn } from "node:child_process";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-/** Needs Docker and a running service in the network E2E_NETWORK, where the website is http://web. */
+/**
+ * Needs Docker and a running service in the network E2E_NETWORK, where the website is http://web. People who have not
+ * paid must be allowed the limits of a paid plan (Billing:FreeLimits of the backend).
+ */
 const network = process.env.E2E_NETWORK ?? "vc-projects-test_default";
 const run = (command, args, env) =>
   execFileSync(command, args, { stdio: "inherit", env: { ...process.env, ...env } });
