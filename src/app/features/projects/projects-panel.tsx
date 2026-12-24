@@ -142,16 +142,15 @@ export function ProjectsPanel(props: Props) {
                       />
                     ))}
                   </ul>
-                  {isCurrent && (
-                    <button
-                      type="button"
-                      onClick={() => props.onOpen(project.id)}
-                      className="flex min-h-10 w-full items-center gap-3 rounded-lg px-3 text-[15px] text-accent transition-colors hover:bg-accent-soft"
-                    >
-                      <Icon name="plus" className="size-4" />
-                      {t("newText")}
-                    </button>
-                  )}
+                  <button
+                    type="button"
+                    onClick={() => props.onOpen(project.id)}
+                    aria-label={`${t("newText")}: ${project.name}`}
+                    className="flex min-h-10 w-full items-center gap-3 rounded-lg px-3 text-[15px] text-accent transition-colors hover:bg-accent-soft"
+                  >
+                    <Icon name="plus" className="size-4" />
+                    {t("newText")}
+                  </button>
                 </div>
               )}
             </li>
