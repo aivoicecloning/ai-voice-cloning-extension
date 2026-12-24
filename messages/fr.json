@@ -28,7 +28,11 @@
     "analytics": "Statistiques du site",
     "signOut": "Se déconnecter",
     "delete": "Supprimer le compte et les données",
-    "deleteConfirm": "Votre compte, vos voix et vos enregistrements seront supprimés définitivement. Les jetons non utilisés seront perdus. Continuer ?"
+    "deleteConfirm": "Votre compte, vos voix et vos enregistrements seront supprimés définitivement. Les jetons non utilisés seront perdus. Continuer ?",
+    "renews": "Renouvellement le {date}",
+    "worksUntil": "Valable jusqu’au {date}",
+    "cancelSubscription": "Résilier l’abonnement",
+    "cancelConfirm": "Aucun autre paiement ne sera prélevé. L’abonnement reste valable jusqu’au {date}. Le résilier ?"
   },
   "studio": {
     "voices": "Voix",
@@ -120,14 +124,21 @@
     "perThousand": "{price} pour 1 000 caractères",
     "packages": {
       "start": "Départ",
-      "creator": "Créateur",
-      "studio": "Studio"
+      "studio": "Studio",
+      "payg": "Pay as You Go"
     },
     "email": "E-mail pour le reçu",
     "checking": "Vérification du paiement…",
     "late": "Le paiement est encore en cours de traitement. Les jetons apparaîtront automatiquement sur votre compte.",
     "unpaid": "Le paiement n’a pas abouti.",
-    "paid": "C’est fait, les jetons sont sur votre compte."
+    "paid": "C’est fait, les jetons sont sur votre compte.",
+    "month": "Mensuel",
+    "year": "Annuel",
+    "perMonth": "/ mois",
+    "tokensPerMonth": "{tokens, number} jetons par mois",
+    "billedYearly": "{price} en un seul paiement par an",
+    "limitNote": "Chaque mois commence avec tous les jetons, ceux qui restent ne sont pas reportés. L’abonnement se renouvelle tout seul et peut être résilié à tout moment.",
+    "promo": "Code promo"
   },
   "errors": {
     "unknown": "Une erreur s’est produite. Veuillez réessayer.",
@@ -156,7 +167,10 @@
     "project_limit_reached": "Vous avez atteint la limite de projets. Supprimez-en un pour en ajouter un autre.",
     "text_count_invalid": "Trop de textes à la fois. Sélectionnez-en moins.",
     "email_invalid": "Saisissez une adresse e-mail valide.",
-    "email_refused": "Cette adresse e-mail ne peut pas être utilisée pour le paiement. Saisissez-en une autre."
+    "email_refused": "Cette adresse e-mail ne peut pas être utilisée pour le paiement. Saisissez-en une autre.",
+    "promo_refused": "Ce code promo n’existe pas, a expiré ou ne convient pas à cette offre.",
+    "promo_not_allowed": "Les codes promo ne s’appliquent pas à cette offre.",
+    "already_subscribed": "Vous avez déjà un abonnement. Résiliez-le dans le menu du compte pour en choisir un autre."
   },
   "projects": {
     "title": "Projets",

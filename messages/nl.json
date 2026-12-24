@@ -28,7 +28,11 @@
     "analytics": "Statistieken van de site",
     "signOut": "Uitloggen",
     "delete": "Account en gegevens verwijderen",
-    "deleteConfirm": "Je account, stemmen en opnames worden definitief verwijderd. Ongebruikte tokens gaan verloren. Doorgaan?"
+    "deleteConfirm": "Je account, stemmen en opnames worden definitief verwijderd. Ongebruikte tokens gaan verloren. Doorgaan?",
+    "renews": "Verlengt op {date}",
+    "worksUntil": "Geldig tot {date}",
+    "cancelSubscription": "Abonnement opzeggen",
+    "cancelConfirm": "Er wordt niets meer afgeschreven. Het abonnement is geldig tot {date}. Opzeggen?"
   },
   "studio": {
     "voices": "Stem",
@@ -120,14 +124,21 @@
     "perThousand": "{price} per 1.000 tekens",
     "packages": {
       "start": "Start",
-      "creator": "Maker",
-      "studio": "Studio"
+      "studio": "Studio",
+      "payg": "Pay as You Go"
     },
     "email": "E-mailadres voor de bon",
     "checking": "Betaling controleren…",
     "late": "De betaling wordt nog verwerkt. De tokens verschijnen vanzelf op je account.",
     "unpaid": "De betaling is niet voltooid.",
-    "paid": "Klaar, de tokens staan op je account."
+    "paid": "Klaar, de tokens staan op je account.",
+    "month": "Maandelijks",
+    "year": "Jaarlijks",
+    "perMonth": "/ maand",
+    "tokensPerMonth": "{tokens, number} tokens per maand",
+    "billedYearly": "{price} één keer per jaar",
+    "limitNote": "Elke maand begint met het volledige aantal tokens, ongebruikte gaan niet mee. Het abonnement wordt vanzelf verlengd en je kunt het altijd opzeggen.",
+    "promo": "Kortingscode"
   },
   "errors": {
     "unknown": "Er ging iets mis. Probeer het opnieuw.",
@@ -156,7 +167,10 @@
     "project_limit_reached": "Je hebt het maximale aantal projecten bereikt. Verwijder er een om een nieuw toe te voegen.",
     "text_count_invalid": "Te veel teksten tegelijk. Selecteer er minder.",
     "email_invalid": "Vul een geldig e-mailadres in.",
-    "email_refused": "Dit e-mailadres kan niet voor de betaling worden gebruikt. Vul een ander adres in."
+    "email_refused": "Dit e-mailadres kan niet voor de betaling worden gebruikt. Vul een ander adres in.",
+    "promo_refused": "Deze kortingscode bestaat niet, is verlopen of past niet bij dit abonnement.",
+    "promo_not_allowed": "Kortingscodes werken niet voor deze keuze.",
+    "already_subscribed": "Je hebt al een abonnement. Zeg het op in het accountmenu om een ander te kiezen."
   },
   "projects": {
     "title": "Projecten",

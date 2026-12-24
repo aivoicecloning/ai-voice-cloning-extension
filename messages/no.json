@@ -28,7 +28,11 @@
     "analytics": "Statistikk for nettstedet",
     "signOut": "Logg ut",
     "delete": "Slett konto og data",
-    "deleteConfirm": "Kontoen, stemmene og opptakene dine slettes for godt. Ubrukte tokens går tapt. Fortsette?"
+    "deleteConfirm": "Kontoen, stemmene og opptakene dine slettes for godt. Ubrukte tokens går tapt. Fortsette?",
+    "renews": "Fornyes {date}",
+    "worksUntil": "Gjelder til {date}",
+    "cancelSubscription": "Si opp abonnement",
+    "cancelConfirm": "Det trekkes ikke flere betalinger. Abonnementet gjelder til {date}. Vil du si det opp?"
   },
   "studio": {
     "voices": "Stemme",
@@ -120,14 +124,21 @@
     "perThousand": "{price} per 1000 tegn",
     "packages": {
       "start": "Start",
-      "creator": "Skaper",
-      "studio": "Studio"
+      "studio": "Studio",
+      "payg": "Pay as You Go"
     },
     "email": "E-post til kvitteringen",
     "checking": "Sjekker betalingen…",
     "late": "Betalingen behandles fortsatt. Tokens kommer automatisk inn på kontoen din.",
     "unpaid": "Betalingen ble ikke fullført.",
-    "paid": "Ferdig, tokens er på kontoen din."
+    "paid": "Ferdig, tokens er på kontoen din.",
+    "month": "Månedlig",
+    "year": "Årlig",
+    "perMonth": "/ måned",
+    "tokensPerMonth": "{tokens, number} tokens i måneden",
+    "billedYearly": "{price} betales én gang i året",
+    "limitNote": "Hver måned starter med fullt antall tokens, og ubrukte overføres ikke. Abonnementet fornyes automatisk, og du kan si det opp når som helst.",
+    "promo": "Rabattkode"
   },
   "errors": {
     "unknown": "Noe gikk galt. Prøv igjen.",
@@ -156,7 +167,10 @@
     "project_limit_reached": "Du har nådd grensen for antall prosjekter. Slett et for å legge til et nytt.",
     "text_count_invalid": "For mange tekster på én gang. Velg færre.",
     "email_invalid": "Skriv inn en gyldig e-postadresse.",
-    "email_refused": "Denne e-postadressen kan ikke brukes til betalingen. Skriv inn en annen."
+    "email_refused": "Denne e-postadressen kan ikke brukes til betalingen. Skriv inn en annen.",
+    "promo_refused": "Rabattkoden finnes ikke, er utløpt eller passer ikke til denne planen.",
+    "promo_not_allowed": "Rabattkoder gjelder ikke for denne planen.",
+    "already_subscribed": "Du har allerede et abonnement. Si det opp i kontomenyen for å velge et annet."
   },
   "projects": {
     "title": "Prosjekter",

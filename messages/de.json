@@ -28,7 +28,11 @@
     "analytics": "Website-Statistik",
     "signOut": "Abmelden",
     "delete": "Konto und Daten löschen",
-    "deleteConfirm": "Ihr Konto, Ihre Stimmen und Ihre Aufnahmen werden endgültig gelöscht. Nicht genutzte Token verfallen. Fortfahren?"
+    "deleteConfirm": "Ihr Konto, Ihre Stimmen und Ihre Aufnahmen werden endgültig gelöscht. Nicht genutzte Token verfallen. Fortfahren?",
+    "renews": "Verlängert sich am {date}",
+    "worksUntil": "Gültig bis {date}",
+    "cancelSubscription": "Abo kündigen",
+    "cancelConfirm": "Es wird nichts mehr abgebucht. Das Abo gilt bis {date}. Möchten Sie es kündigen?"
   },
   "studio": {
     "voices": "Stimme",
@@ -120,14 +124,21 @@
     "perThousand": "{price} pro 1.000 Zeichen",
     "packages": {
       "start": "Start",
-      "creator": "Kreativ",
-      "studio": "Studio"
+      "studio": "Studio",
+      "payg": "Pay as You Go"
     },
     "email": "E-Mail für den Beleg",
     "checking": "Zahlung wird geprüft …",
     "late": "Die Zahlung wird noch bearbeitet. Die Token erscheinen automatisch auf Ihrem Konto.",
     "unpaid": "Die Zahlung wurde nicht abgeschlossen.",
-    "paid": "Fertig, die Token sind auf Ihrem Konto."
+    "paid": "Fertig, die Token sind auf Ihrem Konto.",
+    "month": "Monatlich",
+    "year": "Jährlich",
+    "perMonth": "/ Monat",
+    "tokensPerMonth": "{tokens, number} Token im Monat",
+    "billedYearly": "{price} einmal im Jahr",
+    "limitNote": "Jeder Monat beginnt mit der vollen Zahl an Token, nicht genutzte verfallen. Das Abo verlängert sich automatisch und ist jederzeit kündbar.",
+    "promo": "Gutscheincode"
   },
   "errors": {
     "unknown": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
@@ -156,7 +167,10 @@
     "project_limit_reached": "Sie haben die Höchstzahl an Projekten erreicht. Löschen Sie eines, um ein neues hinzuzufügen.",
     "text_count_invalid": "Das sind zu viele Texte auf einmal. Wählen Sie weniger aus.",
     "email_invalid": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
-    "email_refused": "Mit dieser E-Mail-Adresse kann nicht bezahlt werden. Bitte geben Sie eine andere ein."
+    "email_refused": "Mit dieser E-Mail-Adresse kann nicht bezahlt werden. Bitte geben Sie eine andere ein.",
+    "promo_refused": "Dieser Gutscheincode existiert nicht, ist abgelaufen oder gilt nicht für diesen Tarif.",
+    "promo_not_allowed": "Für diesen Tarif gelten keine Gutscheincodes.",
+    "already_subscribed": "Sie haben bereits ein Abo. Kündigen Sie es im Kontomenü, um ein anderes zu wählen."
   },
   "projects": {
     "title": "Projekte",

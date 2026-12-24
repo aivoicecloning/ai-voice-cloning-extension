@@ -28,7 +28,11 @@
     "analytics": "Webbplatsens statistik",
     "signOut": "Logga ut",
     "delete": "Radera konto och data",
-    "deleteConfirm": "Ditt konto, dina röster och inspelningar raderas för gott. Oanvända tokens går förlorade. Fortsätta?"
+    "deleteConfirm": "Ditt konto, dina röster och inspelningar raderas för gott. Oanvända tokens går förlorade. Fortsätta?",
+    "renews": "Förnyas {date}",
+    "worksUntil": "Gäller till {date}",
+    "cancelSubscription": "Säg upp abonnemang",
+    "cancelConfirm": "Inga fler betalningar dras. Abonnemanget gäller till {date}. Vill du säga upp det?"
   },
   "studio": {
     "voices": "Röst",
@@ -120,14 +124,21 @@
     "perThousand": "{price} per 1 000 tecken",
     "packages": {
       "start": "Start",
-      "creator": "Kreatör",
-      "studio": "Studio"
+      "studio": "Studio",
+      "payg": "Pay as You Go"
     },
     "email": "E-post för kvittot",
     "checking": "Kontrollerar betalningen…",
     "late": "Betalningen behandlas fortfarande. Dina tokens dyker upp på kontot av sig själva.",
     "unpaid": "Betalningen slutfördes inte.",
-    "paid": "Klart, dina tokens finns på kontot."
+    "paid": "Klart, dina tokens finns på kontot.",
+    "month": "Månadsvis",
+    "year": "Årsvis",
+    "perMonth": "/ månad",
+    "tokensPerMonth": "{tokens, number} tokens i månaden",
+    "billedYearly": "{price} betalas en gång om året",
+    "limitNote": "Varje månad börjar med alla tokens, och oanvända följer inte med. Abonnemanget förnyas av sig självt och du kan säga upp det när som helst.",
+    "promo": "Rabattkod"
   },
   "errors": {
     "unknown": "Något gick fel. Försök igen.",
@@ -156,7 +167,10 @@
     "project_limit_reached": "Du har nått gränsen för antal projekt. Radera ett för att lägga till ett nytt.",
     "text_count_invalid": "För många texter på en gång. Välj färre.",
     "email_invalid": "Ange en giltig e-postadress.",
-    "email_refused": "Den här e-postadressen kan inte användas för betalningen. Ange en annan."
+    "email_refused": "Den här e-postadressen kan inte användas för betalningen. Ange en annan.",
+    "promo_refused": "Rabattkoden finns inte, har gått ut eller passar inte den här planen.",
+    "promo_not_allowed": "Rabattkoder gäller inte för den här planen.",
+    "already_subscribed": "Du har redan ett abonnemang. Säg upp det i kontomenyn för att välja ett annat."
   },
   "projects": {
     "title": "Projekt",

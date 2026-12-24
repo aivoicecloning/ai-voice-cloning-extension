@@ -28,7 +28,11 @@
     "analytics": "Thống kê trang",
     "signOut": "Đăng xuất",
     "delete": "Xóa tài khoản và dữ liệu",
-    "deleteConfirm": "Tài khoản, giọng nói và bản ghi của bạn sẽ bị xóa vĩnh viễn. Token chưa dùng sẽ mất. Tiếp tục?"
+    "deleteConfirm": "Tài khoản, giọng nói và bản ghi của bạn sẽ bị xóa vĩnh viễn. Token chưa dùng sẽ mất. Tiếp tục?",
+    "renews": "Gia hạn vào {date}",
+    "worksUntil": "Dùng được đến {date}",
+    "cancelSubscription": "Hủy đăng ký",
+    "cancelConfirm": "Sẽ không thu thêm tiền. Gói đăng ký dùng được đến {date}. Hủy gói này?"
   },
   "studio": {
     "voices": "Giọng nói",
@@ -120,14 +124,21 @@
     "perThousand": "{price} cho mỗi 1.000 ký tự",
     "packages": {
       "start": "Khởi đầu",
-      "creator": "Sáng tạo",
-      "studio": "Studio"
+      "studio": "Studio",
+      "payg": "Pay as You Go"
     },
     "email": "Email nhận biên lai",
     "checking": "Đang kiểm tra thanh toán…",
     "late": "Khoản thanh toán vẫn đang được xử lý. Token sẽ tự xuất hiện trong tài khoản của bạn.",
     "unpaid": "Thanh toán chưa hoàn tất.",
-    "paid": "Xong, token đã có trong tài khoản của bạn."
+    "paid": "Xong, token đã có trong tài khoản của bạn.",
+    "month": "Hàng tháng",
+    "year": "Hàng năm",
+    "perMonth": "/ tháng",
+    "tokensPerMonth": "{tokens, number} token mỗi tháng",
+    "billedYearly": "{price} trả một lần mỗi năm",
+    "limitNote": "Mỗi tháng bắt đầu với đủ số token, phần chưa dùng không chuyển sang tháng sau. Gói đăng ký tự gia hạn và bạn có thể hủy bất cứ lúc nào.",
+    "promo": "Mã khuyến mãi"
   },
   "errors": {
     "unknown": "Đã xảy ra lỗi. Vui lòng thử lại.",
@@ -156,7 +167,10 @@
     "project_limit_reached": "Đã đạt giới hạn số dự án. Hãy xóa một dự án để thêm dự án khác.",
     "text_count_invalid": "Quá nhiều văn bản cùng lúc. Hãy chọn ít hơn.",
     "email_invalid": "Hãy nhập đúng địa chỉ email.",
-    "email_refused": "Không thể dùng địa chỉ email này để thanh toán. Hãy nhập địa chỉ khác."
+    "email_refused": "Không thể dùng địa chỉ email này để thanh toán. Hãy nhập địa chỉ khác.",
+    "promo_refused": "Mã khuyến mãi này không tồn tại, đã hết hạn hoặc không dùng được cho gói này.",
+    "promo_not_allowed": "Mã khuyến mãi không áp dụng cho gói này.",
+    "already_subscribed": "Bạn đã có gói đăng ký. Hãy hủy trong menu tài khoản để chọn gói khác."
   },
   "projects": {
     "title": "Dự án",

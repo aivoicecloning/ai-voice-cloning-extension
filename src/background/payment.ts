@@ -17,11 +17,11 @@ async function take(tabId: number): Promise<Payment | undefined> {
 }
 
 /** Opens the page where the card is entered. The website allows it only to people who have signed in. */
-export async function buy({ packageId, email, locale, windowId }: Purchase) {
+export async function buy({ packageId, promoCode, email, locale, windowId }: Purchase) {
   const { orderId, url } = await callApi<{ orderId: string; url: string }>({
     method: "POST",
     path: "billing/orders",
-    body: { packageId, email, locale, returnPath: sitePath(locale, "/app") },
+    body: { packageId, promoCode, email, locale, returnPath: sitePath(locale, "/app") },
   });
   const [current] = await chrome.tabs.query({ active: true, windowId });
   const { id } = await chrome.tabs.create({ url, windowId });

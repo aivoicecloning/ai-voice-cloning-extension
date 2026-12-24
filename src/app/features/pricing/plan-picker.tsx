@@ -1,0 +1,150 @@
+import { useLocale, useTranslations } from "use-intl";
+import { useState } from "react";
+import { field, primaryButton } from "@/components/styles";
+import { isKnownToBrowsers } from "@/shared/locales";
+import type { TokenPackage } from "@/lib/api";
+import { findBestValue, findYearDiscount, groupPlans, offerOf, planNameOf, type Choice, type Period } from "./plans";
+
+type PlanName = Parameters<ReturnType<typeof useTranslations<"pricing.packages">>>[0];
+
+type Props = {
+  packages: TokenPackage[];
+  /** What was chosen before, if the window is shown again. */
+  initial?: Choice;
+  isBusy: boolean;
+  onBuy: (choice: Choice) => void;
+};
+
+const PERIODS: Period[] = ["month", "year"];
+
+/** Subscriptions and the single purchase side by side, one button for all of them. */
+export function PlanPicker({ packages, initial, isBusy, onBuy }: Props) {
+  const t = useTranslations("pricing");
+  const tPlan = useTranslations("pricing.packages");
+  const tErrors = useTranslations("errors");
+  const locale = useLocale();
+  const plans = groupPlans(packages);
+  const [period, setPeriod] = useState<Period>(initial?.packageId.endsWith("-month") ? "month" : "year");
+  const [name, setName] = useState(() => (initial ? planNameOf(initial.packageId) : findBestValue(plans, "year")));
+  const [promoCode, setPromoCode] = useState(initial?.promoCode ?? "");
+
+  const plan = plans.find((one) => one.name === name) ?? plans[0];
+  if (!plan) return <p className="text-muted">{tErrors("service_unavailable")}</p>;
+
+  const offer = offerOf(plan, period);
+  const bestValue = findBestValue(plans, period);
+  const discount = findYearDiscount(plans);
+  const hasPeriods = plans.some(({ month, year }) => month && year);
+  const isPromoWrong = promoCode.trim() !== "" && !offer.acceptsPromo;
+
+  const numbers = isKnownToBrowsers(locale) ? locale : "en";
+  const formatPrice = (value: number, currency: string) =>
+    new Intl.NumberFormat(numbers, { style: "currency", currency, trailingZeroDisplay: "stripIfInteger" }).format(value);
+
+  /** The form is the truth: it may have been filled in before the scripts have loaded. */
+  function submit(form: FormData) {
+    const chosen = plans.find((one) => one.name === form.get("plan")) ?? plan!;
+    const { id, acceptsPromo } = offerOf(chosen, form.get("period") === "month" ? "month" : "year");
+    const code = String(form.get("promo") ?? "").trim();
+    if (!code || acceptsPromo) onBuy({ packageId: id, promoCode: code || undefined });
+  }
+
+  return (
+    // React remembers a form sent before the scripts have loaded and handles it as soon as it can.
+    <form action={submit}>
+      {hasPeriods && (
+        <div role="radiogroup" className="mx-auto flex w-fit max-w-full rounded-full border border-line p-1">
+          {PERIODS.map((one) => (
+            <label
+              key={one}
+              className="flex min-h-10 cursor-pointer items-center gap-x-1.5 rounded-full px-3 font-medium max-sm:text-sm sm:px-5 transition-colors has-checked:bg-accent has-checked:text-on-accent has-focus-visible:outline-2 has-focus-visible:outline-accent"
+            >
+              <input
+                type="radio"
+                name="period"
+                value={one}
+                checked={one === period}
+                onChange={() => setPeriod(one)}
+                className="sr-only"
+              />
+              {t(one)}
+              {one === "year" && discount > 0 && (
+                <span dir="ltr" className="text-sm tabular-nums">
+                  {new Intl.NumberFormat(numbers, { style: "percent" }).format(-discount)}
+                </span>
+              )}
+            </label>
+          ))}
+        </div>
+      )}
+      <ul className="mt-7 grid gap-4 sm:grid-cols-3">
+        {plans.map((one) => {
+          const { tokens, price, currency, months } = offerOf(one, period);
+          return (
+            <li key={one.name} className="grid">
+              <label className="relative flex cursor-pointer flex-col rounded-2xl border border-line bg-surface p-4 transition-colors hover:border-accent has-checked:border-accent has-checked:bg-accent-soft has-focus-visible:outline-2 has-focus-visible:outline-accent max-sm:grid max-sm:grid-cols-[minmax(min-content,1fr)_auto] max-sm:gap-x-3 sm:p-5">
+                <input
+                  type="radio"
+                  name="plan"
+                  value={one.name}
+                  checked={one.name === plan.name}
+                  onChange={() => setName(one.name)}
+                  className="sr-only"
+                />
+                {one.name === bestValue && (
+                  <span className="absolute -top-3 start-4 rounded-full bg-accent px-3 py-0.5 text-sm font-medium text-on-accent">
+                    {t("bestValue")}
+                  </span>
+                )}
+                <span className="text-lg font-medium">{tPlan.has(one.name as PlanName) ? tPlan(one.name as PlanName) : one.name}</span>
+                <span className="max-sm:text-end sm:mt-2">
+                  <span className="text-2xl font-semibold tabular-nums sm:text-3xl">
+                    {formatPrice(price / Math.max(months, 1), currency)}
+                  </span>
+                  {months > 0 && <span className="inline-block text-sm text-muted">&nbsp;{t("perMonth")}</span>}
+                </span>
+                <span className="max-sm:col-span-full max-sm:text-sm sm:mt-3">{t(months > 0 ? "tokensPerMonth" : "tokens", { tokens })}</span>
+                {months === 12 && (
+                  <span className="text-sm text-muted max-sm:col-span-full sm:mt-1">
+                    {t("billedYearly", { price: formatPrice(price, currency) })}
+                  </span>
+                )}
+              </label>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="mt-4 text-sm text-muted">{t(offer.months > 0 ? "limitNote" : "once")}</p>
+      <div className="mt-5 grid items-end gap-3 sm:grid-cols-[14rem_1fr]">
+        <label className="grid gap-1.5 text-[15px]">
+          {t("promo")}
+          <input
+            name="promo"
+            value={promoCode}
+            onChange={(event) => setPromoCode(event.target.value)}
+            maxLength={36}
+            autoComplete="off"
+            autoCapitalize="characters"
+            spellCheck={false}
+            dir="ltr"
+            aria-invalid={isPromoWrong}
+            className={field}
+          />
+        </label>
+        <button
+          type="submit"
+          disabled={isBusy || isPromoWrong}
+          aria-busy={isBusy}
+          className={`${primaryButton} aria-busy:cursor-progress aria-busy:opacity-100 ${isBusy ? "animate-pulse" : ""}`}
+        >
+          {t("buy")} · {formatPrice(offer.price, offer.currency)}
+        </button>
+      </div>
+      {isPromoWrong && (
+        <p role="alert" className="mt-2 text-sm text-record">
+          {tErrors("promo_not_allowed")}
+        </p>
+      )}
+    </form>
+  );
+}

@@ -28,7 +28,11 @@
     "analytics": "Takwimu za tovuti",
     "signOut": "Ondoka",
     "delete": "Futa akaunti na data",
-    "deleteConfirm": "Akaunti, sauti na rekodi zako zitafutwa kabisa. Tokeni ambazo hazijatumika zitapotea. Uendelee?"
+    "deleteConfirm": "Akaunti, sauti na rekodi zako zitafutwa kabisa. Tokeni ambazo hazijatumika zitapotea. Uendelee?",
+    "renews": "Utajirudia {date}",
+    "worksUntil": "Unatumika hadi {date}",
+    "cancelSubscription": "Sitisha usajili",
+    "cancelConfirm": "Hakuna malipo mengine yatakayochukuliwa. Usajili unatumika hadi {date}. Uusitishe?"
   },
   "studio": {
     "voices": "Sauti",
@@ -120,14 +124,21 @@
     "perThousand": "{price} kwa kila herufi 1,000",
     "packages": {
       "start": "Mwanzo",
-      "creator": "Mbunifu",
-      "studio": "Studio"
+      "studio": "Studio",
+      "payg": "Pay as You Go"
     },
     "email": "Barua pepe ya risiti",
     "checking": "Tunakagua malipo…",
     "late": "Malipo bado yanashughulikiwa. Tokeni zitaonekana zenyewe kwenye akaunti yako.",
     "unpaid": "Malipo hayakukamilika.",
-    "paid": "Tayari, tokeni ziko kwenye akaunti yako."
+    "paid": "Tayari, tokeni ziko kwenye akaunti yako.",
+    "month": "Kila mwezi",
+    "year": "Kila mwaka",
+    "perMonth": "/ mwezi",
+    "tokensPerMonth": "Tokeni {tokens, number} kwa mwezi",
+    "billedYearly": "{price} hulipwa mara moja kwa mwaka",
+    "limitNote": "Kila mwezi huanza na tokeni zote, na ambazo hazikutumika haziendi mwezi ujao. Usajili hujirudia wenyewe na unaweza kuusitisha wakati wowote.",
+    "promo": "Msimbo wa ofa"
   },
   "errors": {
     "unknown": "Hitilafu imetokea. Tafadhali jaribu tena.",
@@ -156,7 +167,10 @@
     "project_limit_reached": "Umefikia kikomo cha miradi. Futa mmoja ili kuongeza mwingine.",
     "text_count_invalid": "Maandishi ni mengi mno kwa mara moja. Chagua machache.",
     "email_invalid": "Weka anwani sahihi ya barua pepe.",
-    "email_refused": "Anwani hii ya barua pepe haiwezi kutumika kwa malipo. Weka nyingine."
+    "email_refused": "Anwani hii ya barua pepe haiwezi kutumika kwa malipo. Weka nyingine.",
+    "promo_refused": "Msimbo huu wa ofa haupo, umeisha muda au haufai kwa mpango huu.",
+    "promo_not_allowed": "Misimbo ya ofa haitumiki kwa mpango huu.",
+    "already_subscribed": "Tayari una usajili. Usitishe kwenye menyu ya akaunti ili uchague mwingine."
   },
   "projects": {
     "title": "Miradi",

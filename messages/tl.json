@@ -28,7 +28,11 @@
     "analytics": "Estadistika ng site",
     "signOut": "Mag-sign out",
     "delete": "Burahin ang account at data",
-    "deleteConfirm": "Permanenteng buburahin ang iyong account, mga boses, at mga recording. Mawawala ang mga hindi nagamit na token. Magpatuloy?"
+    "deleteConfirm": "Permanenteng buburahin ang iyong account, mga boses, at mga recording. Mawawala ang mga hindi nagamit na token. Magpatuloy?",
+    "renews": "Magre-renew sa {date}",
+    "worksUntil": "Gumagana hanggang {date}",
+    "cancelSubscription": "Kanselahin ang subscription",
+    "cancelConfirm": "Wala nang sisingilin. Gumagana ang subscription hanggang {date}. Kanselahin ito?"
   },
   "studio": {
     "voices": "Boses",
@@ -120,14 +124,21 @@
     "perThousand": "{price} kada 1,000 character",
     "packages": {
       "start": "Panimula",
-      "creator": "Creator",
-      "studio": "Studio"
+      "studio": "Studio",
+      "payg": "Pay as You Go"
     },
     "email": "Email para sa resibo",
     "checking": "Sinusuri ang bayad…",
     "late": "Pinoproseso pa ang bayad. Kusang lalabas ang mga token sa account mo.",
     "unpaid": "Hindi natapos ang pagbabayad.",
-    "paid": "Tapos na, nasa account mo na ang mga token."
+    "paid": "Tapos na, nasa account mo na ang mga token.",
+    "month": "Buwanan",
+    "year": "Taunan",
+    "perMonth": "/ buwan",
+    "tokensPerMonth": "{tokens, number} token kada buwan",
+    "billedYearly": "{price} na binabayaran nang isang beses sa isang taon",
+    "limitNote": "Nagsisimula ang bawat buwan sa buong bilang ng token, at hindi naililipat ang hindi nagamit. Kusang nagre-renew ang subscription at puwede mo itong kanselahin anumang oras.",
+    "promo": "Promo code"
   },
   "errors": {
     "unknown": "May nangyaring mali. Pakisubukan ulit.",
@@ -156,7 +167,10 @@
     "project_limit_reached": "Naabot na ang limitasyon ng mga proyekto. Magbura ng isa para makapagdagdag.",
     "text_count_invalid": "Masyadong maraming teksto nang sabay-sabay. Bawasan ang napili.",
     "email_invalid": "Maglagay ng tamang email address.",
-    "email_refused": "Hindi magagamit ang email address na ito sa pagbabayad. Maglagay ng iba."
+    "email_refused": "Hindi magagamit ang email address na ito sa pagbabayad. Maglagay ng iba.",
+    "promo_refused": "Walang ganitong promo code, nag-expire na ito, o hindi ito para sa planong ito.",
+    "promo_not_allowed": "Hindi gumagana ang mga promo code sa planong ito.",
+    "already_subscribed": "May subscription ka na. Kanselahin ito sa menu ng account para pumili ng iba."
   },
   "projects": {
     "title": "Mga proyekto",

@@ -28,7 +28,11 @@
     "analytics": "Estatísticas do site",
     "signOut": "Sair",
     "delete": "Excluir conta e dados",
-    "deleteConfirm": "Sua conta, suas vozes e suas gravações serão excluídas para sempre. Os tokens não usados serão perdidos. Continuar?"
+    "deleteConfirm": "Sua conta, suas vozes e suas gravações serão excluídas para sempre. Os tokens não usados serão perdidos. Continuar?",
+    "renews": "Renova em {date}",
+    "worksUntil": "Válida até {date}",
+    "cancelSubscription": "Cancelar assinatura",
+    "cancelConfirm": "Não haverá mais cobranças. A assinatura vale até {date}. Cancelar?"
   },
   "studio": {
     "voices": "Voz",
@@ -120,14 +124,21 @@
     "perThousand": "{price} por 1.000 caracteres",
     "packages": {
       "start": "Inicial",
-      "creator": "Criador",
-      "studio": "Estúdio"
+      "studio": "Estúdio",
+      "payg": "Pay as You Go"
     },
     "email": "E-mail para o recibo",
     "checking": "Verificando o pagamento…",
     "late": "O pagamento ainda está sendo processado. Os tokens aparecerão sozinhos na sua conta.",
     "unpaid": "O pagamento não foi concluído.",
-    "paid": "Pronto, os tokens estão na sua conta."
+    "paid": "Pronto, os tokens estão na sua conta.",
+    "month": "Mensal",
+    "year": "Anual",
+    "perMonth": "/ mês",
+    "tokensPerMonth": "{tokens, number} tokens por mês",
+    "billedYearly": "{price} em um único pagamento por ano",
+    "limitNote": "Cada mês começa com todos os tokens, e os não usados não se acumulam. A assinatura se renova sozinha e você pode cancelá-la quando quiser.",
+    "promo": "Código promocional"
   },
   "errors": {
     "unknown": "Algo deu errado. Tente novamente.",
@@ -156,7 +167,10 @@
     "project_limit_reached": "Você atingiu o limite de projetos. Exclua um para adicionar outro.",
     "text_count_invalid": "São textos demais de uma vez. Selecione menos.",
     "email_invalid": "Digite um endereço de e-mail válido.",
-    "email_refused": "Este endereço de e-mail não pode ser usado para o pagamento. Digite outro."
+    "email_refused": "Este endereço de e-mail não pode ser usado para o pagamento. Digite outro.",
+    "promo_refused": "Este código não existe, expirou ou não serve para este plano.",
+    "promo_not_allowed": "Códigos promocionais não valem para este plano.",
+    "already_subscribed": "Você já tem uma assinatura. Cancele-a no menu da conta para escolher outra."
   },
   "projects": {
     "title": "Projetos",

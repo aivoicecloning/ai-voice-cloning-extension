@@ -28,7 +28,11 @@
     "analytics": "网站统计",
     "signOut": "退出登录",
     "delete": "删除账户和数据",
-    "deleteConfirm": "你的账户、声音和录音将被永久删除，未使用的代币也会作废。要继续吗？"
+    "deleteConfirm": "你的账户、声音和录音将被永久删除，未使用的代币也会作废。要继续吗？",
+    "renews": "{date} 续订",
+    "worksUntil": "有效期至 {date}",
+    "cancelSubscription": "取消订阅",
+    "cancelConfirm": "不会再扣款。订阅有效期至 {date}。确定取消吗？"
   },
   "studio": {
     "voices": "声音",
@@ -120,14 +124,21 @@
     "perThousand": "每 1,000 个字符 {price}",
     "packages": {
       "start": "入门",
-      "creator": "创作者",
-      "studio": "工作室"
+      "studio": "工作室",
+      "payg": "Pay as You Go"
     },
     "email": "接收收据的邮箱",
     "checking": "正在确认付款…",
     "late": "付款仍在处理中，代币会自动存入你的账户。",
     "unpaid": "付款未完成。",
-    "paid": "完成，代币已存入你的账户。"
+    "paid": "完成，代币已存入你的账户。",
+    "month": "按月",
+    "year": "按年",
+    "perMonth": "/ 月",
+    "tokensPerMonth": "每月 {tokens, number} 个代币",
+    "billedYearly": "每年一次付 {price}",
+    "limitNote": "每月都会重新获得全部代币，未用完的不会累积。订阅自动续订，可随时取消。",
+    "promo": "优惠码"
   },
   "errors": {
     "unknown": "出了点问题，请重试。",
@@ -156,7 +167,10 @@
     "project_limit_reached": "项目数量已达上限。请先删除一个再添加。",
     "text_count_invalid": "一次处理的文本太多。请少选一些。",
     "email_invalid": "请输入正确的邮箱地址。",
-    "email_refused": "此邮箱地址无法用于付款。请输入其他邮箱。"
+    "email_refused": "此邮箱地址无法用于付款。请输入其他邮箱。",
+    "promo_refused": "该优惠码不存在、已过期或不适用于此方案。",
+    "promo_not_allowed": "此方案不能使用优惠码。",
+    "already_subscribed": "您已有订阅。如需更换，请先在账户菜单中取消。"
   },
   "projects": {
     "title": "项目",

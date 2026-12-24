@@ -28,7 +28,11 @@
     "analytics": "Statistik laman",
     "signOut": "Log keluar",
     "delete": "Padam akaun dan data",
-    "deleteConfirm": "Akaun, suara dan rakaman anda akan dipadam selama-lamanya. Token yang belum digunakan akan hilang. Teruskan?"
+    "deleteConfirm": "Akaun, suara dan rakaman anda akan dipadam selama-lamanya. Token yang belum digunakan akan hilang. Teruskan?",
+    "renews": "Diperbaharui pada {date}",
+    "worksUntil": "Sah hingga {date}",
+    "cancelSubscription": "Batalkan langganan",
+    "cancelConfirm": "Tiada lagi bayaran akan dikenakan. Langganan sah hingga {date}. Batalkan?"
   },
   "studio": {
     "voices": "Suara",
@@ -120,14 +124,21 @@
     "perThousand": "{price} bagi setiap 1,000 aksara",
     "packages": {
       "start": "Permulaan",
-      "creator": "Pencipta",
-      "studio": "Studio"
+      "studio": "Studio",
+      "payg": "Pay as You Go"
     },
     "email": "E-mel untuk resit",
     "checking": "Menyemak pembayaran…",
     "late": "Pembayaran masih diproses. Token akan muncul sendiri dalam akaun anda.",
     "unpaid": "Pembayaran tidak selesai.",
-    "paid": "Siap, token sudah ada dalam akaun anda."
+    "paid": "Siap, token sudah ada dalam akaun anda.",
+    "month": "Bulanan",
+    "year": "Tahunan",
+    "perMonth": "/ bulan",
+    "tokensPerMonth": "{tokens, number} token sebulan",
+    "billedYearly": "{price} dibayar sekali setahun",
+    "limitNote": "Setiap bulan bermula dengan jumlah token penuh, baki tidak dibawa ke hadapan. Langganan diperbaharui sendiri dan boleh dibatalkan pada bila-bila masa.",
+    "promo": "Kod promosi"
   },
   "errors": {
     "unknown": "Ada sesuatu yang tidak kena. Sila cuba lagi.",
@@ -156,7 +167,10 @@
     "project_limit_reached": "Had bilangan projek telah dicapai. Padam satu untuk menambah yang lain.",
     "text_count_invalid": "Terlalu banyak teks sekali gus. Pilih lebih sedikit.",
     "email_invalid": "Masukkan alamat e-mel yang betul.",
-    "email_refused": "Alamat e-mel ini tidak boleh digunakan untuk pembayaran. Masukkan alamat lain."
+    "email_refused": "Alamat e-mel ini tidak boleh digunakan untuk pembayaran. Masukkan alamat lain.",
+    "promo_refused": "Kod promosi ini tidak wujud, telah tamat tempoh atau tidak sesuai untuk pelan ini.",
+    "promo_not_allowed": "Kod promosi tidak boleh digunakan untuk pelan ini.",
+    "already_subscribed": "Anda sudah melanggan. Batalkannya dalam menu akaun untuk memilih yang lain."
   },
   "projects": {
     "title": "Projek",

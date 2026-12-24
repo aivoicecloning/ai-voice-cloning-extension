@@ -23,7 +23,8 @@ const textId = await worker.evaluate(async (site) => {
   for (const text of ["The first text from a website. ".repeat(20), "The second one", "The third one"]) {
     saved = await send(`projects/${projectId}/texts`, { text });
   }
-  const [{ id: voiceId }] = await load("voices");
+  // The stand does not speak every language of the voices.
+  const { id: voiceId } = (await load("voices")).find(({ language }) => language === "en");
   for (let number = 0; number < 2; number++) {
     await send("speech", { voiceId, text: saved.text, language: null, allowExternal: true, projectId, textId: saved.id });
   }

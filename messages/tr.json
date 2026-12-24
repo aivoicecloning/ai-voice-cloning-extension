@@ -28,7 +28,11 @@
     "analytics": "Site istatistikleri",
     "signOut": "Çıkış yap",
     "delete": "Hesabı ve verileri sil",
-    "deleteConfirm": "Hesabınız, sesleriniz ve kayıtlarınız kalıcı olarak silinecek. Kullanılmayan tokenlar kaybolacak. Devam edilsin mi?"
+    "deleteConfirm": "Hesabınız, sesleriniz ve kayıtlarınız kalıcı olarak silinecek. Kullanılmayan tokenlar kaybolacak. Devam edilsin mi?",
+    "renews": "{date} tarihinde yenilenir",
+    "worksUntil": "{date} tarihine kadar geçerli",
+    "cancelSubscription": "Aboneliği iptal et",
+    "cancelConfirm": "Başka ödeme alınmayacak. Abonelik {date} tarihine kadar geçerli. İptal edilsin mi?"
   },
   "studio": {
     "voices": "Ses",
@@ -120,14 +124,21 @@
     "perThousand": "1.000 karakter için {price}",
     "packages": {
       "start": "Başlangıç",
-      "creator": "Üretici",
-      "studio": "Stüdyo"
+      "studio": "Stüdyo",
+      "payg": "Pay as You Go"
     },
     "email": "Makbuz için e-posta",
     "checking": "Ödeme kontrol ediliyor…",
     "late": "Ödeme hâlâ işleniyor. Tokenlar hesabınıza kendiliğinden eklenecek.",
     "unpaid": "Ödeme tamamlanmadı.",
-    "paid": "Tamam, tokenlar hesabınızda."
+    "paid": "Tamam, tokenlar hesabınızda.",
+    "month": "Aylık",
+    "year": "Yıllık",
+    "perMonth": "/ ay",
+    "tokensPerMonth": "Ayda {tokens, number} token",
+    "billedYearly": "Yılda bir kez {price}",
+    "limitNote": "Her ay tam token sayısıyla başlar, kullanılmayanlar devretmez. Abonelik kendiliğinden yenilenir, istediğiniz zaman iptal edebilirsiniz.",
+    "promo": "Promosyon kodu"
   },
   "errors": {
     "unknown": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
@@ -156,7 +167,10 @@
     "project_limit_reached": "Proje sınırına ulaştınız. Yeni bir proje eklemek için birini silin.",
     "text_count_invalid": "Bir seferde çok fazla metin var. Daha azını seçin.",
     "email_invalid": "Geçerli bir e-posta adresi girin.",
-    "email_refused": "Bu e-posta adresi ödeme için kullanılamaz. Başka bir adres girin."
+    "email_refused": "Bu e-posta adresi ödeme için kullanılamaz. Başka bir adres girin.",
+    "promo_refused": "Bu promosyon kodu yok, süresi dolmuş ya da bu plana uygun değil.",
+    "promo_not_allowed": "Promosyon kodları bu planda geçerli değil.",
+    "already_subscribed": "Zaten bir aboneliğiniz var. Başka birini seçmek için hesap menüsünden iptal edin."
   },
   "projects": {
     "title": "Projeler",

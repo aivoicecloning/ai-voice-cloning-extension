@@ -13,6 +13,7 @@ import { usePaywall } from "../pricing/paywall-provider";
 import { ExternalConsent } from "./external-consent";
 import { useSession } from "./session";
 import { SignInButton } from "./sign-in-button";
+import { Subscription } from "./subscription";
 
 const item = "rounded-lg px-2 py-2 text-start transition-colors hover:bg-accent-soft";
 
@@ -28,7 +29,7 @@ export function AccountMenu({ onLocale }: { onLocale: (locale: Locale) => void }
   return (
     <>
       <Dropdown label={t("title")} trigger={<Icon name="user" />}>
-        <div className="grid gap-3">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-3">
           {session && isSignedIn ? (
             <div>
               <p className="font-medium">{session.displayName}</p>
@@ -41,6 +42,7 @@ export function AccountMenu({ onLocale }: { onLocale: (locale: Locale) => void }
               <SignInButton />
             </>
           )}
+          {session?.subscription && <Subscription {...session.subscription} confirm={confirm} />}
           {/* The tab has it in the header. */}
           {view === "panel" && (
             <label className="grid gap-1 text-sm text-muted">

@@ -73,4 +73,6 @@ export const api = {
 
   getPackages: () => request<TokenPackage[]>("GET", "billing/packages"),
   getOrder: (id: string) => request<Order>("GET", `billing/orders/${id}`),
+  /** Stops the payments. The tokens stay until the end of the paid time. */
+  cancelSubscription: () => request<null>("DELETE", "billing/subscription"),
 };

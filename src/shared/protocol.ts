@@ -29,6 +29,7 @@ export type StartState = { locale: string; draft: Draft | null };
 
 export type Purchase = {
   packageId: string;
+  promoCode: string | undefined;
   /** Only when the account has no email address or has one that the payment system refuses. */
   email: string | undefined;
   locale: Locale;

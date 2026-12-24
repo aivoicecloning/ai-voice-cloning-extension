@@ -28,7 +28,11 @@
     "analytics": "Sivuston tilastot",
     "signOut": "Kirjaudu ulos",
     "delete": "Poista tili ja tiedot",
-    "deleteConfirm": "Tilisi, äänesi ja tallenteesi poistetaan lopullisesti. Käyttämättömät tokenit menetetään. Jatketaanko?"
+    "deleteConfirm": "Tilisi, äänesi ja tallenteesi poistetaan lopullisesti. Käyttämättömät tokenit menetetään. Jatketaanko?",
+    "renews": "Uusiutuu {date}",
+    "worksUntil": "Voimassa {date} asti",
+    "cancelSubscription": "Peru tilaus",
+    "cancelConfirm": "Uusia maksuja ei enää veloiteta. Tilaus on voimassa {date} asti. Perutaanko se?"
   },
   "studio": {
     "voices": "Ääni",
@@ -120,14 +124,21 @@
     "perThousand": "{price} / 1 000 merkkiä",
     "packages": {
       "start": "Aloitus",
-      "creator": "Tekijä",
-      "studio": "Studio"
+      "studio": "Studio",
+      "payg": "Pay as You Go"
     },
     "email": "Sähköposti kuittia varten",
     "checking": "Tarkistetaan maksua…",
     "late": "Maksua käsitellään vielä. Tokenit ilmestyvät tilillesi itsestään.",
     "unpaid": "Maksua ei suoritettu loppuun.",
-    "paid": "Valmista, tokenit ovat tililläsi."
+    "paid": "Valmista, tokenit ovat tililläsi.",
+    "month": "Kuukausi",
+    "year": "Vuosi",
+    "perMonth": "/ kk",
+    "tokensPerMonth": "{tokens, number} tokenia kuukaudessa",
+    "billedYearly": "{price} kerran vuodessa",
+    "limitNote": "Joka kuukausi alkaa täydellä tokenmäärällä, eivätkä käyttämättömät siirry. Tilaus uusiutuu itsestään, ja voit perua sen milloin tahansa.",
+    "promo": "Alennuskoodi"
   },
   "errors": {
     "unknown": "Jokin meni vikaan. Yritä uudelleen.",
@@ -156,7 +167,10 @@
     "project_limit_reached": "Projektien enimmäismäärä on täynnä. Poista yksi, jotta voit lisätä uuden.",
     "text_count_invalid": "Liian monta tekstiä kerralla. Valitse vähemmän.",
     "email_invalid": "Anna oikea sähköpostiosoite.",
-    "email_refused": "Tätä sähköpostiosoitetta ei voi käyttää maksuun. Anna toinen osoite."
+    "email_refused": "Tätä sähköpostiosoitetta ei voi käyttää maksuun. Anna toinen osoite.",
+    "promo_refused": "Alennuskoodia ei ole, se on vanhentunut tai se ei sovi tähän tilaukseen.",
+    "promo_not_allowed": "Alennuskoodit eivät käy tähän vaihtoehtoon.",
+    "already_subscribed": "Sinulla on jo tilaus. Peru se tilivalikossa, jos haluat valita toisen."
   },
   "projects": {
     "title": "Projektit",

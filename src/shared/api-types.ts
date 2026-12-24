@@ -4,6 +4,17 @@ export type Session = {
   displayName: string | null;
   balance: number;
   maxCharacters: number;
+  subscription: Subscription | null;
+};
+
+export type Subscription = {
+  packageId: string;
+  monthlyTokens: number;
+  tokensLeft: number;
+  /** When the tokens become full again without another payment. */
+  refillsAt: string | null;
+  paidUntil: string;
+  isCanceled: boolean;
 };
 
 export type Voice = { id: string; name: string; language: string; isPreset: boolean };
@@ -49,7 +60,16 @@ export type Recording = {
   createdAt: string;
 };
 
-export type TokenPackage = { id: string; tokens: number; price: number; currency: string };
+export type TokenPackage = {
+  id: string;
+  /** Every month for a subscription. */
+  tokens: number;
+  /** For how many months one payment pays, 0 for a single purchase. */
+  months: number;
+  price: number;
+  currency: string;
+  acceptsPromo: boolean;
+};
 
 /** "refused" means that the last attempt to pay has failed. */
 export type Order = { state: "pending" | "paid" | "refused"; tokens: number };
