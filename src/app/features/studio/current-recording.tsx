@@ -8,6 +8,7 @@ import { download } from "@/lib/files";
 import { useErrorText } from "@/lib/use-error-text";
 import { formatTime } from "@/lib/audio";
 import { Player } from "./player";
+import { fileNameOf } from "./recording-name";
 
 type Props = {
   /** Missing while the request is on its way to the server. */
@@ -49,7 +50,7 @@ export function CurrentRecording({ recording, isFast }: Props) {
             <Player path={api.audioPath(recording.id)} />
             <button
               type="button"
-              onClick={() => void download(api.audioPath(recording.id), `${recording.id}.mp3`).catch(console.error)}
+              onClick={() => void download(api.audioPath(recording.id), fileNameOf(recording)).catch(console.error)}
               aria-label={t("download")}
               title={t("download")}
               className={iconButton}

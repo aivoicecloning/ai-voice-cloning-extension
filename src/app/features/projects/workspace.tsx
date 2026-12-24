@@ -254,7 +254,7 @@ export function Workspace({ projects, start, slots, onProjectsChange }: Props) {
             textId: stored?.id,
             // With the texts: after a merge the recordings are the same, but belong to another text.
             contents: ownTexts
-              .map(({ id, recordings }) => [id, ...recordings.map(({ id }) => id)].join())
+              .map((text) => [text.id, titleOf(text), ...text.recordings.map(({ id }) => id)].join())
               .join(";"),
             selected,
             // Until the texts are loaded it is not known whether the draft differs from the saved one.

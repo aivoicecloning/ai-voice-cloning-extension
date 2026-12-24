@@ -219,6 +219,10 @@ await until("only its recording is below", async () => (await recordings.count()
 await mergeAll();
 assert.deepEqual(recordingsOf(`Changed by hand\n\n${selected}`), kept);
 await until("the text keeps three recordings", async () => (await recordings.count()) === 3);
+const endings = await recordings.locator("bdi + span").allTextContents();
+assert.equal(new Set(endings).size, 3);
+assert.ok(endings.every((ending) => /^-[a-z]{2}-\d$/.test(ending)), endings.join());
+assert.match(await recordings.first().locator("bdi").textContent(), /^Changed by hand/);
 await list.getByRole("button", { name: "New text" }).click();
 await until("nothing is opened", async () => (await editor.inputValue()) === "");
 await until("all recordings are below", async () => (await recordings.count()) === 3);
