@@ -76,6 +76,7 @@ export function Studio({ draft, onChange, project, onOrdered, slots }: Props) {
 
   const voices = useLoad(api.getVoices);
   const languages = useLoad(api.getLanguages);
+  const translations = useLoad(api.getTranslationLanguages);
   const refreshQuietly = useCallback(() => void refresh().catch(() => {}), [refresh]);
   const { recordings, hasMore, showMore, reload: reloadRecordings, isLoaded } = useRecordings(
     refreshQuietly,
@@ -244,7 +245,7 @@ export function Studio({ draft, onChange, project, onOrdered, slots }: Props) {
               className={`${field} text-base text-ink`}
             >
               <option value="">{t("originalLanguage")}</option>
-              {sort(languages.data ?? []).map((code) => (
+              {sort(translations.data ?? []).map((code) => (
                 <option key={code} value={code}>
                   {nameOf(code)}
                 </option>

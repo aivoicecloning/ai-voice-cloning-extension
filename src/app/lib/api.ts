@@ -33,7 +33,10 @@ export const api = {
   signOut: () => request<null>("DELETE", "session"),
   deleteAccount: () => request<null>("DELETE", "session/account"),
 
+  /** What voices speak. */
   getLanguages: () => request<string[]>("GET", "languages"),
+  /** What a text can be translated into. */
+  getTranslationLanguages: () => request<string[]>("GET", "languages/translation"),
   getVoices: () => request<Voice[]>("GET", "voices"),
   createVoice: async ({ recording, ...voice }: NewVoice) =>
     request<Voice>("POST", "voices", voice, {
