@@ -135,6 +135,7 @@
     "late": "Le paiement est encore en cours de traitement. Les jetons apparaîtront automatiquement sur votre compte.",
     "unpaid": "Le paiement n’a pas abouti.",
     "paid": "C’est fait, les jetons sont sur votre compte.",
+    "currency": "Devise",
     "month": "Mensuel",
     "year": "Annuel",
     "perMonth": "/ mois",

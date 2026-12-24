@@ -135,6 +135,7 @@
     "late": "Il pagamento è ancora in elaborazione. I token compariranno da soli sul tuo account.",
     "unpaid": "Il pagamento non è stato completato.",
     "paid": "Fatto, i token sono sul tuo account.",
+    "currency": "Valuta",
     "month": "Mensile",
     "year": "Annuale",
     "perMonth": "/ mese",

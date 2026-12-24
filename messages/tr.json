@@ -135,6 +135,7 @@
     "late": "Ödeme hâlâ işleniyor. Tokenlar hesabınıza kendiliğinden eklenecek.",
     "unpaid": "Ödeme tamamlanmadı.",
     "paid": "Tamam, tokenlar hesabınızda.",
+    "currency": "Para birimi",
     "month": "Aylık",
     "year": "Yıllık",
     "perMonth": "/ ay",

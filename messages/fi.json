@@ -135,6 +135,7 @@
     "late": "Maksua käsitellään vielä. Tokenit ilmestyvät tilillesi itsestään.",
     "unpaid": "Maksua ei suoritettu loppuun.",
     "paid": "Valmista, tokenit ovat tililläsi.",
+    "currency": "Valuutta",
     "month": "Kuukausi",
     "year": "Vuosi",
     "perMonth": "/ kk",

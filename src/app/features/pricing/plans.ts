@@ -5,7 +5,22 @@ export type Period = "month" | "year";
 /** A subscription has a price for a month, for a year or both. A single purchase has one price. */
 export type Plan = { name: string; month?: TokenPackage; year?: TokenPackage; once?: TokenPackage };
 
-export type Choice = { packageId: string; promoCode?: string };
+/** The currency is missing when it is the main one. */
+export type Choice = { packageId: string; currency?: Currency; promoCode?: string };
+
+const CURRENCIES = ["USD", "EUR", "RUB"] as const;
+export type Currency = (typeof CURRENCIES)[number];
+
+/** Those that everything can be paid in. */
+export const findCurrencies = (packages: TokenPackage[]): Currency[] =>
+  CURRENCIES.filter((currency) => packages.every(({ prices }) => prices?.[currency] !== undefined));
+
+/** The same packages with the prices in the currency, or as they are if it has none. */
+export const inCurrency = (packages: TokenPackage[], currency: Currency | undefined): TokenPackage[] =>
+  packages.map((one) => {
+    const price = currency && one.prices?.[currency];
+    return price ? { ...one, price, currency } : one;
+  });
 
 /** "studio-year" is the plan "studio" paid once a year. */
 export const planNameOf = (packageId: string) => packageId.replace(/-(month|year)$/, "");

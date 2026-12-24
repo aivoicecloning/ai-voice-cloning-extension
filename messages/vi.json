@@ -135,6 +135,7 @@
     "late": "Khoản thanh toán vẫn đang được xử lý. Token sẽ tự xuất hiện trong tài khoản của bạn.",
     "unpaid": "Thanh toán chưa hoàn tất.",
     "paid": "Xong, token đã có trong tài khoản của bạn.",
+    "currency": "Tiền tệ",
     "month": "Hàng tháng",
     "year": "Hàng năm",
     "perMonth": "/ tháng",

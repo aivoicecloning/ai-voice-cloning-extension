@@ -3,7 +3,8 @@ import { useState, type FormEvent } from "react";
 import { field, primaryButton } from "@/components/styles";
 import { isKnownToBrowsers } from "@/shared/locales";
 import type { TokenPackage } from "@/lib/api";
-import { findBestValue, findYearDiscount, groupPlans, isSubscription, offerOf, planNameOf, type Choice, type Period } from "./plans";
+import { CurrencySwitch } from "./currency-switch";
+import { findBestValue, findCurrencies, findYearDiscount, groupPlans, inCurrency, isSubscription, offerOf, planNameOf, type Choice, type Period } from "./plans";
 
 type PlanName = Parameters<ReturnType<typeof useTranslations<"pricing.packages">>>[0];
 
@@ -24,7 +25,10 @@ export function PlanPicker({ packages, initial, isBusy, onBuy }: Props) {
   const tPlan = useTranslations("pricing.packages");
   const tErrors = useTranslations("errors");
   const locale = useLocale();
-  const plans = groupPlans(packages);
+  const currencies = findCurrencies(packages);
+  const mainCurrency = packages[0]?.currency;
+  const [currency, setCurrency] = useState(initial?.currency ?? currencies.find((one) => one === mainCurrency));
+  const plans = groupPlans(inCurrency(packages, currency));
   const [period, setPeriod] = useState<Period>(initial?.packageId.endsWith("-month") ? "month" : "year");
   const [name, setName] = useState(() => (initial ? planNameOf(initial.packageId) : findBestValue(plans, "year")));
   const [promoCode, setPromoCode] = useState(initial?.promoCode ?? "");
@@ -40,44 +44,55 @@ export function PlanPicker({ packages, initial, isBusy, onBuy }: Props) {
 
   const numbers = isKnownToBrowsers(locale) ? locale : "en";
   const formatPrice = (value: number, currency: string) =>
-    new Intl.NumberFormat(numbers, { style: "currency", currency, trailingZeroDisplay: "stripIfInteger" }).format(value);
+    new Intl.NumberFormat(numbers, {
+      style: "currency",
+      currency,
+      currencyDisplay: "narrowSymbol",
+      trailingZeroDisplay: "stripIfInteger",
+      // Nobody counts kopecks. A twelfth of a year is rounded up, so that nobody is promised less than is paid.
+    }).format(currency === "RUB" ? Math.ceil(value) : value);
 
   function submit(event: FormEvent) {
     event.preventDefault();
-    onBuy({ packageId: offer.id, promoCode: promoCode.trim() || undefined });
+    onBuy({ packageId: offer.id, currency: currency === mainCurrency ? undefined : currency, promoCode: promoCode.trim() || undefined });
   }
 
   return (
     // Not an action: React would show what follows a little later, and a double click would order twice.
     <form onSubmit={submit}>
-      {hasPeriods && (
-        <div role="radiogroup" className="mx-auto flex w-fit max-w-full rounded-full border border-line p-1">
-          {PERIODS.map((one) => (
-            <label
-              key={one}
-              className="flex min-h-10 cursor-pointer items-center gap-x-1.5 rounded-full px-3 font-medium max-sm:text-sm sm:px-5 transition-colors has-checked:bg-accent has-checked:text-on-accent has-focus-visible:outline-2 has-focus-visible:outline-accent"
-            >
-              <input
-                type="radio"
-                name="period"
-                value={one}
-                checked={one === period}
-                onChange={() => setPeriod(one)}
-                className="sr-only"
-              />
-              {t(one)}
-              {one === "year" && discount > 0 && (
-                <span dir="ltr" className="text-sm tabular-nums">
-                  {new Intl.NumberFormat(numbers, { style: "percent" }).format(-discount)}
-                </span>
-              )}
-            </label>
-          ))}
-        </div>
-      )}
+      <div className="flex flex-wrap items-center justify-center gap-3">
+        {hasPeriods && (
+          <div role="radiogroup" className="flex w-fit max-w-full rounded-full border border-line p-1">
+            {PERIODS.map((one) => (
+              <label
+                key={one}
+                className="flex min-h-10 cursor-pointer items-center gap-x-1.5 rounded-full px-3 font-medium max-sm:text-sm sm:px-5 transition-colors has-checked:bg-accent has-checked:text-on-accent has-focus-visible:outline-2 has-focus-visible:outline-accent"
+              >
+                <input
+                  type="radio"
+                  name="period"
+                  value={one}
+                  checked={one === period}
+                  onChange={() => setPeriod(one)}
+                  className="sr-only"
+                />
+                {t(one)}
+                {one === "year" && discount > 0 && (
+                  <span dir="ltr" className="text-sm tabular-nums">
+                    {new Intl.NumberFormat(numbers, { style: "percent" }).format(-discount)}
+                  </span>
+                )}
+              </label>
+            ))}
+          </div>
+        )}
+        {currency && currencies.length > 1 && (
+          <CurrencySwitch currencies={currencies} value={currency} onChange={setCurrency} />
+        )}
+      </div>
       <ul className="mt-7 grid gap-4 sm:grid-cols-3">
         {plans.map((one) => {
-          const { tokens, price, currency, months } = offerOf(one, period);
+          const { tokens, price, currency: paidIn, months } = offerOf(one, period);
           return (
             <li key={one.name} className="grid">
               <label className="relative flex cursor-pointer flex-col rounded-2xl border border-line bg-surface p-4 transition-colors hover:border-accent has-checked:border-accent has-checked:bg-accent-soft has-focus-visible:outline-2 has-focus-visible:outline-accent max-sm:grid max-sm:grid-cols-[minmax(min-content,1fr)_auto] max-sm:gap-x-3 sm:p-5">
@@ -97,7 +112,7 @@ export function PlanPicker({ packages, initial, isBusy, onBuy }: Props) {
                 <span className="text-lg font-medium">{tPlan.has(one.name as PlanName) ? tPlan(one.name as PlanName) : one.name}</span>
                 <span className="max-sm:text-end sm:mt-2">
                   <span className="text-2xl font-semibold tabular-nums sm:text-3xl">
-                    {formatPrice(price / Math.max(months, 1), currency)}
+                    {formatPrice(price / Math.max(months, 1), paidIn)}
                   </span>
                   {months > 0 && <span className="inline-block text-sm text-muted">&nbsp;{t("perMonth")}</span>}
                 </span>

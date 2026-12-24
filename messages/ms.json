@@ -135,6 +135,7 @@
     "late": "Pembayaran masih diproses. Token akan muncul sendiri dalam akaun anda.",
     "unpaid": "Pembayaran tidak selesai.",
     "paid": "Siap, token sudah ada dalam akaun anda.",
+    "currency": "Mata wang",
     "month": "Bulanan",
     "year": "Tahunan",
     "perMonth": "/ bulan",

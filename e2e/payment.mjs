@@ -21,11 +21,11 @@ await worker.evaluate((card) => {
     }
     if (path === "billing/packages") {
       return json([
-        { id: "start-month", tokens: 50_000, months: 1, price: 5.99, currency: "USD", acceptsPromo: false },
-        { id: "start-year", tokens: 50_000, months: 12, price: 50.32, currency: "USD", acceptsPromo: true },
-        { id: "studio-month", tokens: 700_000, months: 1, price: 39.99, currency: "USD", acceptsPromo: true },
-        { id: "studio-year", tokens: 700_000, months: 12, price: 335.92, currency: "USD", acceptsPromo: true },
-        { id: "payg", tokens: 1_000_000, months: 0, price: 69.99, currency: "USD", acceptsPromo: false },
+        { id: "start-month", tokens: 50_000, months: 1, price: 5.99, currency: "USD", prices: { USD: 5.99, EUR: 5.69, RUB: 600 }, acceptsPromo: false },
+        { id: "start-year", tokens: 50_000, months: 12, price: 49.99, currency: "USD", prices: { USD: 49.99, EUR: 46.99, RUB: 5500 }, acceptsPromo: true },
+        { id: "studio-month", tokens: 700_000, months: 1, price: 39.99, currency: "USD", prices: { USD: 39.99, EUR: 36.99, RUB: 4390 }, acceptsPromo: true },
+        { id: "studio-year", tokens: 700_000, months: 12, price: 335.92, currency: "USD", prices: { USD: 335.92, EUR: 329.99, RUB: 39_990 }, acceptsPromo: true },
+        { id: "payg", tokens: 1_000_000, months: 0, price: 69.99, currency: "USD", prices: { USD: 69.99, EUR: 64.99, RUB: 7690 }, acceptsPromo: false },
       ]);
     }
     if (path === "billing/orders") {
@@ -91,6 +91,20 @@ assert.equal(await preparing.count(), 0);
 assert.equal(await buy.evaluate((button) => button === document.activeElement), true);
 assert.deepEqual(await paywall.boundingBox(), place);
 step("a click on Buy shows that the payment is being prepared, and after cancelling a late answer opens nothing");
+
+const currency = paywall.locator("summary");
+await currency.click();
+await paywall.locator("[data-closes]").filter({ hasText: "RUB" }).click();
+await paywall.getByText("₽7,690").waitFor();
+await tab.screenshot({ path: "/results/rubles.png" });
+await currency.click();
+await tab.keyboard.press("Escape");
+assert.equal(await paywall.count(), 1);
+await currency.click();
+await paywall.locator("[data-closes]").filter({ hasText: "USD" }).click();
+await paywall.getByText("$69.99").waitFor();
+await buy.focus();
+step("the prices change with the currency, and Escape closes only the list");
 
 await holdAnswer();
 await tab.keyboard.down("Enter");

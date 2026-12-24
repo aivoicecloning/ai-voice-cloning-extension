@@ -135,6 +135,7 @@
     "late": "De betaling wordt nog verwerkt. De tokens verschijnen vanzelf op je account.",
     "unpaid": "De betaling is niet voltooid.",
     "paid": "Klaar, de tokens staan op je account.",
+    "currency": "Valuta",
     "month": "Maandelijks",
     "year": "Jaarlijks",
     "perMonth": "/ maand",

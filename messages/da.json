@@ -135,6 +135,7 @@
     "late": "Betalingen behandles stadig. Dine tokens kommer automatisk ind på kontoen.",
     "unpaid": "Betalingen blev ikke gennemført.",
     "paid": "Færdig, dine tokens er på kontoen.",
+    "currency": "Valuta",
     "month": "Månedligt",
     "year": "Årligt",
     "perMonth": "/ måned",

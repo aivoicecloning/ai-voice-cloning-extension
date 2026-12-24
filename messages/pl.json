@@ -135,6 +135,7 @@
     "late": "Płatność jest jeszcze przetwarzana. Tokeny same pojawią się na Twoim koncie.",
     "unpaid": "Płatność nie została dokończona.",
     "paid": "Gotowe, tokeny są na Twoim koncie.",
+    "currency": "Waluta",
     "month": "Miesięcznie",
     "year": "Rocznie",
     "perMonth": "/ mies.",

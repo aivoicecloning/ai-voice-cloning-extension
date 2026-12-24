@@ -135,6 +135,7 @@
     "late": "Betalningen behandlas fortfarande. Dina tokens dyker upp på kontot av sig själva.",
     "unpaid": "Betalningen slutfördes inte.",
     "paid": "Klart, dina tokens finns på kontot.",
+    "currency": "Valuta",
     "month": "Månadsvis",
     "year": "Årsvis",
     "perMonth": "/ månad",
