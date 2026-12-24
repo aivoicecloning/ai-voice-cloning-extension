@@ -139,6 +139,7 @@
     "month": "Bulanan",
     "year": "Tahunan",
     "perMonth": "/ bulan",
+    "perYear": "/ tahun",
     "tokensPerMonth": "{tokens, number} token sebulan",
     "limitNote": "Setiap bulan bermula dengan jumlah token penuh, baki tidak dibawa ke hadapan. Langganan diperbaharui sendiri dan boleh dibatalkan pada bila-bila masa.",
     "promo": "Kod promosi"

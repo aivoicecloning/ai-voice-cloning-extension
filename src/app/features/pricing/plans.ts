@@ -42,6 +42,12 @@ export function groupPlans(packages: TokenPackage[]): Plan[] {
 export const offerOf = (plan: Plan, period: Period): TokenPackage =>
   (plan.once ?? plan[period] ?? plan.month ?? plan.year)!;
 
+/** A year is shown as so much a month, in rubles as what is paid at once. */
+export const describePrice = ({ price, currency, months }: TokenPackage) =>
+  months === 12 && currency === "RUB"
+    ? ({ amount: price, per: "perYear" } as const)
+    : ({ amount: price / Math.max(months, 1), per: months > 0 ? ("perMonth" as const) : undefined });
+
 const pricePerToken = ({ price, tokens, months }: TokenPackage) => price / (tokens * Math.max(months, 1));
 
 /** The one with the cheapest tokens. */

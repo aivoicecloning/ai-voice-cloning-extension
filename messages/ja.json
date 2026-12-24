@@ -139,6 +139,7 @@
     "month": "月払い",
     "year": "年払い",
     "perMonth": "/ 月",
+    "perYear": "/ 年",
     "tokensPerMonth": "毎月 {tokens, number} トークン",
     "limitNote": "毎月、すべてのトークンが新しく付与されます。使わなかった分は繰り越されません。自動で更新され、いつでも解約できます。",
     "promo": "プロモコード"

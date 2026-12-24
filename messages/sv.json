@@ -139,6 +139,7 @@
     "month": "Månadsvis",
     "year": "Årsvis",
     "perMonth": "/ månad",
+    "perYear": "/ år",
     "tokensPerMonth": "{tokens, number} tokens i månaden",
     "limitNote": "Varje månad börjar med alla tokens, och oanvända följer inte med. Abonnemanget förnyas av sig självt och du kan säga upp det när som helst.",
     "promo": "Rabattkod"

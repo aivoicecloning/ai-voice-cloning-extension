@@ -139,6 +139,7 @@
     "month": "Aylık",
     "year": "Yıllık",
     "perMonth": "/ ay",
+    "perYear": "/ yıl",
     "tokensPerMonth": "Ayda {tokens, number} token",
     "limitNote": "Her ay tam token sayısıyla başlar, kullanılmayanlar devretmez. Abonelik kendiliğinden yenilenir, istediğiniz zaman iptal edebilirsiniz.",
     "promo": "Promosyon kodu"

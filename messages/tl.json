@@ -139,6 +139,7 @@
     "month": "Buwanan",
     "year": "Taunan",
     "perMonth": "/ buwan",
+    "perYear": "/ taon",
     "tokensPerMonth": "{tokens, number} token kada buwan",
     "limitNote": "Nagsisimula ang bawat buwan sa buong bilang ng token, at hindi naililipat ang hindi nagamit. Kusang nagre-renew ang subscription at puwede mo itong kanselahin anumang oras.",
     "promo": "Promo code"

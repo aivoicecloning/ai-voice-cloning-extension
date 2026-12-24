@@ -139,6 +139,7 @@
     "month": "월간",
     "year": "연간",
     "perMonth": "/ 월",
+    "perYear": "/ 년",
     "tokensPerMonth": "매월 토큰 {tokens, number}개",
     "limitNote": "매달 전체 토큰이 새로 제공되며 쓰지 않은 토큰은 이월되지 않습니다. 구독은 자동으로 갱신되고 언제든지 해지할 수 있습니다.",
     "promo": "프로모션 코드"

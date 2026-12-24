@@ -139,6 +139,7 @@
     "month": "Mensal",
     "year": "Anual",
     "perMonth": "/ mês",
+    "perYear": "/ ano",
     "tokensPerMonth": "{tokens, number} tokens por mês",
     "limitNote": "Cada mês começa com todos os tokens, e os não usados não se acumulam. A assinatura se renova sozinha e você pode cancelá-la quando quiser.",
     "promo": "Código promocional"

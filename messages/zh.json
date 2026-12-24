@@ -139,6 +139,7 @@
     "month": "按月",
     "year": "按年",
     "perMonth": "/ 月",
+    "perYear": "/ 年",
     "tokensPerMonth": "每月 {tokens, number} 个代币",
     "limitNote": "每月都会重新获得全部代币，未用完的不会累积。订阅自动续订，可随时取消。",
     "promo": "优惠码"

@@ -139,6 +139,7 @@
     "month": "Månedligt",
     "year": "Årligt",
     "perMonth": "/ måned",
+    "perYear": "/ år",
     "tokensPerMonth": "{tokens, number} tokens om måneden",
     "limitNote": "Hver måned starter med det fulde antal tokens, og ubrugte overføres ikke. Abonnementet fornyes automatisk, og du kan opsige det når som helst.",
     "promo": "Rabatkode"

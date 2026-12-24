@@ -4,7 +4,7 @@ import { field, primaryButton } from "@/components/styles";
 import { isKnownToBrowsers } from "@/shared/locales";
 import type { TokenPackage } from "@/lib/api";
 import { CurrencySwitch } from "./currency-switch";
-import { findBestValue, findCurrencies, findYearDiscount, groupPlans, inCurrency, isSubscription, offerOf, planNameOf, type Choice, type Period } from "./plans";
+import { describePrice, findBestValue, findCurrencies, findYearDiscount, groupPlans, inCurrency, isSubscription, offerOf, planNameOf, type Choice, type Period } from "./plans";
 
 type PlanName = Parameters<ReturnType<typeof useTranslations<"pricing.packages">>>[0];
 
@@ -49,8 +49,7 @@ export function PlanPicker({ packages, initial, isBusy, onBuy }: Props) {
       currency,
       currencyDisplay: "narrowSymbol",
       trailingZeroDisplay: "stripIfInteger",
-      // Nobody counts kopecks. A twelfth of a year is rounded up, so that nobody is promised less than is paid.
-    }).format(currency === "RUB" ? Math.ceil(value) : value);
+    }).format(value);
 
   function submit(event: FormEvent) {
     event.preventDefault();
@@ -92,7 +91,9 @@ export function PlanPicker({ packages, initial, isBusy, onBuy }: Props) {
       </div>
       <ul className="mt-7 grid gap-4 sm:grid-cols-3">
         {plans.map((one) => {
-          const { tokens, price, currency: paidIn, months } = offerOf(one, period);
+          const offered = offerOf(one, period);
+          const { tokens, months } = offered;
+          const { amount, per } = describePrice(offered);
           return (
             <li key={one.name} className="grid">
               <label className="relative flex cursor-pointer flex-col rounded-2xl border border-line bg-surface p-4 transition-colors hover:border-accent has-checked:border-accent has-checked:bg-accent-soft has-focus-visible:outline-2 has-focus-visible:outline-accent max-sm:grid max-sm:grid-cols-[minmax(min-content,1fr)_auto] max-sm:gap-x-3 sm:p-5">
@@ -112,9 +113,9 @@ export function PlanPicker({ packages, initial, isBusy, onBuy }: Props) {
                 <span className="text-lg font-medium">{tPlan.has(one.name as PlanName) ? tPlan(one.name as PlanName) : one.name}</span>
                 <span className="max-sm:text-end sm:mt-2">
                   <span className="text-2xl font-semibold tabular-nums sm:text-3xl">
-                    {formatPrice(price / Math.max(months, 1), paidIn)}
+                    {formatPrice(amount, offered.currency)}
                   </span>
-                  {months > 0 && <span className="inline-block text-sm text-muted">&nbsp;{t("perMonth")}</span>}
+                  {per && <span className="inline-block text-sm text-muted">&nbsp;{t(per)}</span>}
                 </span>
                 <span className="max-sm:col-span-full max-sm:text-sm sm:mt-3">{t(months > 0 ? "tokensPerMonth" : "tokens", { tokens })}</span>
               </label>
@@ -122,7 +123,16 @@ export function PlanPicker({ packages, initial, isBusy, onBuy }: Props) {
           );
         })}
       </ul>
-      <p className="mt-4 text-sm text-muted">{t(offer.months > 0 ? "limitNote" : "once")}</p>
+      {/* All of them take their place, so that nothing moves when another plan is chosen. */}
+      <div className="mt-4 grid text-sm text-muted *:[grid-area:1/1]">
+        {plans.some(({ once }) => !once) && <p className={isPromoWrong || offer.months === 0 ? "invisible" : ""}>{t("limitNote")}</p>}
+        <p className={isPromoWrong || offer.months > 0 ? "invisible" : ""}>{t("once")}</p>
+        {isPromoWrong && (
+          <p role="alert" className="text-record">
+            {tErrors("promo_not_allowed")}
+          </p>
+        )}
+      </div>
       <div className="mt-5 grid items-end gap-3 sm:grid-cols-[14rem_1fr]">
         <label className="grid gap-1.5 text-[15px]">
           {t("promo")}
@@ -148,11 +158,6 @@ export function PlanPicker({ packages, initial, isBusy, onBuy }: Props) {
           {t(isSubscription(offer.id) ? "subscribe" : "buy")}
         </button>
       </div>
-      {isPromoWrong && (
-        <p role="alert" className="mt-2 text-sm text-record">
-          {tErrors("promo_not_allowed")}
-        </p>
-      )}
     </form>
   );
 }

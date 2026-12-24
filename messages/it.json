@@ -139,6 +139,7 @@
     "month": "Mensile",
     "year": "Annuale",
     "perMonth": "/ mese",
+    "perYear": "/ anno",
     "tokensPerMonth": "{tokens, number} token al mese",
     "limitNote": "Ogni mese inizia con tutti i token, quelli non usati non si accumulano. L’abbonamento si rinnova da solo e puoi disdirlo in qualsiasi momento.",
     "promo": "Codice promozionale"
