@@ -19,6 +19,7 @@ await worker.evaluate((card) => {
       globalThis.isGuest = false;
       return send(url.replace("/google", ""), { credentials: "include" });
     }
+    if (path === "region") return json({ country: globalThis.country ?? null });
     if (path === "billing/packages") {
       return json([
         { id: "start-month", tokens: 50_000, months: 1, price: 5.99, currency: "USD", prices: { USD: 5.99, EUR: 5.69, RUB: 600 }, acceptsPromo: false },

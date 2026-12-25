@@ -75,6 +75,9 @@ export const api = {
   deleteRecording: (id: string) => request<null>("DELETE", `speech/${id}`),
   audioPath: (id: string) => `speech/${id}/audio`,
 
+  /** Two letters, or null when it is not known. */
+  getRegion: () => request<{ country: string | null }>("GET", "region"),
+
   getPackages: () => request<TokenPackage[]>("GET", "billing/packages"),
   createOrder: (order: NewOrder) => request<{ orderId: string; url: string }>("POST", "billing/orders", order),
   getOrder: (id: string) => request<Order>("GET", `billing/orders/${id}`),

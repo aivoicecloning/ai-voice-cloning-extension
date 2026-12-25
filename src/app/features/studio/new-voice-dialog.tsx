@@ -107,8 +107,10 @@ export function NewVoiceDialog({ sample, languages, onCreated, onClose }: Props)
 
         {source === "record" ? (
           <div className="grid gap-4">
-            <p className="text-[15px] text-muted">{t("recordHint")}</p>
-            <blockquote className="border-s-2 border-accent ps-4 text-lg leading-relaxed">{t("script")}</blockquote>
+            <p className="text-lg font-semibold text-balance">{t("recordHint")}</p>
+            <blockquote className="rounded-2xl border-2 border-accent bg-accent-soft p-4 text-lg leading-relaxed font-medium text-accent sm:p-5 sm:text-xl">
+              {t("script")}
+            </blockquote>
             {recorder.status === "recording" ? (
               <button
                 type="button"
@@ -126,8 +128,8 @@ export function NewVoiceDialog({ sample, languages, onCreated, onClose }: Props)
                 </span>
               </button>
             ) : (
-              <button type="button" onClick={startRecording} className={secondaryButton}>
-                <Icon name="microphone" className="size-5 text-record" />
+              <button type="button" onClick={startRecording} className={recording ? secondaryButton : primaryButton}>
+                <Icon name="microphone" />
                 {recording ? t("again") : t("start")}
               </button>
             )}

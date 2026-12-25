@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { findBestValue, findCurrencies, findYearDiscount, groupPlans, inCurrency, isSubscription, offerOf } from "./plans";
+import { findBestValue, findCurrencies, findYearDiscount, groupPlans, inCurrency, isSubscription, offerOf, suggestCurrency } from "./plans";
 
 const offer = (id: string, tokens: number, months: number, price: number) => ({
   id, tokens, months, price, currency: "USD", acceptsPromo: false,
@@ -32,6 +32,12 @@ test("the discount and the best value come from the prices", () => {
   expect(findYearDiscount(plans.slice(2))).toBe(0);
   expect(findBestValue(plans, "month")).toBe("studio");
   expect(findBestValue(plans, "year")).toBe("studio");
+});
+
+test("the first currency depends on the language and the country", () => {
+  expect([["ru", "DE"], ["ru", null], ["en", "DE"], ["de", "FR"], ["de", "CH"], ["en", "GB"], ["en", "RU"], ["es", null]].map(([locale, country]) => suggestCurrency(locale!, country))).toEqual(
+    ["RUB", "RUB", "EUR", "EUR", "USD", "USD", "USD", "USD"],
+  );
 });
 
 test("everything is shown in the chosen currency", () => {
