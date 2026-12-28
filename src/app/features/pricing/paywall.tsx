@@ -9,7 +9,7 @@ import { useLoad } from "@/lib/use-load";
 import { openPayment } from "@/lib/view";
 import { sitePath } from "@/shared/locales";
 import { PlanPicker } from "./plan-picker";
-import { isSubscription, type Choice } from "./plans";
+import { isSubscription, suggestCurrency, type Choice } from "./plans";
 import { PreparingPayment } from "./preparing-payment";
 
 /** With another address the payment will go through. */
@@ -20,6 +20,12 @@ const isAboutEmail = (error: unknown) =>
 const isAboutPlan = (error: unknown) =>
   error instanceof ApiError && ["promo_refused", "promo_not_allowed", "already_subscribed"].includes(error.code);
 
+/** Together, so that the prices do not change before the eyes. They are shown even if the country is not known. */
+async function loadOffers() {
+  const [packages, region] = await Promise.all([api.getPackages(), api.getRegion().catch(() => null)]);
+  return { packages, country: region?.country };
+}
+
 /** A plan is chosen, the person signs in if needed, and the page where the card is entered opens by itself. */
 export function Paywall({ onClose }: { onClose: () => void }) {
   const t = useTranslations("pricing");
@@ -27,7 +33,7 @@ export function Paywall({ onClose }: { onClose: () => void }) {
   const locale = useLocale();
   const errorText = useErrorText();
   const { session, isSignedIn, signIn } = useSession();
-  const { data: packages, error: loadError } = useLoad(api.getPackages);
+  const { data: offers, error: loadError } = useLoad(loadOffers);
   const [chosen, setChosen] = useState<Choice>();
   const [isEmailNeeded, setIsEmailNeeded] = useState(false);
   const [step, setStep] = useState<"signing-in" | "preparing">();
@@ -131,14 +137,20 @@ export function Paywall({ onClose }: { onClose: () => void }) {
     <>
       <Dialog key="packages" title={tAccount("buy")} onClose={close} className="w-[min(50rem,calc(100vw-1.5rem))] max-sm:p-4">
         {alert}
-        {loadError !== undefined && !packages ? (
+        {loadError !== undefined && !offers ? (
           <p role="alert" className="mt-6 text-record">
             {errorText(loadError)}
           </p>
         ) : (
           <div className="mt-6">
-            {packages ? (
-              <PlanPicker packages={packages} initial={chosen} isBusy={isSigningIn} onBuy={(choice) => void buy(choice)} />
+            {offers ? (
+              <PlanPicker
+                packages={offers.packages}
+                suggestedCurrency={suggestCurrency(locale, offers.country)}
+                initial={chosen}
+                isBusy={isSigningIn}
+                onBuy={(choice) => void buy(choice)}
+              />
             ) : (
               <div className="h-96 animate-pulse rounded-2xl bg-accent-soft" />
             )}

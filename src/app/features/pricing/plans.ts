@@ -11,6 +11,12 @@ export type Choice = { packageId: string; currency?: Currency; promoCode?: strin
 const CURRENCIES = ["USD", "EUR", "RUB"] as const;
 export type Currency = (typeof CURRENCIES)[number];
 
+const EUROPEAN_UNION = new Set("AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE".split(" "));
+
+/** What the prices are shown in at first: rubles in Russian, euros in the European Union, otherwise dollars. */
+export const suggestCurrency = (locale: string, country: string | null | undefined): Currency =>
+  locale === "ru" ? "RUB" : country && EUROPEAN_UNION.has(country) ? "EUR" : "USD";
+
 /** Those that everything can be paid in. */
 export const findCurrencies = (packages: TokenPackage[]): Currency[] =>
   CURRENCIES.filter((currency) => packages.every(({ prices }) => prices?.[currency] !== undefined));
