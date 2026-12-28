@@ -14,15 +14,13 @@ type Props = {
   suggestedCurrency: Currency;
   /** What was chosen before, if the window is shown again. */
   initial?: Choice;
-  /** The person is signing in. */
-  isBusy: boolean;
   onBuy: (choice: Choice) => void;
 };
 
 const PERIODS: Period[] = ["month", "year"];
 
 /** Subscriptions and the single purchase side by side, one button for all of them. */
-export function PlanPicker({ packages, suggestedCurrency, initial, isBusy, onBuy }: Props) {
+export function PlanPicker({ packages, suggestedCurrency, initial, onBuy }: Props) {
   const t = useTranslations("pricing");
   const tPlan = useTranslations("pricing.packages");
   const tErrors = useTranslations("errors");
@@ -156,9 +154,8 @@ export function PlanPicker({ packages, suggestedCurrency, initial, isBusy, onBuy
         </label>
         <button
           type="submit"
-          disabled={isBusy || isPromoWrong}
-          aria-busy={isBusy}
-          className={`${primaryButton} aria-busy:cursor-progress aria-busy:opacity-100 ${isBusy ? "animate-pulse" : ""}`}
+          disabled={isPromoWrong}
+          className={primaryButton}
         >
           {t(isSubscription(offer.id) ? "subscribe" : "buy")}
         </button>

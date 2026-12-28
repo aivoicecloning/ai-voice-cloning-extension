@@ -16,7 +16,7 @@
   },
   "signIn": {
     "title": "Bijna klaar",
-    "lead": "Log in met Google, dan maken we je audio meteen. Je stem en tekst blijven staan.",
+    "lead": "Log in, dan maken we je audio meteen. Je stem en tekst blijven staan.",
     "tokens": "Een nieuw account krijgt {free, number} gratis tokens. Deze tekst kost er {cost, number}."
   },
   "account": {
@@ -37,7 +37,10 @@
     "contact": "Contact met support",
     "terms": "Voorwaarden",
     "privacy": "Privacy",
-    "refund": "Terugbetaling"
+    "refund": "Terugbetaling",
+    "telegram": "Inloggen met Telegram",
+    "settings": "Accountinstellingen",
+    "manageSubscription": "Abonnement beheren"
   },
   "studio": {
     "voices": "Stem",
@@ -118,7 +121,12 @@
     "transcriptHint": "Niet verplicht. Met de exacte woorden lijkt de kopie meer op het origineel.",
     "consent": "Dit is mijn eigen stem, of ik heb toestemming van de spreker om die te klonen",
     "save": "Stem opslaan",
-    "saving": "Opslaan…"
+    "saving": "Opslaan…",
+    "original": "Origineel",
+    "denoised": "Minder ruis",
+    "denoising": "Ruis verminderen…",
+    "denoiseFailed": "Ruis verminderen is mislukt. Het origineel is geselecteerd.",
+    "microphoneVolume": "Microfoonvolume"
   },
   "pricing": {
     "buy": "Kopen",
@@ -145,7 +153,8 @@
     "perMonth": "/ maand",
     "tokensPerMonth": "{tokens, number} tokens per maand",
     "limitNote": "Elke maand begint met het volledige aantal tokens, ongebruikte gaan niet mee. Het abonnement wordt vanzelf verlengd en je kunt het altijd opzeggen.",
-    "promo": "Kortingscode"
+    "promo": "Kortingscode",
+    "signInFirst": "Log in om tokens te kopen"
   },
   "errors": {
     "unknown": "Er ging iets mis. Probeer het opnieuw.",
@@ -172,13 +181,20 @@
     "generation_failed": "De opname kon niet worden gemaakt. Probeer het later opnieuw.",
     "voice_unavailable": "Deze stem is verwijderd.",
     "external_required": "Onze eigen servers konden de opname niet maken. Sta verwerking door een partnerdienst toe en probeer het opnieuw.",
-    "project_limit_reached": "Je hebt het maximale aantal projecten bereikt. Verwijder er een om een nieuw toe te voegen.",
+    "project_limit_reached": "Er zijn geen projecten meer toegestaan in dit abonnement. Verwijder er eerst een.",
     "text_count_invalid": "Te veel teksten tegelijk. Selecteer er minder.",
     "email_invalid": "Vul een geldig e-mailadres in.",
     "email_refused": "Dit e-mailadres kan niet voor de betaling worden gebruikt. Vul een ander adres in.",
     "promo_refused": "Deze kortingscode bestaat niet, is verlopen of past niet bij dit abonnement.",
     "promo_not_allowed": "Kortingscodes werken niet voor deze keuze.",
-    "already_subscribed": "Je hebt al een abonnement. Zeg het op in het accountmenu om een ander te kiezen."
+    "already_subscribed": "Je hebt al een abonnement. Zeg het op in het accountmenu om een ander te kiezen.",
+    "default_project": "Het standaardproject kan niet worden hernoemd of verwijderd.",
+    "order_not_paid": "De bestelling is nog niet betaald.",
+    "training_limit_reached": "Er zijn geen stemtrainingen meer over in dit abonnement.",
+    "training_in_progress": "Deze stem wordt al getraind.",
+    "training_unavailable": "Stemtraining is tijdelijk niet beschikbaar.",
+    "training_failed": "De stem kon niet worden getraind. Probeer het later opnieuw.",
+    "not_enough_speech": "De opname bevat te weinig duidelijke spraak: er is minstens 5 minuten nodig."
   },
   "projects": {
     "title": "Projecten",
@@ -214,5 +230,24 @@
     "allowMicrophone": "Sta de microfoon toe in het geopende tabblad en start de opname opnieuw.",
     "contacts": "Contact",
     "rateUs": "Beoordeel ons:"
+  },
+  "consent": {
+    "personalData": "Ik ga akkoord met de verwerking van mijn persoonsgegevens volgens het <link>privacybeleid</link>."
+  },
+  "portal": {
+    "keys": "API-sleutels"
+  },
+  "training": {
+    "open": "Stem {name} trainen",
+    "title": "Stemtraining",
+    "experimental": "Experimenteel",
+    "hint": "5 tot 30 minuten spraak van dezelfde persoon, geen muziek. MP3, WAV, M4A, OGG, FLAC of WebM tot 95 MB.",
+    "start": "Training starten",
+    "sending": "Bestand uploaden…",
+    "active": "De stem wordt getraind. Dit duurt ongeveer 20 minuten, je kunt het venster sluiten.",
+    "stop": "Training stoppen",
+    "completed": "De stem is getraind. Nieuwe opnamen gebruiken hem al.",
+    "trained": "Getraind",
+    "fileTooLarge": "Het bestand is groter dan 95 MB."
   }
 }

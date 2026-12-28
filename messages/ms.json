@@ -16,7 +16,7 @@
   },
   "signIn": {
     "title": "Hampir siap",
-    "lead": "Log masuk dengan Google dan kami akan terus menjana audio anda. Suara dan teks anda kekal di tempatnya.",
+    "lead": "Log masuk dan kami akan terus menjana audio anda. Suara dan teks anda kekal di tempatnya.",
     "tokens": "Akaun baharu mendapat {free, number} token percuma. Teks ini memerlukan {cost, number}."
   },
   "account": {
@@ -37,7 +37,10 @@
     "contact": "Hubungi sokongan",
     "terms": "Terma",
     "privacy": "Privasi",
-    "refund": "Bayaran balik"
+    "refund": "Bayaran balik",
+    "telegram": "Log masuk dengan Telegram",
+    "settings": "Tetapan akaun",
+    "manageSubscription": "Urus langganan"
   },
   "studio": {
     "voices": "Suara",
@@ -118,7 +121,12 @@
     "transcriptHint": "Pilihan. Perkataan yang tepat menjadikan salinan lebih hampir dengan yang asal.",
     "consent": "Ini suara saya sendiri, atau saya mendapat kebenaran penuturnya untuk mengklonnya",
     "save": "Simpan suara",
-    "saving": "Menyimpan…"
+    "saving": "Menyimpan…",
+    "original": "Asal",
+    "denoised": "Kurangkan hingar",
+    "denoising": "Mengurangkan hingar…",
+    "denoiseFailed": "Hingar tidak dapat dikurangkan. Rakaman asal dipilih.",
+    "microphoneVolume": "Kelantangan mikrofon"
   },
   "pricing": {
     "buy": "Beli",
@@ -145,7 +153,8 @@
     "perMonth": "/ bulan",
     "tokensPerMonth": "{tokens, number} token sebulan",
     "limitNote": "Setiap bulan bermula dengan jumlah token penuh, baki tidak dibawa ke hadapan. Langganan diperbaharui sendiri dan boleh dibatalkan pada bila-bila masa.",
-    "promo": "Kod promosi"
+    "promo": "Kod promosi",
+    "signInFirst": "Log masuk untuk membeli token"
   },
   "errors": {
     "unknown": "Ada sesuatu yang tidak kena. Sila cuba lagi.",
@@ -172,13 +181,20 @@
     "generation_failed": "Rakaman tidak dapat dibuat. Cuba lagi nanti.",
     "voice_unavailable": "Suara ini telah dipadam.",
     "external_required": "Pelayan kami tidak dapat membuat rakaman. Benarkan pemprosesan oleh perkhidmatan rakan kongsi dan cuba lagi.",
-    "project_limit_reached": "Had bilangan projek telah dicapai. Padam satu untuk menambah yang lain.",
+    "project_limit_reached": "Tiada lagi projek dibenarkan dalam pelan ini. Padam satu dahulu.",
     "text_count_invalid": "Terlalu banyak teks sekali gus. Pilih lebih sedikit.",
     "email_invalid": "Masukkan alamat e-mel yang betul.",
     "email_refused": "Alamat e-mel ini tidak boleh digunakan untuk pembayaran. Masukkan alamat lain.",
     "promo_refused": "Kod promosi ini tidak wujud, telah tamat tempoh atau tidak sesuai untuk pelan ini.",
     "promo_not_allowed": "Kod promosi tidak boleh digunakan untuk pelan ini.",
-    "already_subscribed": "Anda sudah melanggan. Batalkannya dalam menu akaun untuk memilih yang lain."
+    "already_subscribed": "Anda sudah melanggan. Batalkannya dalam menu akaun untuk memilih yang lain.",
+    "default_project": "Projek lalai tidak boleh dinamakan semula atau dipadam.",
+    "order_not_paid": "Pesanan belum dibayar lagi.",
+    "training_limit_reached": "Tiada latihan suara yang tinggal dalam pelan ini.",
+    "training_in_progress": "Suara ini sedang dilatih.",
+    "training_unavailable": "Latihan suara tidak tersedia buat sementara.",
+    "training_failed": "Suara tidak dapat dilatih. Sila cuba lagi nanti.",
+    "not_enough_speech": "Pertuturan yang jelas dalam rakaman terlalu sedikit: sekurang-kurangnya 5 minit diperlukan."
   },
   "projects": {
     "title": "Projek",
@@ -214,5 +230,24 @@
     "allowMicrophone": "Benarkan mikrofon dalam tab yang dibuka, kemudian mula merakam semula.",
     "contacts": "Hubungi kami",
     "rateUs": "Beri penilaian:"
+  },
+  "consent": {
+    "personalData": "Saya bersetuju dengan pemprosesan data peribadi saya mengikut <link>dasar privasi</link>."
+  },
+  "portal": {
+    "keys": "Kunci API"
+  },
+  "training": {
+    "open": "Latih suara {name}",
+    "title": "Latihan suara",
+    "experimental": "Percubaan",
+    "hint": "5 hingga 30 minit pertuturan orang yang sama, tanpa muzik. MP3, WAV, M4A, OGG, FLAC atau WebM sehingga 95 MB.",
+    "start": "Mulakan latihan",
+    "sending": "Memuat naik fail…",
+    "active": "Suara sedang dilatih. Ini mengambil masa kira-kira 20 minit, anda boleh menutup tetingkap ini.",
+    "stop": "Hentikan latihan",
+    "completed": "Suara telah dilatih. Rakaman baharu sudah menggunakannya.",
+    "trained": "Terlatih",
+    "fileTooLarge": "Fail melebihi 95 MB."
   }
 }

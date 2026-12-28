@@ -1,15 +1,19 @@
 import { useLocale, useTranslations } from "use-intl";
-import { useEffect, useMemo, useState, type ChangeEvent, type FormEvent } from "react";
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { Dialog } from "@/components/dialog";
 import { Icon } from "@/components/icons";
 import { ListSelect } from "@/components/list-select";
 import { field, primaryButton, secondaryButton } from "@/components/styles";
+import { PersonalDataCheckbox } from "@/features/session/personal-data";
 import { useSession } from "@/features/session/session";
 import { api, type Voice } from "@/lib/api";
 import { useErrorText } from "@/lib/use-error-text";
 import { useLanguageNames } from "@/lib/use-language-names";
 import { formatTime, SAMPLE_TYPES } from "@/lib/audio";
-import { MAX_SECONDS, useRecorder } from "./use-recorder";
+import { browserCapture, MAX_SECONDS } from "./capture";
+import { useDenoise } from "./use-denoise";
+import { MAX_GAIN, useMicrophoneGain } from "./use-microphone-gain";
+import { useRecorder } from "./use-recorder";
 
 const MIN_SECONDS = 5;
 const MAX_FILE_BYTES = 20 * 1024 * 1024;
@@ -34,7 +38,9 @@ export function NewVoiceDialog({ sample, languages, onCreated, onClose }: Props)
   const { ensure } = useSession();
   const { nameOf, sort } = useLanguageNames();
   const [source, setSource] = useState<(typeof SOURCES)[number]>(sample ? "upload" : "record");
-  const [recording, setRecording] = useState(sample);
+  const [recording, setOriginal] = useState(sample);
+  const noise = useDenoise(recording);
+  const [gain, setGain] = useMicrophoneGain();
   const [name, setName] = useState(sample ? nameFrom(sample) : "");
   const [language, setLanguage] = useState(() => (languages.includes(locale) ? locale : (sort(languages)[0] ?? "")));
   const [isSaving, setIsSaving] = useState(false);
@@ -42,13 +48,18 @@ export function NewVoiceDialog({ sample, languages, onCreated, onClose }: Props)
 
   const isTooLarge = recording !== undefined && recording.size > MAX_FILE_BYTES;
 
-  const recorder = useRecorder((file, seconds) => {
+  function setRecording(file?: File) {
+    noise.reset();
+    setOriginal(file);
+  }
+
+  const recorder = useRecorder(browserCapture, (file, seconds) => {
     if (seconds < MIN_SECONDS) setError(t("tooShort", { seconds: MIN_SECONDS }));
     else setRecording(file);
   });
 
   function changeSource(next: typeof source) {
-    recorder.stop();
+    recorder.cancel();
     setSource(next);
     setRecording(undefined);
     setError("");
@@ -57,7 +68,7 @@ export function NewVoiceDialog({ sample, languages, onCreated, onClose }: Props)
   function startRecording() {
     setRecording(undefined);
     setError("");
-    void recorder.start();
+    void recorder.start(gain);
   }
 
   function chooseFile({ target }: ChangeEvent<HTMLInputElement>) {
@@ -70,7 +81,7 @@ export function NewVoiceDialog({ sample, languages, onCreated, onClose }: Props)
 
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!recording) return;
+    if (!noise.selected || isTooLarge || isSaving) return;
     const form = new FormData(event.currentTarget);
     setIsSaving(true);
     setError("");
@@ -81,7 +92,7 @@ export function NewVoiceDialog({ sample, languages, onCreated, onClose }: Props)
         language,
         transcript: String(form.get("transcript")),
         consentConfirmed: form.has("consent"),
-        recording,
+        recording: noise.selected,
       });
       onCreated(voice);
     } catch (reason) {
@@ -99,6 +110,7 @@ export function NewVoiceDialog({ sample, languages, onCreated, onClose }: Props)
               key={value}
               type="button"
               aria-pressed={source === value}
+              disabled={isSaving}
               onClick={() => changeSource(value)}
               className="min-h-10 rounded-lg text-muted transition-colors aria-pressed:bg-surface aria-pressed:font-medium aria-pressed:text-ink aria-pressed:shadow-sm"
             >
@@ -113,6 +125,24 @@ export function NewVoiceDialog({ sample, languages, onCreated, onClose }: Props)
             <blockquote className="rounded-2xl border-2 border-accent bg-accent-soft p-4 text-lg leading-relaxed font-medium text-accent sm:p-5 sm:text-xl">
               {t("script")}
             </blockquote>
+            <label className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px]">
+              {t("microphoneVolume")}
+              <input
+                type="range"
+                min={1}
+                max={MAX_GAIN}
+                step={0.5}
+                value={gain}
+                onChange={({ target }) => {
+                  const next = Number(target.value);
+                  setGain(next);
+                  recorder.setGain(next);
+                }}
+                aria-valuetext={`${gain}×`}
+                className="min-w-32 flex-1 accent-accent"
+              />
+              <bdi className="w-10 text-end tabular-nums">{gain}×</bdi>
+            </label>
             {recorder.status === "recording" ? (
               <button
                 type="button"
@@ -130,7 +160,7 @@ export function NewVoiceDialog({ sample, languages, onCreated, onClose }: Props)
                 </span>
               </button>
             ) : (
-              <button type="button" onClick={startRecording} className={recording ? secondaryButton : primaryButton}>
+              <button type="button" disabled={isSaving || recorder.status === "requesting"} onClick={startRecording} className={recording ? secondaryButton : primaryButton}>
                 <Icon name="microphone" />
                 {recording ? t("again") : t("start")}
               </button>
@@ -142,12 +172,32 @@ export function NewVoiceDialog({ sample, languages, onCreated, onClose }: Props)
             <label className={`${secondaryButton} focus-within:outline-2 focus-within:outline-accent`}>
               <Icon name="upload" />
               <span className="truncate">{recording?.name ?? t("chooseFile")}</span>
-              <input type="file" accept={SAMPLE_TYPES} onChange={chooseFile} className="sr-only" />
+              <input type="file" disabled={isSaving} accept={SAMPLE_TYPES} onChange={chooseFile} className="sr-only" />
             </label>
           </div>
         )}
 
-        {recording && !isTooLarge && <Preview recording={recording} label={t("recorded")} />}
+        {recording && !isTooLarge && (
+          <div className="grid gap-3">
+            <div role="group" aria-label={t("recorded")} className="grid grid-cols-2 gap-1 rounded-xl bg-bg p-1">
+              {(["original", "denoised"] as const).map((version) => (
+                <button
+                  key={version}
+                  type="button"
+                  disabled={isSaving}
+                  aria-pressed={noise.enabled === (version === "denoised")}
+                  onClick={() => { noise.select(version === "denoised"); setError(""); }}
+                  className="min-h-10 rounded-lg px-2 text-muted aria-pressed:bg-surface aria-pressed:font-medium aria-pressed:text-ink aria-pressed:shadow-sm"
+                >
+                  {t(version)}
+                </button>
+              ))}
+            </div>
+            {noise.pending && <p role="status" className="text-center text-sm text-muted">{t("denoising")}</p>}
+            {noise.failed && <p role="alert" className="text-sm text-record">{t("denoiseFailed")}</p>}
+            {noise.selected && <Preview recording={noise.selected} label={t("recorded")} />}
+          </div>
+        )}
 
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="grid gap-1.5 text-[15px]">
@@ -183,6 +233,7 @@ export function NewVoiceDialog({ sample, languages, onCreated, onClose }: Props)
           <input name="consent" type="checkbox" required className="mt-1 size-4 shrink-0 accent-accent" />
           {t("consent")}
         </label>
+        <PersonalDataCheckbox />
 
         <p role="alert" className="text-record empty:hidden">
           {recorder.status === "denied"
@@ -194,7 +245,7 @@ export function NewVoiceDialog({ sample, languages, onCreated, onClose }: Props)
                 : error}
         </p>
 
-        <button type="submit" disabled={!recording || isTooLarge || isSaving} className={primaryButton}>
+        <button type="submit" disabled={!noise.selected || isTooLarge || isSaving} className={primaryButton}>
           {isSaving ? t("saving") : t("save")}
         </button>
       </form>
@@ -203,7 +254,11 @@ export function NewVoiceDialog({ sample, languages, onCreated, onClose }: Props)
 }
 
 function Preview({ recording, label }: { recording: File; label: string }) {
-  const url = useMemo(() => URL.createObjectURL(recording), [recording]);
-  useEffect(() => () => URL.revokeObjectURL(url), [url]);
-  return <audio controls src={url} aria-label={label} className="w-full" />;
+  const audio = useRef<HTMLAudioElement>(null);
+  useEffect(() => {
+    const url = URL.createObjectURL(recording);
+    if (audio.current) audio.current.src = url;
+    return () => URL.revokeObjectURL(url);
+  }, [recording]);
+  return <audio ref={audio} controls aria-label={label} className="w-full" />;
 }

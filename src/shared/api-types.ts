@@ -4,6 +4,10 @@ export type Session = {
   displayName: string | null;
   balance: number;
   maxCharacters: number;
+  isAdmin: boolean;
+  /** The plan includes voice training. */
+  trainingIncluded?: boolean;
+  activeTrainingVoiceIds?: string[];
   subscription: Subscription | null;
 };
 
@@ -17,7 +21,19 @@ export type Subscription = {
   isCanceled: boolean;
 };
 
-export type Voice = { id: string; name: string; language: string; isPreset: boolean };
+export type Voice = { id: string; name: string; language: string; isPreset: boolean; isTrained?: boolean };
+
+/** How the voice learns from a long recording. */
+export type VoiceTraining = {
+  /** The person may start one now. */
+  isAllowed: boolean;
+  unavailableCode?: string | null;
+  latest: {
+    status: "queued" | "running" | "completed" | "failed" | "cancelled";
+    errorCode: string | null;
+    createdAt: string;
+  } | null;
+};
 
 export type NewVoice = {
   name: string;

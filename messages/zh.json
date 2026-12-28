@@ -16,7 +16,7 @@
   },
   "signIn": {
     "title": "马上就好",
-    "lead": "用 Google 登录后，我们会立即开始生成音频。你的声音和文本都会保留。",
+    "lead": "登录后，我们会立即开始生成音频。你的声音和文本都会保留。",
     "tokens": "新账户可获得 {free, number} 个免费代币。这段文本需要 {cost, number} 个。"
   },
   "account": {
@@ -37,7 +37,10 @@
     "contact": "联系客服",
     "terms": "条款",
     "privacy": "隐私",
-    "refund": "退款"
+    "refund": "退款",
+    "telegram": "用 Telegram 登录",
+    "settings": "账户设置",
+    "manageSubscription": "管理订阅"
   },
   "studio": {
     "voices": "声音",
@@ -118,7 +121,12 @@
     "transcriptHint": "选填。文字越准确，克隆的声音越像原声。",
     "consent": "这是我自己的声音，或者我已获得说话人的许可来克隆它",
     "save": "保存声音",
-    "saving": "正在保存…"
+    "saving": "正在保存…",
+    "original": "原始录音",
+    "denoised": "降噪版",
+    "denoising": "正在降低背景噪声…",
+    "denoiseFailed": "无法降噪，已选用原始录音。",
+    "microphoneVolume": "麦克风音量"
   },
   "pricing": {
     "buy": "购买",
@@ -145,7 +153,8 @@
     "perMonth": "/ 月",
     "tokensPerMonth": "每月 {tokens, number} 个代币",
     "limitNote": "每月都会重新获得全部代币，未用完的不会累积。订阅自动续订，可随时取消。",
-    "promo": "优惠码"
+    "promo": "优惠码",
+    "signInFirst": "登录后购买代币"
   },
   "errors": {
     "unknown": "出了点问题，请重试。",
@@ -172,13 +181,20 @@
     "generation_failed": "录音生成失败，请稍后再试。",
     "voice_unavailable": "这个声音已被删除。",
     "external_required": "我们的服务器未能生成录音。请允许合作服务处理后重试。",
-    "project_limit_reached": "项目数量已达上限。请先删除一个再添加。",
+    "project_limit_reached": "此套餐无法添加更多项目。请先删除一个。",
     "text_count_invalid": "一次处理的文本太多。请少选一些。",
     "email_invalid": "请输入正确的邮箱地址。",
     "email_refused": "此邮箱地址无法用于付款。请输入其他邮箱。",
     "promo_refused": "该优惠码不存在、已过期或不适用于此方案。",
     "promo_not_allowed": "此方案不能使用优惠码。",
-    "already_subscribed": "您已有订阅。如需更换，请先在账户菜单中取消。"
+    "already_subscribed": "您已有订阅。如需更换，请先在账户菜单中取消。",
+    "default_project": "默认项目无法重命名或删除。",
+    "order_not_paid": "订单尚未支付。",
+    "training_limit_reached": "此套餐的语音训练次数已用完。",
+    "training_in_progress": "该声音正在训练中。",
+    "training_unavailable": "语音训练暂时不可用。",
+    "training_failed": "声音训练失败，请稍后再试。",
+    "not_enough_speech": "录音中清晰的讲话太少，至少需要 5 分钟。"
   },
   "projects": {
     "title": "项目",
@@ -214,5 +230,24 @@
     "allowMicrophone": "请在打开的标签页中允许使用麦克风，然后重新开始录音。",
     "contacts": "联系我们",
     "rateUs": "给我们评分："
+  },
+  "consent": {
+    "personalData": "我同意按照<link>隐私政策</link>处理我的个人数据。"
+  },
+  "portal": {
+    "keys": "API 密钥"
+  },
+  "training": {
+    "open": "训练声音 {name}",
+    "title": "声音训练",
+    "experimental": "实验功能",
+    "hint": "同一个人 5 到 30 分钟的讲话录音，不要有音乐。支持 MP3、WAV、M4A、OGG、FLAC 或 WebM，最大 95 MB。",
+    "start": "开始训练",
+    "sending": "正在上传文件…",
+    "active": "声音正在训练，大约需要 20 分钟，可以关闭此窗口。",
+    "stop": "停止训练",
+    "completed": "声音已训练完成，新的录音会使用它。",
+    "trained": "已训练",
+    "fileTooLarge": "文件超过 95 MB。"
   }
 }

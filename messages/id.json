@@ -16,7 +16,7 @@
   },
   "signIn": {
     "title": "Hampir selesai",
-    "lead": "Masuk dengan Google dan kami langsung membuat audionya. Suara dan teks Anda tetap tersimpan.",
+    "lead": "Masuk dan kami langsung membuat audionya. Suara dan teks Anda tetap tersimpan.",
     "tokens": "Akun baru mendapat {free, number} token gratis. Teks ini memerlukan {cost, number}."
   },
   "account": {
@@ -37,7 +37,10 @@
     "contact": "Hubungi dukungan",
     "terms": "Ketentuan",
     "privacy": "Privasi",
-    "refund": "Pengembalian dana"
+    "refund": "Pengembalian dana",
+    "telegram": "Masuk dengan Telegram",
+    "settings": "Pengaturan akun",
+    "manageSubscription": "Kelola langganan"
   },
   "studio": {
     "voices": "Suara",
@@ -118,7 +121,12 @@
     "transcriptHint": "Opsional. Kata-kata yang tepat membuat salinan lebih mirip aslinya.",
     "consent": "Ini suara saya sendiri, atau saya punya izin pemiliknya untuk mengkloningnya",
     "save": "Simpan suara",
-    "saving": "Menyimpan…"
+    "saving": "Menyimpan…",
+    "original": "Asli",
+    "denoised": "Derau dikurangi",
+    "denoising": "Mengurangi derau…",
+    "denoiseFailed": "Derau tidak dapat dikurangi. Rekaman asli dipilih.",
+    "microphoneVolume": "Volume mikrofon"
   },
   "pricing": {
     "buy": "Beli",
@@ -145,7 +153,8 @@
     "perMonth": "/ bulan",
     "tokensPerMonth": "{tokens, number} token per bulan",
     "limitNote": "Setiap bulan dimulai dengan jumlah token penuh, sisanya tidak terbawa. Langganan diperpanjang otomatis dan bisa dibatalkan kapan saja.",
-    "promo": "Kode promo"
+    "promo": "Kode promo",
+    "signInFirst": "Masuk untuk membeli token"
   },
   "errors": {
     "unknown": "Terjadi kesalahan. Silakan coba lagi.",
@@ -172,13 +181,20 @@
     "generation_failed": "Rekaman tidak bisa dibuat. Coba lagi nanti.",
     "voice_unavailable": "Suara ini sudah dihapus.",
     "external_required": "Server kami tidak bisa membuat rekaman. Izinkan pemrosesan oleh layanan mitra dan coba lagi.",
-    "project_limit_reached": "Batas jumlah proyek sudah tercapai. Hapus satu untuk menambah yang lain.",
+    "project_limit_reached": "Tidak ada lagi proyek yang diizinkan dalam paket ini. Hapus satu terlebih dahulu.",
     "text_count_invalid": "Terlalu banyak teks sekaligus. Pilih lebih sedikit.",
     "email_invalid": "Masukkan alamat email yang benar.",
     "email_refused": "Alamat email ini tidak dapat digunakan untuk pembayaran. Masukkan alamat lain.",
     "promo_refused": "Kode promo ini tidak ada, sudah kedaluwarsa, atau tidak cocok untuk paket ini.",
     "promo_not_allowed": "Kode promo tidak berlaku untuk paket ini.",
-    "already_subscribed": "Anda sudah berlangganan. Batalkan di menu akun untuk memilih yang lain."
+    "already_subscribed": "Anda sudah berlangganan. Batalkan di menu akun untuk memilih yang lain.",
+    "default_project": "Proyek bawaan tidak dapat diganti nama atau dihapus.",
+    "order_not_paid": "Pesanan belum dibayar.",
+    "training_limit_reached": "Tidak ada pelatihan suara yang tersisa dalam paket ini.",
+    "training_in_progress": "Suara ini sedang dilatih.",
+    "training_unavailable": "Pelatihan suara untuk sementara tidak tersedia.",
+    "training_failed": "Suara tidak dapat dilatih. Coba lagi nanti.",
+    "not_enough_speech": "Ucapan yang jelas di rekaman terlalu sedikit: perlu minimal 5 menit."
   },
   "projects": {
     "title": "Proyek",
@@ -214,5 +230,24 @@
     "allowMicrophone": "Izinkan mikrofon di tab yang terbuka, lalu mulai merekam lagi.",
     "contacts": "Kontak",
     "rateUs": "Beri kami nilai:"
+  },
+  "consent": {
+    "personalData": "Saya menyetujui pemrosesan data pribadi saya sesuai <link>kebijakan privasi</link>."
+  },
+  "portal": {
+    "keys": "Kunci API"
+  },
+  "training": {
+    "open": "Latih suara {name}",
+    "title": "Pelatihan suara",
+    "experimental": "Eksperimental",
+    "hint": "5 sampai 30 menit ucapan orang yang sama, tanpa musik. MP3, WAV, M4A, OGG, FLAC, atau WebM hingga 95 MB.",
+    "start": "Mulai pelatihan",
+    "sending": "Mengunggah berkas…",
+    "active": "Suara sedang dilatih. Perlu sekitar 20 menit, jendela ini boleh ditutup.",
+    "stop": "Hentikan pelatihan",
+    "completed": "Suara sudah dilatih. Rekaman baru sudah memakainya.",
+    "trained": "Terlatih",
+    "fileTooLarge": "Berkas lebih besar dari 95 MB."
   }
 }

@@ -16,7 +16,7 @@
   },
   "signIn": {
     "title": "C’est presque prêt",
-    "lead": "Connectez-vous avec Google et nous générerons votre audio aussitôt. Votre voix et votre texte restent en place.",
+    "lead": "Connectez-vous et nous générerons votre audio aussitôt. Votre voix et votre texte restent en place.",
     "tokens": "Un nouveau compte reçoit {free, number} jetons gratuits. Ce texte en coûte {cost, number}."
   },
   "account": {
@@ -37,7 +37,10 @@
     "contact": "Contacter l’assistance",
     "terms": "Conditions",
     "privacy": "Confidentialité",
-    "refund": "Remboursements"
+    "refund": "Remboursements",
+    "telegram": "Se connecter avec Telegram",
+    "settings": "Paramètres du compte",
+    "manageSubscription": "Gérer l’abonnement"
   },
   "studio": {
     "voices": "Voix",
@@ -118,7 +121,12 @@
     "transcriptHint": "Facultatif. Avec les mots exacts, la copie est plus proche de l’original.",
     "consent": "C’est ma propre voix, ou la personne m’a autorisé à la cloner",
     "save": "Enregistrer la voix",
-    "saving": "Enregistrement…"
+    "saving": "Enregistrement…",
+    "original": "Original",
+    "denoised": "Bruit réduit",
+    "denoising": "Réduction du bruit…",
+    "denoiseFailed": "Impossible de réduire le bruit. L’original est sélectionné.",
+    "microphoneVolume": "Volume du micro"
   },
   "pricing": {
     "buy": "Acheter",
@@ -145,7 +153,8 @@
     "perMonth": "/ mois",
     "tokensPerMonth": "{tokens, number} jetons par mois",
     "limitNote": "Chaque mois commence avec tous les jetons, ceux qui restent ne sont pas reportés. L’abonnement se renouvelle tout seul et peut être résilié à tout moment.",
-    "promo": "Code promo"
+    "promo": "Code promo",
+    "signInFirst": "Connectez-vous pour acheter des jetons"
   },
   "errors": {
     "unknown": "Une erreur s’est produite. Veuillez réessayer.",
@@ -172,13 +181,20 @@
     "generation_failed": "L’enregistrement n’a pas pu être fait. Réessayez plus tard.",
     "voice_unavailable": "Cette voix a été supprimée.",
     "external_required": "Nos serveurs n’ont pas pu faire l’enregistrement. Autorisez le traitement par un service partenaire et réessayez.",
-    "project_limit_reached": "Vous avez atteint la limite de projets. Supprimez-en un pour en ajouter un autre.",
+    "project_limit_reached": "Aucun projet supplémentaire n'est autorisé dans cette offre. Supprimez-en un d'abord.",
     "text_count_invalid": "Trop de textes à la fois. Sélectionnez-en moins.",
     "email_invalid": "Saisissez une adresse e-mail valide.",
     "email_refused": "Cette adresse e-mail ne peut pas être utilisée pour le paiement. Saisissez-en une autre.",
     "promo_refused": "Ce code promo n’existe pas, a expiré ou ne convient pas à cette offre.",
     "promo_not_allowed": "Les codes promo ne s’appliquent pas à cette offre.",
-    "already_subscribed": "Vous avez déjà un abonnement. Résiliez-le dans le menu du compte pour en choisir un autre."
+    "already_subscribed": "Vous avez déjà un abonnement. Résiliez-le dans le menu du compte pour en choisir un autre.",
+    "default_project": "Le projet par défaut ne peut être ni renommé ni supprimé.",
+    "order_not_paid": "La commande n'a pas encore été payée.",
+    "training_limit_reached": "Il ne reste plus d’entraînements vocaux dans cette offre.",
+    "training_in_progress": "Cette voix est déjà en cours d’entraînement.",
+    "training_unavailable": "L’entraînement vocal est temporairement indisponible.",
+    "training_failed": "La voix n’a pas pu être entraînée. Réessayez plus tard.",
+    "not_enough_speech": "L’enregistrement contient trop peu de parole claire : il en faut au moins 5 minutes."
   },
   "projects": {
     "title": "Projets",
@@ -214,5 +230,24 @@
     "allowMicrophone": "Autorisez le micro dans l’onglet qui vient de s’ouvrir, puis relancez l’enregistrement.",
     "contacts": "Contact",
     "rateUs": "Notez-nous :"
+  },
+  "consent": {
+    "personalData": "J’accepte le traitement de mes données personnelles selon la <link>politique de confidentialité</link>."
+  },
+  "portal": {
+    "keys": "Clés API"
+  },
+  "training": {
+    "open": "Entraîner la voix {name}",
+    "title": "Entraînement de la voix",
+    "experimental": "Expérimental",
+    "hint": "De 5 à 30 minutes de parole de la même personne, sans musique. MP3, WAV, M4A, OGG, FLAC ou WebM jusqu’à 95 Mo.",
+    "start": "Lancer l’entraînement",
+    "sending": "Envoi du fichier…",
+    "active": "La voix est en cours d’entraînement. Cela prend environ 20 minutes, vous pouvez fermer la fenêtre.",
+    "stop": "Arrêter l’entraînement",
+    "completed": "La voix est entraînée. Les nouveaux enregistrements l’utilisent déjà.",
+    "trained": "Entraînée",
+    "fileTooLarge": "Le fichier dépasse 95 Mo."
   }
 }

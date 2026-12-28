@@ -3,7 +3,7 @@ import { useEffect, useEffectEvent } from "react";
 import { Dialog } from "@/components/dialog";
 import { FREE_LIMITS } from "@/shared/config";
 import { useSession } from "./session";
-import { SignInButton } from "./sign-in-button";
+import { SignInButtons } from "./sign-in-buttons";
 
 type Props = { cost: number; onSignedIn: () => void; onClose: () => void };
 
@@ -22,7 +22,7 @@ export function SignInDialog({ cost, onSignedIn, onClose }: Props) {
       <p className="mt-4">{t("lead")}</p>
       <p className="mt-2 mb-6 text-muted">{t("tokens", { free: FREE_LIMITS.signUpTokens, cost })}</p>
       <div className="grid justify-items-center gap-3">
-        <SignInButton />
+        <SignInButtons />
       </div>
     </Dialog>
   );

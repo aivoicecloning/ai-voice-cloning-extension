@@ -16,7 +16,7 @@
   },
   "signIn": {
     "title": "Nästan klart",
-    "lead": "Logga in med Google så skapar vi ditt ljud direkt. Rösten och texten finns kvar.",
+    "lead": "Logga in så skapar vi ditt ljud direkt. Rösten och texten finns kvar.",
     "tokens": "Ett nytt konto får {free, number} gratis tokens. Den här texten kostar {cost, number}."
   },
   "account": {
@@ -37,7 +37,10 @@
     "contact": "Kontakta support",
     "terms": "Villkor",
     "privacy": "Integritet",
-    "refund": "Återbetalning"
+    "refund": "Återbetalning",
+    "telegram": "Logga in med Telegram",
+    "settings": "Kontoinställningar",
+    "manageSubscription": "Hantera abonnemang"
   },
   "studio": {
     "voices": "Röst",
@@ -118,7 +121,12 @@
     "transcriptHint": "Valfritt. Med de exakta orden blir kopian mer lik originalet.",
     "consent": "Det här är min egen röst, eller så har jag personens tillåtelse att klona den",
     "save": "Spara rösten",
-    "saving": "Sparar…"
+    "saving": "Sparar…",
+    "original": "Original",
+    "denoised": "Mindre brus",
+    "denoising": "Minskar brus…",
+    "denoiseFailed": "Det gick inte att minska bruset. Originalet är valt.",
+    "microphoneVolume": "Mikrofonvolym"
   },
   "pricing": {
     "buy": "Köp",
@@ -145,7 +153,8 @@
     "perMonth": "/ månad",
     "tokensPerMonth": "{tokens, number} tokens i månaden",
     "limitNote": "Varje månad börjar med alla tokens, och oanvända följer inte med. Abonnemanget förnyas av sig självt och du kan säga upp det när som helst.",
-    "promo": "Rabattkod"
+    "promo": "Rabattkod",
+    "signInFirst": "Logga in för att köpa tokens"
   },
   "errors": {
     "unknown": "Något gick fel. Försök igen.",
@@ -172,13 +181,20 @@
     "generation_failed": "Inspelningen kunde inte göras. Försök senare.",
     "voice_unavailable": "Den här rösten har raderats.",
     "external_required": "Våra egna servrar kunde inte göra inspelningen. Tillåt behandling hos en partnertjänst och försök igen.",
-    "project_limit_reached": "Du har nått gränsen för antal projekt. Radera ett för att lägga till ett nytt.",
+    "project_limit_reached": "Inga fler projekt tillåts i det här abonnemanget. Ta bort ett först.",
     "text_count_invalid": "För många texter på en gång. Välj färre.",
     "email_invalid": "Ange en giltig e-postadress.",
     "email_refused": "Den här e-postadressen kan inte användas för betalningen. Ange en annan.",
     "promo_refused": "Rabattkoden finns inte, har gått ut eller passar inte den här planen.",
     "promo_not_allowed": "Rabattkoder gäller inte för den här planen.",
-    "already_subscribed": "Du har redan ett abonnemang. Säg upp det i kontomenyn för att välja ett annat."
+    "already_subscribed": "Du har redan ett abonnemang. Säg upp det i kontomenyn för att välja ett annat.",
+    "default_project": "Standardprojektet kan inte döpas om eller raderas.",
+    "order_not_paid": "Beställningen har inte betalats ännu.",
+    "training_limit_reached": "Det finns inga röstträningar kvar i den här planen.",
+    "training_in_progress": "Den här rösten tränas redan.",
+    "training_unavailable": "Röstträning är tillfälligt otillgänglig.",
+    "training_failed": "Rösten kunde inte tränas. Försök igen senare.",
+    "not_enough_speech": "Det finns för lite tydligt tal i inspelningen: minst 5 minuter behövs."
   },
   "projects": {
     "title": "Projekt",
@@ -214,5 +230,24 @@
     "allowMicrophone": "Tillåt mikrofonen i fliken som öppnades och starta inspelningen igen.",
     "contacts": "Kontakt",
     "rateUs": "Betygsätt oss:"
+  },
+  "consent": {
+    "personalData": "Jag godkänner att mina personuppgifter behandlas enligt <link>integritetspolicyn</link>."
+  },
+  "portal": {
+    "keys": "API-nycklar"
+  },
+  "training": {
+    "open": "Träna rösten {name}",
+    "title": "Röstträning",
+    "experimental": "Experimentell",
+    "hint": "5 till 30 minuters tal från samma person, ingen musik. MP3, WAV, M4A, OGG, FLAC eller WebM upp till 95 MB.",
+    "start": "Starta träningen",
+    "sending": "Laddar upp filen…",
+    "active": "Rösten tränas. Det tar ungefär 20 minuter och du kan stänga fönstret.",
+    "stop": "Stoppa träningen",
+    "completed": "Rösten är tränad. Nya inspelningar använder den redan.",
+    "trained": "Tränad",
+    "fileTooLarge": "Filen är större än 95 MB."
   }
 }

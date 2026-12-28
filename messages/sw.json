@@ -16,7 +16,7 @@
   },
   "signIn": {
     "title": "Karibu tumalize",
-    "lead": "Ingia kwa Google nasi tutaanza kutengeneza sauti mara moja. Sauti na maandishi yako yatabaki kama yalivyo.",
+    "lead": "Ingia nasi tutaanza kutengeneza sauti mara moja. Sauti na maandishi yako yatabaki kama yalivyo.",
     "tokens": "Akaunti mpya hupata tokeni {free, number} za bure. Maandishi haya yanahitaji {cost, number}."
   },
   "account": {
@@ -37,7 +37,10 @@
     "contact": "Wasiliana na msaada",
     "terms": "Masharti",
     "privacy": "Faragha",
-    "refund": "Kurudishiwa pesa"
+    "refund": "Kurudishiwa pesa",
+    "telegram": "Ingia kwa Telegram",
+    "settings": "Mipangilio ya akaunti",
+    "manageSubscription": "Dhibiti usajili"
   },
   "studio": {
     "voices": "Sauti",
@@ -118,7 +121,12 @@
     "transcriptHint": "Si lazima. Maneno kamili hufanya nakala ifanane zaidi na sauti halisi.",
     "consent": "Hii ni sauti yangu mwenyewe, au nina ruhusa ya msemaji kuinakili",
     "save": "Hifadhi sauti",
-    "saving": "Inahifadhi…"
+    "saving": "Inahifadhi…",
+    "original": "Asili",
+    "denoised": "Kelele kidogo",
+    "denoising": "Inapunguza kelele…",
+    "denoiseFailed": "Imeshindwa kupunguza kelele. Rekodi asili imechaguliwa.",
+    "microphoneVolume": "Sauti ya maikrofoni"
   },
   "pricing": {
     "buy": "Nunua",
@@ -145,7 +153,8 @@
     "perMonth": "/ mwezi",
     "tokensPerMonth": "Tokeni {tokens, number} kwa mwezi",
     "limitNote": "Kila mwezi huanza na tokeni zote, na ambazo hazikutumika haziendi mwezi ujao. Usajili hujirudia wenyewe na unaweza kuusitisha wakati wowote.",
-    "promo": "Msimbo wa ofa"
+    "promo": "Msimbo wa ofa",
+    "signInFirst": "Ingia ili kununua tokeni"
   },
   "errors": {
     "unknown": "Hitilafu imetokea. Tafadhali jaribu tena.",
@@ -172,13 +181,20 @@
     "generation_failed": "Rekodi haikuweza kutengenezwa. Jaribu tena baadaye.",
     "voice_unavailable": "Sauti hii imefutwa.",
     "external_required": "Seva zetu hazikuweza kutengeneza rekodi. Ruhusu huduma mshirika ifanye kazi na ujaribu tena.",
-    "project_limit_reached": "Umefikia kikomo cha miradi. Futa mmoja ili kuongeza mwingine.",
+    "project_limit_reached": "Miradi zaidi hairuhusiwi katika mpango huu. Futa moja kwanza.",
     "text_count_invalid": "Maandishi ni mengi mno kwa mara moja. Chagua machache.",
     "email_invalid": "Weka anwani sahihi ya barua pepe.",
     "email_refused": "Anwani hii ya barua pepe haiwezi kutumika kwa malipo. Weka nyingine.",
     "promo_refused": "Msimbo huu wa ofa haupo, umeisha muda au haufai kwa mpango huu.",
     "promo_not_allowed": "Misimbo ya ofa haitumiki kwa mpango huu.",
-    "already_subscribed": "Tayari una usajili. Usitishe kwenye menyu ya akaunti ili uchague mwingine."
+    "already_subscribed": "Tayari una usajili. Usitishe kwenye menyu ya akaunti ili uchague mwingine.",
+    "default_project": "Mradi chaguomsingi hauwezi kubadilishwa jina au kufutwa.",
+    "order_not_paid": "Agizo bado halijalipwa.",
+    "training_limit_reached": "Hakuna mafunzo ya sauti yaliyobaki katika mpango huu.",
+    "training_in_progress": "Sauti hii tayari iko kwenye mafunzo.",
+    "training_unavailable": "Mafunzo ya sauti hayapatikani kwa muda.",
+    "training_failed": "Sauti haikuweza kufunzwa. Tafadhali jaribu tena baadaye.",
+    "not_enough_speech": "Usemi ulio wazi kwenye rekodi ni mchache mno: zinahitajika angalau dakika 5."
   },
   "projects": {
     "title": "Miradi",
@@ -214,5 +230,24 @@
     "allowMicrophone": "Ruhusu maikrofoni katika kichupo kilichofunguka, kisha uanze kurekodi tena.",
     "contacts": "Mawasiliano",
     "rateUs": "Tukadirie:"
+  },
+  "consent": {
+    "personalData": "Ninakubali data yangu binafsi ishughulikiwe kulingana na <link>sera ya faragha</link>."
+  },
+  "portal": {
+    "keys": "Funguo za API"
+  },
+  "training": {
+    "open": "Funza sauti {name}",
+    "title": "Mafunzo ya sauti",
+    "experimental": "Ya majaribio",
+    "hint": "Dakika 5 hadi 30 za usemi wa mtu yuleyule, bila muziki. MP3, WAV, M4A, OGG, FLAC au WebM hadi MB 95.",
+    "start": "Anza mafunzo",
+    "sending": "Faili inapakiwa…",
+    "active": "Sauti inafunzwa. Huchukua takriban dakika 20, unaweza kufunga dirisha hili.",
+    "stop": "Simamisha mafunzo",
+    "completed": "Sauti imefunzwa. Rekodi mpya tayari zinaitumia.",
+    "trained": "Imefunzwa",
+    "fileTooLarge": "Faili ni kubwa kuliko MB 95."
   }
 }

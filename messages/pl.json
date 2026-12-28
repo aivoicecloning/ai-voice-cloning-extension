@@ -16,7 +16,7 @@
   },
   "signIn": {
     "title": "Prawie gotowe",
-    "lead": "Zaloguj się przez Google, a od razu wygenerujemy nagranie. Głos i tekst zostaną na miejscu.",
+    "lead": "Zaloguj się, a od razu wygenerujemy nagranie. Głos i tekst zostaną na miejscu.",
     "tokens": "Nowe konto otrzymuje {free, number} darmowych tokenów. Koszt tego tekstu: {cost, number}."
   },
   "account": {
@@ -37,7 +37,10 @@
     "contact": "Napisz do pomocy",
     "terms": "Regulamin",
     "privacy": "Prywatność",
-    "refund": "Zwroty"
+    "refund": "Zwroty",
+    "telegram": "Zaloguj się przez Telegram",
+    "settings": "Ustawienia konta",
+    "manageSubscription": "Zarządzaj subskrypcją"
   },
   "studio": {
     "voices": "Głos",
@@ -118,7 +121,12 @@
     "transcriptHint": "Opcjonalnie. Dokładne słowa sprawiają, że kopia jest bliższa oryginałowi.",
     "consent": "To mój własny głos albo mam zgodę tej osoby na jego sklonowanie",
     "save": "Zapisz głos",
-    "saving": "Zapisywanie…"
+    "saving": "Zapisywanie…",
+    "original": "Oryginał",
+    "denoised": "Mniej szumu",
+    "denoising": "Redukowanie szumu…",
+    "denoiseFailed": "Nie udało się zredukować szumu. Wybrano oryginał.",
+    "microphoneVolume": "Głośność mikrofonu"
   },
   "pricing": {
     "buy": "Kup",
@@ -145,7 +153,8 @@
     "perMonth": "/ mies.",
     "tokensPerMonth": "{tokens, number} tokenów miesięcznie",
     "limitNote": "Każdy miesiąc zaczyna się z pełną liczbą tokenów, niewykorzystane nie przechodzą dalej. Subskrypcja odnawia się sama i możesz ją anulować w każdej chwili.",
-    "promo": "Kod promocyjny"
+    "promo": "Kod promocyjny",
+    "signInFirst": "Zaloguj się, aby kupić tokeny"
   },
   "errors": {
     "unknown": "Coś poszło nie tak. Spróbuj ponownie.",
@@ -172,13 +181,20 @@
     "generation_failed": "Nie udało się wykonać nagrania. Spróbuj później.",
     "voice_unavailable": "Ten głos został usunięty.",
     "external_required": "Nasze serwery nie mogły wykonać nagrania. Zezwól na przetwarzanie przez serwis partnerski i spróbuj ponownie.",
-    "project_limit_reached": "Osiągnięto limit projektów. Usuń jeden, aby dodać kolejny.",
+    "project_limit_reached": "W tym planie nie można dodać więcej projektów. Najpierw usuń jeden.",
     "text_count_invalid": "Zbyt wiele tekstów naraz. Zaznacz mniej.",
     "email_invalid": "Podaj poprawny adres e-mail.",
     "email_refused": "Tego adresu e-mail nie można użyć do płatności. Podaj inny.",
     "promo_refused": "Taki kod nie istnieje, wygasł lub nie pasuje do tego planu.",
     "promo_not_allowed": "Kody promocyjne nie działają w tym planie.",
-    "already_subscribed": "Masz już subskrypcję. Aby wybrać inną, anuluj ją w menu konta."
+    "already_subscribed": "Masz już subskrypcję. Aby wybrać inną, anuluj ją w menu konta.",
+    "default_project": "Projektu domyślnego nie można zmienić nazwy ani usunąć.",
+    "order_not_paid": "Zamówienie nie zostało jeszcze opłacone.",
+    "training_limit_reached": "W tym planie nie pozostały żadne treningi głosu.",
+    "training_in_progress": "Ten głos jest już trenowany.",
+    "training_unavailable": "Trening głosu jest chwilowo niedostępny.",
+    "training_failed": "Nie udało się wytrenować głosu. Spróbuj ponownie później.",
+    "not_enough_speech": "W nagraniu jest za mało wyraźnej mowy: potrzeba co najmniej 5 minut."
   },
   "projects": {
     "title": "Projekty",
@@ -214,5 +230,24 @@
     "allowMicrophone": "Zezwól na mikrofon w karcie, która się otworzyła, i zacznij nagrywać ponownie.",
     "contacts": "Kontakt",
     "rateUs": "Oceń nas:"
+  },
+  "consent": {
+    "personalData": "Zgadzam się na przetwarzanie moich danych osobowych zgodnie z <link>polityką prywatności</link>."
+  },
+  "portal": {
+    "keys": "Klucze API"
+  },
+  "training": {
+    "open": "Wytrenuj głos {name}",
+    "title": "Trening głosu",
+    "experimental": "Eksperymentalne",
+    "hint": "Od 5 do 30 minut mowy tej samej osoby, bez muzyki. MP3, WAV, M4A, OGG, FLAC lub WebM do 95 MB.",
+    "start": "Rozpocznij trening",
+    "sending": "Przesyłanie pliku…",
+    "active": "Trwa trening głosu. Zajmie to około 20 minut, możesz zamknąć okno.",
+    "stop": "Zatrzymaj trening",
+    "completed": "Głos jest wytrenowany. Nowe nagrania już z niego korzystają.",
+    "trained": "Wytrenowany",
+    "fileTooLarge": "Plik jest większy niż 95 MB."
   }
 }

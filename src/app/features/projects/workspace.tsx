@@ -3,7 +3,7 @@ import { useTranslations } from "use-intl";
 import { useConfirm } from "@/components/confirm";
 import { card } from "@/components/styles";
 import { useSession } from "@/features/session/session";
-import { SignInButton } from "@/features/session/sign-in-button";
+import { SignInButtons } from "@/features/session/sign-in-buttons";
 import { Studio, type Slots } from "@/features/studio/studio";
 import { api, type Project, type Recording, type SavedText, type VoiceOrder } from "@/lib/api";
 import { useSavedDraft } from "@/lib/use-draft";
@@ -232,7 +232,7 @@ export function Workspace({ projects, start, slots, onProjectsChange }: Props) {
       {!project && !isSignedIn && (
         <div className={`${card} flex flex-wrap items-center justify-between gap-4 p-4`}>
           <p className="min-w-0 flex-1 basis-56 text-[15px]">{t("signIn")}</p>
-          <SignInButton />
+          <SignInButtons />
         </div>
       )}
       <Studio

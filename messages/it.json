@@ -16,7 +16,7 @@
   },
   "signIn": {
     "title": "Ci siamo quasi",
-    "lead": "Accedi con Google e genereremo subito il tuo audio. La voce e il testo restano al loro posto.",
+    "lead": "Accedi e genereremo subito il tuo audio. La voce e il testo restano al loro posto.",
     "tokens": "Un nuovo account riceve {free, number} token gratuiti. Questo testo ne costa {cost, number}."
   },
   "account": {
@@ -37,7 +37,10 @@
     "contact": "Contatta l’assistenza",
     "terms": "Condizioni",
     "privacy": "Privacy",
-    "refund": "Rimborsi"
+    "refund": "Rimborsi",
+    "telegram": "Accedi con Telegram",
+    "settings": "Impostazioni account",
+    "manageSubscription": "Gestisci abbonamento"
   },
   "studio": {
     "voices": "Voce",
@@ -118,7 +121,12 @@
     "transcriptHint": "Facoltativo. Con le parole esatte la copia è più vicina all’originale.",
     "consent": "È la mia voce, oppure ho il permesso della persona per clonarla",
     "save": "Salva la voce",
-    "saving": "Salvataggio…"
+    "saving": "Salvataggio…",
+    "original": "Originale",
+    "denoised": "Rumore ridotto",
+    "denoising": "Riduzione del rumore…",
+    "denoiseFailed": "Impossibile ridurre il rumore. È selezionato l’originale.",
+    "microphoneVolume": "Volume del microfono"
   },
   "pricing": {
     "buy": "Acquista",
@@ -145,7 +153,8 @@
     "perMonth": "/ mese",
     "tokensPerMonth": "{tokens, number} token al mese",
     "limitNote": "Ogni mese inizia con tutti i token, quelli non usati non si accumulano. L’abbonamento si rinnova da solo e puoi disdirlo in qualsiasi momento.",
-    "promo": "Codice promozionale"
+    "promo": "Codice promozionale",
+    "signInFirst": "Accedi per acquistare token"
   },
   "errors": {
     "unknown": "Qualcosa è andato storto. Riprova.",
@@ -172,13 +181,20 @@
     "generation_failed": "Impossibile creare la registrazione. Riprova più tardi.",
     "voice_unavailable": "Questa voce è stata eliminata.",
     "external_required": "I nostri server non sono riusciti a creare la registrazione. Consenti l’elaborazione da parte di un servizio partner e riprova.",
-    "project_limit_reached": "Hai raggiunto il limite di progetti. Eliminane uno per aggiungerne un altro.",
+    "project_limit_reached": "Non sono consentiti altri progetti in questo piano. Eliminane uno prima.",
     "text_count_invalid": "Troppi testi in una volta. Selezionane di meno.",
     "email_invalid": "Inserisci un indirizzo email valido.",
     "email_refused": "Questo indirizzo email non può essere usato per il pagamento. Inseriscine un altro.",
     "promo_refused": "Questo codice non esiste, è scaduto o non vale per questo piano.",
     "promo_not_allowed": "I codici promozionali non valgono per questo piano.",
-    "already_subscribed": "Hai già un abbonamento. Disdicilo nel menu dell’account per sceglierne un altro."
+    "already_subscribed": "Hai già un abbonamento. Disdicilo nel menu dell’account per sceglierne un altro.",
+    "default_project": "Il progetto predefinito non può essere rinominato o eliminato.",
+    "order_not_paid": "L'ordine non è stato ancora pagato.",
+    "training_limit_reached": "Non rimangono addestramenti vocali in questo piano.",
+    "training_in_progress": "Questa voce è già in fase di addestramento.",
+    "training_unavailable": "L’addestramento vocale è temporaneamente non disponibile.",
+    "training_failed": "Non è stato possibile addestrare la voce. Riprova più tardi.",
+    "not_enough_speech": "Nella registrazione c’è troppo poco parlato chiaro: servono almeno 5 minuti."
   },
   "projects": {
     "title": "Progetti",
@@ -214,5 +230,24 @@
     "allowMicrophone": "Consenti il microfono nella scheda che si è aperta, poi avvia di nuovo la registrazione.",
     "contacts": "Contatti",
     "rateUs": "Valutaci:"
+  },
+  "consent": {
+    "personalData": "Acconsento al trattamento dei miei dati personali secondo l’<link>informativa sulla privacy</link>."
+  },
+  "portal": {
+    "keys": "Chiavi API"
+  },
+  "training": {
+    "open": "Addestra la voce {name}",
+    "title": "Addestramento della voce",
+    "experimental": "Sperimentale",
+    "hint": "Da 5 a 30 minuti di parlato della stessa persona, senza musica. MP3, WAV, M4A, OGG, FLAC o WebM fino a 95 MB.",
+    "start": "Avvia l’addestramento",
+    "sending": "Caricamento del file…",
+    "active": "La voce è in addestramento. Ci vogliono circa 20 minuti, puoi chiudere la finestra.",
+    "stop": "Interrompi l’addestramento",
+    "completed": "La voce è addestrata. Le nuove registrazioni la usano già.",
+    "trained": "Addestrata",
+    "fileTooLarge": "Il file supera i 95 MB."
   }
 }

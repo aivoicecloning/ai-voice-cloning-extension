@@ -16,7 +16,7 @@
   },
   "signIn": {
     "title": "Malapit na",
-    "lead": "Mag-sign in gamit ang Google at gagawin na namin agad ang audio. Mananatili ang boses at teksto mo.",
+    "lead": "Mag-sign in at gagawin na namin agad ang audio. Mananatili ang boses at teksto mo.",
     "tokens": "May {free, number} libreng token ang bagong account. Kailangan ng tekstong ito ang {cost, number}."
   },
   "account": {
@@ -37,7 +37,10 @@
     "contact": "Makipag-ugnayan sa support",
     "terms": "Mga tuntunin",
     "privacy": "Privacy",
-    "refund": "Mga refund"
+    "refund": "Mga refund",
+    "telegram": "Mag-sign in gamit ang Telegram",
+    "settings": "Mga setting ng account",
+    "manageSubscription": "Pamahalaan ang subscription"
   },
   "studio": {
     "voices": "Boses",
@@ -118,7 +121,12 @@
     "transcriptHint": "Opsyonal. Mas nagiging kahawig ng orihinal ang kopya kapag eksakto ang mga salita.",
     "consent": "Boses ko ito, o may pahintulot ako ng nagsasalita na i-clone ito",
     "save": "I-save ang boses",
-    "saving": "Sine-save…"
+    "saving": "Sine-save…",
+    "original": "Orihinal",
+    "denoised": "Bawas ingay",
+    "denoising": "Binabawasan ang ingay…",
+    "denoiseFailed": "Hindi mabawasan ang ingay. Napili ang orihinal.",
+    "microphoneVolume": "Lakas ng mikropono"
   },
   "pricing": {
     "buy": "Bumili",
@@ -145,7 +153,8 @@
     "perMonth": "/ buwan",
     "tokensPerMonth": "{tokens, number} token kada buwan",
     "limitNote": "Nagsisimula ang bawat buwan sa buong bilang ng token, at hindi naililipat ang hindi nagamit. Kusang nagre-renew ang subscription at puwede mo itong kanselahin anumang oras.",
-    "promo": "Promo code"
+    "promo": "Promo code",
+    "signInFirst": "Mag-sign in para bumili ng token"
   },
   "errors": {
     "unknown": "May nangyaring mali. Pakisubukan ulit.",
@@ -172,13 +181,20 @@
     "generation_failed": "Hindi nagawa ang recording. Subukan ulit mamaya.",
     "voice_unavailable": "Nabura na ang boses na ito.",
     "external_required": "Hindi nagawa ng mga server namin ang recording. Payagan ang pagproseso ng partner na serbisyo at subukan ulit.",
-    "project_limit_reached": "Naabot na ang limitasyon ng mga proyekto. Magbura ng isa para makapagdagdag.",
+    "project_limit_reached": "Walang karagdagang proyekto na pinapayagan sa planong ito. Burahin muna ang isa.",
     "text_count_invalid": "Masyadong maraming teksto nang sabay-sabay. Bawasan ang napili.",
     "email_invalid": "Maglagay ng tamang email address.",
     "email_refused": "Hindi magagamit ang email address na ito sa pagbabayad. Maglagay ng iba.",
     "promo_refused": "Walang ganitong promo code, nag-expire na ito, o hindi ito para sa planong ito.",
     "promo_not_allowed": "Hindi gumagana ang mga promo code sa planong ito.",
-    "already_subscribed": "May subscription ka na. Kanselahin ito sa menu ng account para pumili ng iba."
+    "already_subscribed": "May subscription ka na. Kanselahin ito sa menu ng account para pumili ng iba.",
+    "default_project": "Hindi maaaring palitan ng pangalan o burahin ang default na proyekto.",
+    "order_not_paid": "Hindi pa nabayaran ang order.",
+    "training_limit_reached": "Walang natitirang voice training sa planong ito.",
+    "training_in_progress": "Ang boses na ito ay kasalukuyang nire-train na.",
+    "training_unavailable": "Pansamantalang hindi available ang voice training.",
+    "training_failed": "Hindi nasanay ang boses. Pakisubukang muli mamaya.",
+    "not_enough_speech": "Masyadong kaunti ang malinaw na pagsasalita sa recording: kailangan ng hindi bababa sa 5 minuto."
   },
   "projects": {
     "title": "Mga proyekto",
@@ -214,5 +230,24 @@
     "allowMicrophone": "Payagan ang mikropono sa nabuksang tab, saka simulan ulit ang pag-record.",
     "contacts": "Makipag-ugnayan",
     "rateUs": "I-rate kami:"
+  },
+  "consent": {
+    "personalData": "Pumapayag ako sa pagproseso ng personal kong data ayon sa <link>patakaran sa privacy</link>."
+  },
+  "portal": {
+    "keys": "Mga API key"
+  },
+  "training": {
+    "open": "Sanayin ang boses na {name}",
+    "title": "Pagsasanay ng boses",
+    "experimental": "Eksperimental",
+    "hint": "5 hanggang 30 minutong pagsasalita ng parehong tao, walang musika. MP3, WAV, M4A, OGG, FLAC, o WebM na hanggang 95 MB.",
+    "start": "Simulan ang pagsasanay",
+    "sending": "Ina-upload ang file…",
+    "active": "Sinasanay ang boses. Mga 20 minuto ito, puwede mong isara ang window.",
+    "stop": "Ihinto ang pagsasanay",
+    "completed": "Nasanay na ang boses. Ginagamit na ito ng mga bagong recording.",
+    "trained": "Nasanay na",
+    "fileTooLarge": "Mas malaki sa 95 MB ang file."
   }
 }

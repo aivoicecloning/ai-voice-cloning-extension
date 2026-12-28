@@ -9,9 +9,11 @@ import type {
   Session,
   TokenPackage,
   Voice,
+  VoiceTraining,
   VoiceOrder,
 } from "@/shared/api-types";
 import { toBase64 } from "@/shared/base64";
+import { send } from "@/shared/http";
 import { withFullNames } from "@/shared/projects";
 import type { ApiCall } from "@/shared/protocol";
 import { ask } from "./worker";
@@ -50,6 +52,18 @@ export const api = {
       base64: await toBase64(recording),
     }),
   deleteVoice: (id: string) => request<null>("DELETE", `voices/${id}`),
+  getTraining: (voiceId: string) => request<VoiceTraining>("GET", `voices/${voiceId}/training`),
+  /**
+   * Only with the consent of the speaker. The file is too large for a message to the worker, and Chrome stops a worker
+   * whose request takes longer than half a minute, so this is the only thing sent from the page itself.
+   */
+  trainVoice: (voiceId: string, recording: File, consentConfirmed: boolean) => {
+    const form = new FormData();
+    form.set("recording", recording);
+    form.set("consentConfirmed", String(consentConfirmed));
+    return send({ method: "POST", path: `voices/${voiceId}/training`, body: form });
+  },
+  stopTraining: (voiceId: string) => request<null>("DELETE", `voices/${voiceId}/training`),
   samplePath: (id: string) => `voices/${id}/sample`,
 
   getProjects: async () => withFullNames(await request<Project[]>("GET", "projects")),

@@ -19,6 +19,8 @@ import { RecordingList } from "./recording-list";
 import { RecordingSearch } from "./recording-search";
 import { isOutOfTokens, StudioError } from "./studio-error";
 import { TextPanel } from "./text-panel";
+import { TrainVoiceDialog } from "./train-voice-dialog";
+import { canOpenTraining } from "./training-access";
 import { TokenBadge } from "./token-badge";
 import { isActive, useRecordings } from "./use-recordings";
 import { VoicePicker } from "./voice-picker";
@@ -86,6 +88,7 @@ export function Studio({ draft, onChange, project, onOrdered, slots }: Props) {
   );
 
   const [newVoice, setNewVoice] = useState<{ sample: File | undefined }>();
+  const [voiceToTrain, setVoiceToTrain] = useState<Voice>();
   const [isSending, setIsSending] = useState(false);
   const [order, setOrder] = useState<Order>();
   const [requestToSignInFor, setRequestToSignInFor] = useState<Request>();
@@ -254,6 +257,8 @@ export function Studio({ draft, onChange, project, onOrdered, slots }: Props) {
             onSelect={chooseVoice}
             onAdd={(sample) => setNewVoice({ sample })}
             onDelete={deleteVoice}
+            canTrain={(voice) => canOpenTraining(session, voice)}
+            onTrain={setVoiceToTrain}
             onRetry={reloadVoices}
           />
           <TextPanel
@@ -336,6 +341,16 @@ export function Studio({ draft, onChange, project, onOrdered, slots }: Props) {
           languages={languages.data ?? []}
           onCreated={addVoice}
           onClose={() => setNewVoice(undefined)}
+        />
+      )}
+      {voiceToTrain && canOpenTraining(session, voiceToTrain) && (
+        <TrainVoiceDialog
+          voice={voiceToTrain}
+          onChange={() => {
+            void reloadVoices();
+            refreshQuietly();
+          }}
+          onClose={() => setVoiceToTrain(undefined)}
         />
       )}
     </>

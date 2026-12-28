@@ -16,7 +16,7 @@
   },
   "signIn": {
     "title": "Quase pronto",
-    "lead": "Entre com o Google e geraremos o seu áudio na hora. Sua voz e seu texto continuam no lugar.",
+    "lead": "Entre na sua conta e geraremos o seu áudio na hora. Sua voz e seu texto continuam no lugar.",
     "tokens": "Uma conta nova recebe {free, number} tokens grátis. Este texto custa {cost, number}."
   },
   "account": {
@@ -37,7 +37,10 @@
     "contact": "Falar com o suporte",
     "terms": "Termos",
     "privacy": "Privacidade",
-    "refund": "Reembolsos"
+    "refund": "Reembolsos",
+    "telegram": "Entrar com o Telegram",
+    "settings": "Configurações da conta",
+    "manageSubscription": "Gerenciar assinatura"
   },
   "studio": {
     "voices": "Voz",
@@ -118,7 +121,12 @@
     "transcriptHint": "Opcional. Com as palavras exatas, a cópia fica mais próxima do original.",
     "consent": "Esta é a minha própria voz ou tenho permissão da pessoa para cloná-la",
     "save": "Salvar a voz",
-    "saving": "Salvando…"
+    "saving": "Salvando…",
+    "original": "Original",
+    "denoised": "Menos ruído",
+    "denoising": "Reduzindo o ruído…",
+    "denoiseFailed": "Não foi possível reduzir o ruído. O original foi selecionado.",
+    "microphoneVolume": "Volume do microfone"
   },
   "pricing": {
     "buy": "Comprar",
@@ -145,7 +153,8 @@
     "perMonth": "/ mês",
     "tokensPerMonth": "{tokens, number} tokens por mês",
     "limitNote": "Cada mês começa com todos os tokens, e os não usados não se acumulam. A assinatura se renova sozinha e você pode cancelá-la quando quiser.",
-    "promo": "Código promocional"
+    "promo": "Código promocional",
+    "signInFirst": "Entre para comprar tokens"
   },
   "errors": {
     "unknown": "Algo deu errado. Tente novamente.",
@@ -172,13 +181,20 @@
     "generation_failed": "Não foi possível fazer a gravação. Tente mais tarde.",
     "voice_unavailable": "Esta voz foi excluída.",
     "external_required": "Nossos servidores não conseguiram fazer a gravação. Permita o processamento por um serviço parceiro e tente novamente.",
-    "project_limit_reached": "Você atingiu o limite de projetos. Exclua um para adicionar outro.",
+    "project_limit_reached": "Não são permitidos mais projetos neste plano. Exclua um primeiro.",
     "text_count_invalid": "São textos demais de uma vez. Selecione menos.",
     "email_invalid": "Digite um endereço de e-mail válido.",
     "email_refused": "Este endereço de e-mail não pode ser usado para o pagamento. Digite outro.",
     "promo_refused": "Este código não existe, expirou ou não serve para este plano.",
     "promo_not_allowed": "Códigos promocionais não valem para este plano.",
-    "already_subscribed": "Você já tem uma assinatura. Cancele-a no menu da conta para escolher outra."
+    "already_subscribed": "Você já tem uma assinatura. Cancele-a no menu da conta para escolher outra.",
+    "default_project": "O projeto padrão não pode ser renomeado ou excluído.",
+    "order_not_paid": "O pedido ainda não foi pago.",
+    "training_limit_reached": "Não restam treinamentos de voz neste plano.",
+    "training_in_progress": "Esta voz já está sendo treinada.",
+    "training_unavailable": "O treinamento de voz está temporariamente indisponível.",
+    "training_failed": "Não foi possível treinar a voz. Tente novamente mais tarde.",
+    "not_enough_speech": "Há pouca fala clara na gravação: são necessários pelo menos 5 minutos."
   },
   "projects": {
     "title": "Projetos",
@@ -214,5 +230,24 @@
     "allowMicrophone": "Permita o microfone na guia que foi aberta e comece a gravar de novo.",
     "contacts": "Contato",
     "rateUs": "Avalie-nos:"
+  },
+  "consent": {
+    "personalData": "Concordo com o tratamento dos meus dados pessoais conforme a <link>política de privacidade</link>."
+  },
+  "portal": {
+    "keys": "Chaves de API"
+  },
+  "training": {
+    "open": "Treinar a voz {name}",
+    "title": "Treinamento de voz",
+    "experimental": "Experimental",
+    "hint": "De 5 a 30 minutos de fala da mesma pessoa, sem música. MP3, WAV, M4A, OGG, FLAC ou WebM de até 95 MB.",
+    "start": "Iniciar treinamento",
+    "sending": "Enviando o arquivo…",
+    "active": "A voz está sendo treinada. Leva cerca de 20 minutos, você pode fechar a janela.",
+    "stop": "Parar treinamento",
+    "completed": "A voz foi treinada. As novas gravações já a utilizam.",
+    "trained": "Treinada",
+    "fileTooLarge": "O arquivo tem mais de 95 MB."
   }
 }

@@ -16,7 +16,7 @@
   },
   "signIn": {
     "title": "Næsten klar",
-    "lead": "Log ind med Google, så laver vi din lyd med det samme. Stemmen og teksten bliver, hvor de er.",
+    "lead": "Log ind, så laver vi din lyd med det samme. Stemmen og teksten bliver, hvor de er.",
     "tokens": "En ny konto får {free, number} gratis tokens. Denne tekst koster {cost, number}."
   },
   "account": {
@@ -37,7 +37,10 @@
     "contact": "Kontakt support",
     "terms": "Vilkår",
     "privacy": "Privatliv",
-    "refund": "Refusion"
+    "refund": "Refusion",
+    "telegram": "Log ind med Telegram",
+    "settings": "Kontoindstillinger",
+    "manageSubscription": "Administrer abonnement"
   },
   "studio": {
     "voices": "Stemme",
@@ -118,7 +121,12 @@
     "transcriptHint": "Valgfrit. Med de præcise ord kommer kopien tættere på originalen.",
     "consent": "Det er min egen stemme, eller jeg har personens tilladelse til at klone den",
     "save": "Gem stemmen",
-    "saving": "Gemmer…"
+    "saving": "Gemmer…",
+    "original": "Original",
+    "denoised": "Mindre støj",
+    "denoising": "Reducerer støj…",
+    "denoiseFailed": "Støjen kunne ikke reduceres. Originalen er valgt.",
+    "microphoneVolume": "Mikrofonens lydstyrke"
   },
   "pricing": {
     "buy": "Køb",
@@ -145,7 +153,8 @@
     "perMonth": "/ måned",
     "tokensPerMonth": "{tokens, number} tokens om måneden",
     "limitNote": "Hver måned starter med det fulde antal tokens, og ubrugte overføres ikke. Abonnementet fornyes automatisk, og du kan opsige det når som helst.",
-    "promo": "Rabatkode"
+    "promo": "Rabatkode",
+    "signInFirst": "Log ind for at købe tokens"
   },
   "errors": {
     "unknown": "Noget gik galt. Prøv igen.",
@@ -172,13 +181,20 @@
     "generation_failed": "Optagelsen kunne ikke laves. Prøv senere.",
     "voice_unavailable": "Denne stemme er slettet.",
     "external_required": "Vores egne servere kunne ikke lave optagelsen. Tillad behandling hos en partnertjeneste, og prøv igen.",
-    "project_limit_reached": "Du har nået grænsen for antal projekter. Slet et for at tilføje et nyt.",
+    "project_limit_reached": "Der kan ikke tilføjes flere projekter i dette abonnement. Slet et først.",
     "text_count_invalid": "Der er for mange tekster på én gang. Vælg færre.",
     "email_invalid": "Indtast en gyldig e-mailadresse.",
     "email_refused": "Denne e-mailadresse kan ikke bruges til betalingen. Indtast en anden.",
     "promo_refused": "Rabatkoden findes ikke, er udløbet eller passer ikke til denne plan.",
     "promo_not_allowed": "Rabatkoder gælder ikke for denne plan.",
-    "already_subscribed": "Du har allerede et abonnement. Opsig det i kontomenuen for at vælge et andet."
+    "already_subscribed": "Du har allerede et abonnement. Opsig det i kontomenuen for at vælge et andet.",
+    "default_project": "Standardprojektet kan ikke omdøbes eller slettes.",
+    "order_not_paid": "Ordren er ikke betalt endnu.",
+    "training_limit_reached": "Der er ikke flere stemmetræninger tilbage i denne plan.",
+    "training_in_progress": "Denne stemme trænes allerede.",
+    "training_unavailable": "Stemmetræning er midlertidigt utilgængelig.",
+    "training_failed": "Stemmen kunne ikke trænes. Prøv igen senere.",
+    "not_enough_speech": "Der er for lidt tydelig tale i optagelsen: der skal være mindst 5 minutter."
   },
   "projects": {
     "title": "Projekter",
@@ -214,5 +230,24 @@
     "allowMicrophone": "Tillad mikrofonen i den fane, der er åbnet, og start optagelsen igen.",
     "contacts": "Kontakt",
     "rateUs": "Bedøm os:"
+  },
+  "consent": {
+    "personalData": "Jeg accepterer, at mine personoplysninger behandles efter <link>privatlivspolitikken</link>."
+  },
+  "portal": {
+    "keys": "API-nøgler"
+  },
+  "training": {
+    "open": "Træn stemmen {name}",
+    "title": "Stemmetræning",
+    "experimental": "Eksperimentel",
+    "hint": "5 til 30 minutters tale fra samme person, ingen musik. MP3, WAV, M4A, OGG, FLAC eller WebM op til 95 MB.",
+    "start": "Start træningen",
+    "sending": "Uploader filen…",
+    "active": "Stemmen bliver trænet. Det tager cirka 20 minutter, og du kan lukke vinduet.",
+    "stop": "Stop træningen",
+    "completed": "Stemmen er trænet. Nye optagelser bruger den allerede.",
+    "trained": "Trænet",
+    "fileTooLarge": "Filen er større end 95 MB."
   }
 }

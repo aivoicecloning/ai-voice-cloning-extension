@@ -16,7 +16,7 @@
   },
   "signIn": {
     "title": "Melkein valmista",
-    "lead": "Kirjaudu Googlella, niin luomme puheen heti. Äänesi ja tekstisi pysyvät tallessa.",
+    "lead": "Kirjaudu sisään, niin luomme puheen heti. Äänesi ja tekstisi pysyvät tallessa.",
     "tokens": "Uusi tili saa {free, number} ilmaista tokenia. Tämän tekstin hinta on {cost, number}."
   },
   "account": {
@@ -37,7 +37,10 @@
     "contact": "Ota yhteyttä tukeen",
     "terms": "Ehdot",
     "privacy": "Tietosuoja",
-    "refund": "Palautukset"
+    "refund": "Palautukset",
+    "telegram": "Kirjaudu Telegramilla",
+    "settings": "Tilin asetukset",
+    "manageSubscription": "Hallitse tilausta"
   },
   "studio": {
     "voices": "Ääni",
@@ -118,7 +121,12 @@
     "transcriptHint": "Valinnainen. Tarkat sanat tekevät kopiosta lähemmän alkuperäistä.",
     "consent": "Tämä on oma ääneni, tai minulla on puhujan lupa kloonata se",
     "save": "Tallenna ääni",
-    "saving": "Tallennetaan…"
+    "saving": "Tallennetaan…",
+    "original": "Alkuperäinen",
+    "denoised": "Vähemmän kohinaa",
+    "denoising": "Vähennetään kohinaa…",
+    "denoiseFailed": "Kohinan vähentäminen epäonnistui. Alkuperäinen on valittu.",
+    "microphoneVolume": "Mikrofonin voimakkuus"
   },
   "pricing": {
     "buy": "Osta",
@@ -145,7 +153,8 @@
     "perMonth": "/ kk",
     "tokensPerMonth": "{tokens, number} tokenia kuukaudessa",
     "limitNote": "Joka kuukausi alkaa täydellä tokenmäärällä, eivätkä käyttämättömät siirry. Tilaus uusiutuu itsestään, ja voit perua sen milloin tahansa.",
-    "promo": "Alennuskoodi"
+    "promo": "Alennuskoodi",
+    "signInFirst": "Kirjaudu sisään ostaaksesi tokeneita"
   },
   "errors": {
     "unknown": "Jokin meni vikaan. Yritä uudelleen.",
@@ -172,13 +181,20 @@
     "generation_failed": "Tallennetta ei voitu tehdä. Yritä myöhemmin.",
     "voice_unavailable": "Tämä ääni on poistettu.",
     "external_required": "Omat palvelimemme eivät pystyneet tekemään tallennetta. Salli käsittely kumppanipalvelussa ja yritä uudelleen.",
-    "project_limit_reached": "Projektien enimmäismäärä on täynnä. Poista yksi, jotta voit lisätä uuden.",
+    "project_limit_reached": "Tähän tilaukseen ei voi lisätä enempää projekteja. Poista ensin yksi.",
     "text_count_invalid": "Liian monta tekstiä kerralla. Valitse vähemmän.",
     "email_invalid": "Anna oikea sähköpostiosoite.",
     "email_refused": "Tätä sähköpostiosoitetta ei voi käyttää maksuun. Anna toinen osoite.",
     "promo_refused": "Alennuskoodia ei ole, se on vanhentunut tai se ei sovi tähän tilaukseen.",
     "promo_not_allowed": "Alennuskoodit eivät käy tähän vaihtoehtoon.",
-    "already_subscribed": "Sinulla on jo tilaus. Peru se tilivalikossa, jos haluat valita toisen."
+    "already_subscribed": "Sinulla on jo tilaus. Peru se tilivalikossa, jos haluat valita toisen.",
+    "default_project": "Oletusprojektia ei voi nimetä uudelleen tai poistaa.",
+    "order_not_paid": "Tilausta ei ole vielä maksettu.",
+    "training_limit_reached": "Tässä paketissa ei ole äänen koulutuksia jäljellä.",
+    "training_in_progress": "Tätä ääntä koulutetaan jo.",
+    "training_unavailable": "Äänen koulutus ei ole väliaikaisesti käytettävissä.",
+    "training_failed": "Ääntä ei voitu kouluttaa. Yritä myöhemmin uudelleen.",
+    "not_enough_speech": "Äänitteessä on liian vähän selkeää puhetta: sitä tarvitaan vähintään 5 minuuttia."
   },
   "projects": {
     "title": "Projektit",
@@ -214,5 +230,24 @@
     "allowMicrophone": "Salli mikrofoni avautuneessa välilehdessä ja aloita äänitys uudelleen.",
     "contacts": "Yhteystiedot",
     "rateUs": "Arvioi meidät:"
+  },
+  "consent": {
+    "personalData": "Hyväksyn henkilötietojeni käsittelyn <link>tietosuojakäytännön</link> mukaisesti."
+  },
+  "portal": {
+    "keys": "API-avaimet"
+  },
+  "training": {
+    "open": "Kouluta ääni {name}",
+    "title": "Äänen koulutus",
+    "experimental": "Kokeellinen",
+    "hint": "5–30 minuuttia saman henkilön puhetta, ei musiikkia. MP3, WAV, M4A, OGG, FLAC tai WebM, enintään 95 Mt.",
+    "start": "Aloita koulutus",
+    "sending": "Lähetetään tiedostoa…",
+    "active": "Ääntä koulutetaan. Se kestää noin 20 minuuttia, ja voit sulkea ikkunan.",
+    "stop": "Pysäytä koulutus",
+    "completed": "Ääni on koulutettu. Uudet äänitteet käyttävät sitä jo.",
+    "trained": "Koulutettu",
+    "fileTooLarge": "Tiedosto on suurempi kuin 95 Mt."
   }
 }

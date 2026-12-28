@@ -18,14 +18,17 @@ type Props = {
   /** With a sample that is already chosen, or without one to record it. */
   onAdd: (sample?: File) => void;
   onDelete: (voice: Voice) => void;
+  canTrain: (voice: Voice) => boolean;
+  onTrain: (voice: Voice) => void;
   onRetry: () => void;
 };
 
 const SKELETON_TILES = 7;
 const tile = "relative h-28 rounded-xl border p-3 text-start transition-colors";
 
-export function VoicePicker({ voices, hasFailed, selectedId, onSelect, onAdd, onDelete, onRetry }: Props) {
+export function VoicePicker({ voices, hasFailed, selectedId, onSelect, onAdd, onDelete, canTrain, onTrain, onRetry }: Props) {
   const t = useTranslations("studio");
+  const tTraining = useTranslations("training");
   const locale = useLocale();
   const { nameOf, sort } = useLanguageNames();
   const [language, setLanguage] = useState("");
@@ -107,7 +110,7 @@ export function VoicePicker({ voices, hasFailed, selectedId, onSelect, onAdd, on
               <span className="truncate font-medium">{voice.name}</span>
               <span className="truncate text-sm text-muted">
                 {nameOf(voice.language)}
-                {!voice.isPreset && ` · ${t("yourVoice")}`}
+                {!voice.isPreset && ` · ${voice.isTrained ? tTraining("trained") : t("yourVoice")}`}
               </span>
             </label>
             <div className="flex items-center gap-2">
@@ -119,7 +122,23 @@ export function VoicePicker({ voices, hasFailed, selectedId, onSelect, onAdd, on
               >
                 <Icon name={playingId === voice.id ? "pause" : "play"} className="size-4" />
               </button>
-              <Voiceprint seed={voice.id} className="pointer-events-none h-6 min-w-0 flex-1 text-accent" />
+              {canTrain(voice) ? (
+                // Two buttons leave no room for the picture.
+                <span className="flex-1" />
+              ) : (
+                <Voiceprint seed={voice.id} className="pointer-events-none h-6 min-w-0 flex-1 text-accent" />
+              )}
+              {canTrain(voice) && (
+                <button
+                  type="button"
+                  onClick={() => onTrain(voice)}
+                  aria-label={tTraining("open", { name: voice.name })}
+                  title={tTraining("title")}
+                  className={`${iconButton} relative -me-2 size-8`}
+                >
+                  <Icon name="train" className="size-4" />
+                </button>
+              )}
               {!voice.isPreset && (
                 <button
                   type="button"

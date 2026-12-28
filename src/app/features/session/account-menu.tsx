@@ -3,7 +3,7 @@ import { useLocale, useTranslations } from "use-intl";
 import { useConfirm } from "@/components/confirm";
 import { Dropdown } from "@/components/dropdown";
 import { Icon } from "@/components/icons";
-import { field } from "@/components/styles";
+import { field, secondaryButton } from "@/components/styles";
 import { useErrorText } from "@/lib/use-error-text";
 import { FREE_LIMITS, SITE_URL } from "@/shared/config";
 import { view } from "@/lib/view";
@@ -12,7 +12,7 @@ import { LanguageSelect } from "../language-select";
 import { usePaywall } from "../pricing/paywall-provider";
 import { ExternalConsent } from "./external-consent";
 import { useSession } from "./session";
-import { SignInButton } from "./sign-in-button";
+import { SignInButtons } from "./sign-in-buttons";
 import { Subscription } from "./subscription";
 
 const item = "rounded-lg px-2 py-2 text-start transition-colors hover:bg-accent-soft";
@@ -27,11 +27,14 @@ export function AccountMenu({ onLocale }: { onLocale: (locale: Locale) => void }
   const t = useTranslations("account");
   const locale = useLocale() as Locale;
   const tNav = useTranslations("nav");
+  const tPortal = useTranslations("portal");
   const openPaywall = usePaywall();
   const errorText = useErrorText();
   const { session, isSignedIn, signOut, deleteAccount } = useSession();
   const [confirm, confirmDialog] = useConfirm();
   const [error, setError] = useState<unknown>();
+
+  const onSite = (path: string) => ({ href: SITE_URL + sitePath(locale, path), target: "_blank", rel: "noreferrer" });
 
   return (
     <>
@@ -46,10 +49,17 @@ export function AccountMenu({ onLocale }: { onLocale: (locale: Locale) => void }
           ) : (
             <>
               <p className="text-[15px]">{t("guest", { tokens: FREE_LIMITS.signUpTokens })}</p>
-              <SignInButton />
+              <SignInButtons />
             </>
           )}
-          {session?.subscription && <Subscription {...session.subscription} confirm={confirm} />}
+          {session?.subscription && (
+            <>
+              <Subscription {...session.subscription} confirm={confirm} />
+              <a {...onSite("/account/subscriptions")} className={secondaryButton}>
+                {t("manageSubscription")}
+              </a>
+            </>
+          )}
           {/* The tab has it in the header. */}
           {view === "panel" && (
             <div className="grid gap-1 text-sm text-muted">
@@ -63,6 +73,19 @@ export function AccountMenu({ onLocale }: { onLocale: (locale: Locale) => void }
               <button type="button" data-closes onClick={openPaywall} className={item}>
                 {t("buy")}
               </button>
+              {isSignedIn && (
+                <a {...onSite("/account/keys")} className={item}>
+                  {tPortal("keys")} · MCP
+                </a>
+              )}
+              {session.isAdmin && (
+                <a {...onSite("/admin")} className={item}>
+                  {t("analytics")}
+                </a>
+              )}
+              <a {...onSite("/settings")} className={item}>
+                {t("settings")}
+              </a>
               {isSignedIn && (
                 <button type="button" onClick={() => void signOut().catch(setError)} className={item}>
                   {t("signOut")}
@@ -85,7 +108,7 @@ export function AccountMenu({ onLocale }: { onLocale: (locale: Locale) => void }
           )}
           <div className="-mx-2 flex flex-col border-t border-line pt-3 text-[15px]">
             {SITE_PAGES.map(({ key, path }) => (
-              <a key={key} href={SITE_URL + sitePath(locale, path)} target="_blank" rel="noreferrer" className={item}>
+              <a key={key} {...onSite(path)} className={item}>
                 {t(key)}
               </a>
             ))}

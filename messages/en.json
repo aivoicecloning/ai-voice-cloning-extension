@@ -16,7 +16,7 @@
   },
   "signIn": {
     "title": "Almost ready",
-    "lead": "Sign in with Google, and we will generate your speech right away. Your voice and text stay in place.",
+    "lead": "Sign in, and we will generate your speech right away. Your voice and text stay in place.",
     "tokens": "A new account gets {free, number} free tokens. This text costs {cost, number}."
   },
   "account": {
@@ -37,7 +37,10 @@
     "contact": "Contact support",
     "terms": "Terms",
     "privacy": "Privacy",
-    "refund": "Refunds"
+    "refund": "Refunds",
+    "telegram": "Sign in with Telegram",
+    "settings": "Account settings",
+    "manageSubscription": "Manage subscription"
   },
   "studio": {
     "voices": "Voice",
@@ -118,7 +121,12 @@
     "transcriptHint": "Optional. The exact words make the copy closer to the original.",
     "consent": "This is my own voice, or I have the speaker’s permission to clone it",
     "save": "Save the voice",
-    "saving": "Saving…"
+    "saving": "Saving…",
+    "original": "Original",
+    "denoised": "Reduced noise",
+    "denoising": "Reducing background noise…",
+    "denoiseFailed": "Couldn’t reduce the noise. The original is selected.",
+    "microphoneVolume": "Microphone volume"
   },
   "pricing": {
     "buy": "Buy",
@@ -145,7 +153,8 @@
     "perMonth": "/ month",
     "tokensPerMonth": "{tokens, number} tokens a month",
     "limitNote": "Every month starts with the full number of tokens, unused ones do not carry over. The subscription renews by itself, you can cancel it at any time.",
-    "promo": "Promo code"
+    "promo": "Promo code",
+    "signInFirst": "Sign in to buy tokens"
   },
   "errors": {
     "unknown": "Something went wrong. Please try again.",
@@ -172,13 +181,20 @@
     "generation_failed": "The recording could not be made. Please try again later.",
     "voice_unavailable": "This voice has been deleted.",
     "external_required": "Our own servers could not make the recording. Allow processing by a partner service and try again.",
-    "project_limit_reached": "You have reached the limit of projects. Delete one to add another.",
+    "project_limit_reached": "No more projects are allowed in this plan. Delete one first.",
     "text_count_invalid": "Too many texts at once. Select fewer.",
     "email_invalid": "Enter a correct email address.",
     "email_refused": "This email address cannot be used for the payment. Enter another one.",
     "promo_refused": "This promo code does not exist, has expired or does not fit this plan.",
     "promo_not_allowed": "Promo codes do not work for this plan.",
-    "already_subscribed": "You already have a subscription. Cancel it in the account menu to choose another one."
+    "already_subscribed": "You already have a subscription. Cancel it in the account menu to choose another one.",
+    "default_project": "The default project cannot be renamed or deleted.",
+    "order_not_paid": "The order has not been paid yet.",
+    "training_limit_reached": "No voice trainings are left in this plan.",
+    "training_in_progress": "This voice is already being trained.",
+    "training_unavailable": "Voice training is temporarily unavailable.",
+    "training_failed": "The voice could not be trained. Please try again later.",
+    "not_enough_speech": "There is too little clear speech in the recording: at least 5 minutes are needed."
   },
   "projects": {
     "title": "Projects",
@@ -214,5 +230,24 @@
     "allowMicrophone": "Allow the microphone in the tab that has opened, then start recording again.",
     "contacts": "Contacts",
     "rateUs": "Rate us:"
+  },
+  "consent": {
+    "personalData": "I agree to the processing of my personal data under the <link>privacy policy</link>."
+  },
+  "portal": {
+    "keys": "API keys"
+  },
+  "training": {
+    "open": "Train the voice {name}",
+    "title": "Voice training",
+    "experimental": "Experimental",
+    "hint": "From 5 to 30 minutes of the same person’s speech, no music. MP3, WAV, M4A, OGG, FLAC or WebM up to 95 MB.",
+    "start": "Start training",
+    "sending": "Uploading the file…",
+    "active": "The voice is being trained. This takes about 20 minutes, you can close the window.",
+    "stop": "Stop training",
+    "completed": "The voice is trained. New recordings already use it.",
+    "trained": "Trained",
+    "fileTooLarge": "The file is larger than 95 MB."
   }
 }

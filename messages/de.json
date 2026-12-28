@@ -16,7 +16,7 @@
   },
   "signIn": {
     "title": "Fast geschafft",
-    "lead": "Melden Sie sich mit Google an, dann erzeugen wir Ihre Aufnahme sofort. Stimme und Text bleiben erhalten.",
+    "lead": "Melden Sie sich an, dann erzeugen wir Ihre Aufnahme sofort. Stimme und Text bleiben erhalten.",
     "tokens": "Ein neues Konto erhält {free, number} kostenlose Token. Dieser Text kostet {cost, number}."
   },
   "account": {
@@ -37,7 +37,10 @@
     "contact": "Support kontaktieren",
     "terms": "Bedingungen",
     "privacy": "Datenschutz",
-    "refund": "Rückerstattung"
+    "refund": "Rückerstattung",
+    "telegram": "Mit Telegram anmelden",
+    "settings": "Kontoeinstellungen",
+    "manageSubscription": "Abo verwalten"
   },
   "studio": {
     "voices": "Stimme",
@@ -118,7 +121,12 @@
     "transcriptHint": "Optional. Mit dem genauen Wortlaut kommt die Kopie dem Original näher.",
     "consent": "Das ist meine eigene Stimme, oder ich habe die Erlaubnis der Person, sie zu klonen",
     "save": "Stimme speichern",
-    "saving": "Wird gespeichert…"
+    "saving": "Wird gespeichert…",
+    "original": "Original",
+    "denoised": "Rauschreduziert",
+    "denoising": "Rauschen wird reduziert…",
+    "denoiseFailed": "Die Rauschreduzierung ist fehlgeschlagen. Das Original ist ausgewählt.",
+    "microphoneVolume": "Mikrofonlautstärke"
   },
   "pricing": {
     "buy": "Kaufen",
@@ -145,7 +153,8 @@
     "perMonth": "/ Monat",
     "tokensPerMonth": "{tokens, number} Token im Monat",
     "limitNote": "Jeder Monat beginnt mit der vollen Zahl an Token, nicht genutzte verfallen. Das Abo verlängert sich automatisch und ist jederzeit kündbar.",
-    "promo": "Gutscheincode"
+    "promo": "Gutscheincode",
+    "signInFirst": "Melden Sie sich an, um Token zu kaufen"
   },
   "errors": {
     "unknown": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
@@ -172,13 +181,20 @@
     "generation_failed": "Die Aufnahme konnte nicht erstellt werden. Bitte versuchen Sie es später.",
     "voice_unavailable": "Diese Stimme wurde gelöscht.",
     "external_required": "Unsere eigenen Server konnten die Aufnahme nicht erstellen. Erlauben Sie die Verarbeitung durch einen Partnerdienst und versuchen Sie es erneut.",
-    "project_limit_reached": "Sie haben die Höchstzahl an Projekten erreicht. Löschen Sie eines, um ein neues hinzuzufügen.",
+    "project_limit_reached": "In diesem Tarif sind keine weiteren Projekte möglich. Löschen Sie zuerst eines.",
     "text_count_invalid": "Das sind zu viele Texte auf einmal. Wählen Sie weniger aus.",
     "email_invalid": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
     "email_refused": "Mit dieser E-Mail-Adresse kann nicht bezahlt werden. Bitte geben Sie eine andere ein.",
     "promo_refused": "Dieser Gutscheincode existiert nicht, ist abgelaufen oder gilt nicht für diesen Tarif.",
     "promo_not_allowed": "Für diesen Tarif gelten keine Gutscheincodes.",
-    "already_subscribed": "Sie haben bereits ein Abo. Kündigen Sie es im Kontomenü, um ein anderes zu wählen."
+    "already_subscribed": "Sie haben bereits ein Abo. Kündigen Sie es im Kontomenü, um ein anderes zu wählen.",
+    "default_project": "Das Standardprojekt kann nicht umbenannt oder gelöscht werden.",
+    "order_not_paid": "Die Bestellung wurde noch nicht bezahlt.",
+    "training_limit_reached": "In diesem Tarif sind keine Stimmentrainings mehr übrig.",
+    "training_in_progress": "Diese Stimme wird bereits trainiert.",
+    "training_unavailable": "Stimmentraining ist vorübergehend nicht verfügbar.",
+    "training_failed": "Die Stimme konnte nicht trainiert werden. Bitte versuchen Sie es später erneut.",
+    "not_enough_speech": "Die Aufnahme enthält zu wenig klare Sprache: Mindestens 5 Minuten sind nötig."
   },
   "projects": {
     "title": "Projekte",
@@ -214,5 +230,24 @@
     "allowMicrophone": "Erlauben Sie das Mikrofon im geöffneten Tab und starten Sie die Aufnahme erneut.",
     "contacts": "Kontakt",
     "rateUs": "Bewerten Sie uns:"
+  },
+  "consent": {
+    "personalData": "Ich stimme der Verarbeitung meiner personenbezogenen Daten gemäß der <link>Datenschutzerklärung</link> zu."
+  },
+  "portal": {
+    "keys": "API-Schlüssel"
+  },
+  "training": {
+    "open": "Stimme {name} trainieren",
+    "title": "Stimmtraining",
+    "experimental": "Experimentell",
+    "hint": "5 bis 30 Minuten Sprache derselben Person, keine Musik. MP3, WAV, M4A, OGG, FLAC oder WebM bis 95 MB.",
+    "start": "Training starten",
+    "sending": "Datei wird hochgeladen…",
+    "active": "Die Stimme wird trainiert. Das dauert etwa 20 Minuten, Sie können das Fenster schließen.",
+    "stop": "Training stoppen",
+    "completed": "Die Stimme ist trainiert. Neue Aufnahmen nutzen sie bereits.",
+    "trained": "Trainiert",
+    "fileTooLarge": "Die Datei ist größer als 95 MB."
   }
 }

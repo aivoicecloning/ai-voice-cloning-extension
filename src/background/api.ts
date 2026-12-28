@@ -1,6 +1,6 @@
 import { fromBase64, toBase64 } from "../shared/base64";
-import { SITE_URL } from "../shared/config";
-import { ApiError, type ApiCall, type FileData } from "../shared/protocol";
+import { send } from "../shared/http";
+import type { ApiCall, FileData } from "../shared/protocol";
 
 type Call = Omit<ApiCall, "type">;
 
@@ -11,27 +11,8 @@ function toForm(body: object, file: FileData): FormData {
   return form;
 }
 
-/** The session cookie is shared with the website, so a person who has signed in there is signed in here as well. */
-async function send({ method, path, body, file }: Call): Promise<Response> {
-  let response: Response;
-  try {
-    response = await fetch(`${SITE_URL}/api/${path}`, {
-      method,
-      credentials: "include",
-      headers: body && !file ? { "Content-Type": "application/json" } : undefined,
-      body: file ? toForm(body ?? {}, file) : body && JSON.stringify(body),
-    });
-  } catch {
-    throw new ApiError("network");
-  }
-  if (response.ok) return response;
-  if (response.status === 429) throw new ApiError("rate_limited");
-  const problem = await response.json().catch(() => null);
-  throw new ApiError(problem?.code ?? "unknown");
-}
-
-export async function callApi<T>(call: Call): Promise<T> {
-  const response = await send(call);
+export async function callApi<T>({ file, body, ...call }: Call): Promise<T> {
+  const response = await send({ ...call, body: file ? toForm(body ?? {}, file) : body });
   return response.status === 204 ? (null as T) : response.json();
 }
 

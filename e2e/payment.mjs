@@ -229,21 +229,22 @@ async function buyAsGuest() {
   const packages = page.getByRole("dialog", { name: "Buy tokens" });
   const button = packages.getByRole("button", { name: "Subscribe" });
   await button.click();
-  await until("the packages wait for signing in", () => button.isDisabled());
+  const signInFirst = page.getByRole("dialog", { name: "Sign in to buy tokens" });
+  await signInFirst.getByRole("button", { name: "Sign in with Google" }).click();
   await pause(300);
   assert.equal(await page.getByRole("dialog").count(), 1);
-  return { page, packages };
+  return { page, signInFirst };
 }
 
 const count = await countOrders();
 const left = await buyAsGuest();
-await left.packages.getByRole("button", { name: "Close" }).click();
+await left.signInFirst.getByRole("button", { name: "Close" }).click();
 await chooseAccount();
 await left.page.getByRole("button", { name: /left$/ }).waitFor();
 await assertNothingOpens();
 assert.equal(await countOrders(), count);
 await left.page.close();
-step("whoever closes the packages while signing in has not ordered anything");
+step("whoever closes the window while signing in has not ordered anything");
 
 await holdAnswer();
 const guest = await buyAsGuest();

@@ -16,7 +16,7 @@
   },
   "signIn": {
     "title": "Neredeyse hazır",
-    "lead": "Google ile giriş yapın, sesinizi hemen oluşturalım. Sesiniz ve metniniz yerinde kalır.",
+    "lead": "Giriş yapın, sesinizi hemen oluşturalım. Sesiniz ve metniniz yerinde kalır.",
     "tokens": "Yeni hesap {free, number} ücretsiz token alır. Bu metin {cost, number} token tutuyor."
   },
   "account": {
@@ -37,7 +37,10 @@
     "contact": "Desteğe yaz",
     "terms": "Koşullar",
     "privacy": "Gizlilik",
-    "refund": "İadeler"
+    "refund": "İadeler",
+    "telegram": "Telegram ile giriş yap",
+    "settings": "Hesap ayarları",
+    "manageSubscription": "Aboneliği yönet"
   },
   "studio": {
     "voices": "Ses",
@@ -118,7 +121,12 @@
     "transcriptHint": "İsteğe bağlı. Tam sözler, kopyayı aslına daha çok yaklaştırır.",
     "consent": "Bu benim kendi sesim ya da konuşan kişiden klonlama izni aldım",
     "save": "Sesi kaydet",
-    "saving": "Kaydediliyor…"
+    "saving": "Kaydediliyor…",
+    "original": "Orijinal",
+    "denoised": "Azaltılmış gürültü",
+    "denoising": "Gürültü azaltılıyor…",
+    "denoiseFailed": "Gürültü azaltılamadı. Orijinal kayıt seçildi.",
+    "microphoneVolume": "Mikrofon ses düzeyi"
   },
   "pricing": {
     "buy": "Satın al",
@@ -145,7 +153,8 @@
     "perMonth": "/ ay",
     "tokensPerMonth": "Ayda {tokens, number} token",
     "limitNote": "Her ay tam token sayısıyla başlar, kullanılmayanlar devretmez. Abonelik kendiliğinden yenilenir, istediğiniz zaman iptal edebilirsiniz.",
-    "promo": "Promosyon kodu"
+    "promo": "Promosyon kodu",
+    "signInFirst": "Token satın almak için giriş yapın"
   },
   "errors": {
     "unknown": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
@@ -172,13 +181,20 @@
     "generation_failed": "Kayıt yapılamadı. Lütfen daha sonra deneyin.",
     "voice_unavailable": "Bu ses silindi.",
     "external_required": "Kendi sunucularımız kaydı yapamadı. İş ortağı bir hizmetin işlemesine izin verip tekrar deneyin.",
-    "project_limit_reached": "Proje sınırına ulaştınız. Yeni bir proje eklemek için birini silin.",
+    "project_limit_reached": "Bu planda daha fazla projeye izin verilmiyor. Önce birini silin.",
     "text_count_invalid": "Bir seferde çok fazla metin var. Daha azını seçin.",
     "email_invalid": "Geçerli bir e-posta adresi girin.",
     "email_refused": "Bu e-posta adresi ödeme için kullanılamaz. Başka bir adres girin.",
     "promo_refused": "Bu promosyon kodu yok, süresi dolmuş ya da bu plana uygun değil.",
     "promo_not_allowed": "Promosyon kodları bu planda geçerli değil.",
-    "already_subscribed": "Zaten bir aboneliğiniz var. Başka birini seçmek için hesap menüsünden iptal edin."
+    "already_subscribed": "Zaten bir aboneliğiniz var. Başka birini seçmek için hesap menüsünden iptal edin.",
+    "default_project": "Varsayılan proje yeniden adlandırılamaz veya silinemez.",
+    "order_not_paid": "Sipariş henüz ödenmedi.",
+    "training_limit_reached": "Bu planda kalan ses eğitimi yok.",
+    "training_in_progress": "Bu ses zaten eğitiliyor.",
+    "training_unavailable": "Ses eğitimi geçici olarak kullanılamıyor.",
+    "training_failed": "Ses eğitilemedi. Lütfen daha sonra tekrar deneyin.",
+    "not_enough_speech": "Kayıtta çok az net konuşma var: en az 5 dakika gerekiyor."
   },
   "projects": {
     "title": "Projeler",
@@ -214,5 +230,24 @@
     "allowMicrophone": "Açılan sekmede mikrofona izin verin, ardından kaydı yeniden başlatın.",
     "contacts": "İletişim",
     "rateUs": "Bizi değerlendirin:"
+  },
+  "consent": {
+    "personalData": "Kişisel verilerimin <link>gizlilik politikasına</link> göre işlenmesini kabul ediyorum."
+  },
+  "portal": {
+    "keys": "API anahtarları"
+  },
+  "training": {
+    "open": "{name} sesini eğit",
+    "title": "Ses eğitimi",
+    "experimental": "Deneysel",
+    "hint": "Aynı kişinin 5 ila 30 dakikalık konuşması, müzik yok. 95 MB’a kadar MP3, WAV, M4A, OGG, FLAC veya WebM.",
+    "start": "Eğitimi başlat",
+    "sending": "Dosya yükleniyor…",
+    "active": "Ses eğitiliyor. Yaklaşık 20 dakika sürer, pencereyi kapatabilirsiniz.",
+    "stop": "Eğitimi durdur",
+    "completed": "Ses eğitildi. Yeni kayıtlar artık onu kullanıyor.",
+    "trained": "Eğitildi",
+    "fileTooLarge": "Dosya 95 MB’tan büyük."
   }
 }

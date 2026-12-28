@@ -22,7 +22,10 @@ that sends selected text from any website to a project.
 - Whoever runs out of tokens chooses a package in the extension itself. The page where the card is entered opens in a new
   tab. Preparing it takes the payment system several seconds, and until then the person can cancel. After the payment the
   tab closes, and the person is back where they were, with the tokens.
-- The account is shared with the website: whoever has signed in there is signed in here.
+- The sample of a new voice can be recorded louder and cleaned from background noise. This happens in the browser.
+- Whoever has it in the plan trains an own voice from a long recording. The work goes on when the window is closed.
+- The account is shared with the website: whoever has signed in there is signed in here. Telegram works only that way, the
+  button leads to the website. API keys and settings are there as well.
 
 ## Run
 
@@ -54,7 +57,9 @@ tab, side panel ──┐
 content scripts ──┘
 ```
 
-The parts never talk to each other or to the network directly; a lint rule forbids `fetch` in `app` and `content`.
+The parts never talk to each other or to the network directly; a lint rule forbids `fetch` in `app` and `content`. The one
+exception is the long recording for the training of a voice: up to 95 MB do not fit in a message to the worker, and Chrome
+stops a worker whose request takes too long, so the page sends it itself through `src/shared/http.ts`.
 Content scripts may ask the worker for very little, because a web page cannot be trusted. That a payment is over is only a
 hint too: the worker acts on it only in a tab that it has opened itself, and whether the order is paid is asked from the
 website.

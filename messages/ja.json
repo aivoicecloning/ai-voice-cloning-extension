@@ -16,7 +16,7 @@
   },
   "signIn": {
     "title": "あと少しです",
-    "lead": "Google でログインすると、すぐに音声の作成を始めます。声とテキストはそのまま残ります。",
+    "lead": "ログインすると、すぐに音声の作成を始めます。声とテキストはそのまま残ります。",
     "tokens": "新しいアカウントには無料トークンが {free, number} 個付きます。このテキストには {cost, number} 個必要です。"
   },
   "account": {
@@ -37,7 +37,10 @@
     "contact": "サポートに連絡",
     "terms": "利用規約",
     "privacy": "プライバシー",
-    "refund": "返金"
+    "refund": "返金",
+    "telegram": "Telegram でログイン",
+    "settings": "アカウント設定",
+    "manageSubscription": "定期購入を管理"
   },
   "studio": {
     "voices": "声",
@@ -118,7 +121,12 @@
     "transcriptHint": "任意です。正確な言葉があると、より元の声に近づきます。",
     "consent": "これは自分の声です。または、本人からクローンの許可を得ています",
     "save": "声を保存",
-    "saving": "保存中…"
+    "saving": "保存中…",
+    "original": "オリジナル",
+    "denoised": "ノイズ軽減",
+    "denoising": "ノイズを軽減中…",
+    "denoiseFailed": "ノイズを軽減できませんでした。元の録音が選択されています。",
+    "microphoneVolume": "マイクの音量"
   },
   "pricing": {
     "buy": "購入",
@@ -145,7 +153,8 @@
     "perMonth": "/ 月",
     "tokensPerMonth": "毎月 {tokens, number} トークン",
     "limitNote": "毎月、すべてのトークンが新しく付与されます。使わなかった分は繰り越されません。自動で更新され、いつでも解約できます。",
-    "promo": "プロモコード"
+    "promo": "プロモコード",
+    "signInFirst": "ログインしてトークンを購入"
   },
   "errors": {
     "unknown": "問題が発生しました。もう一度お試しください。",
@@ -172,13 +181,20 @@
     "generation_failed": "音声を作成できませんでした。後でもう一度お試しください。",
     "voice_unavailable": "この声は削除されています。",
     "external_required": "当サイトのサーバーでは音声を作成できませんでした。提携サービスでの処理を許可して、もう一度お試しください。",
-    "project_limit_reached": "プロジェクトの数が上限に達しました。追加するには 1 つ削除してください。",
+    "project_limit_reached": "このプランではこれ以上プロジェクトを追加できません。先に1つ削除してください。",
     "text_count_invalid": "一度に扱えるテキストの数を超えています。選択を減らしてください。",
     "email_invalid": "正しいメールアドレスを入力してください。",
     "email_refused": "このメールアドレスはお支払いに使用できません。別のアドレスを入力してください。",
     "promo_refused": "このプロモコードは存在しないか、期限切れか、このプランでは使えません。",
     "promo_not_allowed": "このプランではプロモコードを使えません。",
-    "already_subscribed": "すでに定期購入中です。別のプランを選ぶには、アカウントメニューで解約してください。"
+    "already_subscribed": "すでに定期購入中です。別のプランを選ぶには、アカウントメニューで解約してください。",
+    "default_project": "デフォルトのプロジェクトは名前の変更も削除もできません。",
+    "order_not_paid": "注文はまだ支払われていません。",
+    "training_limit_reached": "このプランでは音声トレーニングの残り回数がありません。",
+    "training_in_progress": "この音声はすでにトレーニング中です。",
+    "training_unavailable": "音声トレーニングは一時的に利用できません。",
+    "training_failed": "声をトレーニングできませんでした。しばらくしてからもう一度お試しください。",
+    "not_enough_speech": "はっきり聞き取れる話し声が足りません。5 分以上必要です。"
   },
   "projects": {
     "title": "プロジェクト",
@@ -214,5 +230,24 @@
     "allowMicrophone": "開いたタブでマイクを許可してから、もう一度録音を始めてください。",
     "contacts": "お問い合わせ",
     "rateUs": "評価する："
+  },
+  "consent": {
+    "personalData": "<link>プライバシーポリシー</link>に基づく個人データの取り扱いに同意します。"
+  },
+  "portal": {
+    "keys": "API キー"
+  },
+  "training": {
+    "open": "声「{name}」をトレーニング",
+    "title": "声のトレーニング",
+    "experimental": "試験運用中",
+    "hint": "同じ人が話している 5～30 分の録音。音楽なしでお願いします。MP3、WAV、M4A、OGG、FLAC、WebM、95 MB まで。",
+    "start": "トレーニングを開始",
+    "sending": "ファイルをアップロードしています…",
+    "active": "声をトレーニングしています。20 分ほどかかります。このウィンドウは閉じてもかまいません。",
+    "stop": "トレーニングを中止",
+    "completed": "トレーニングが完了しました。新しい録音にはこの声が使われます。",
+    "trained": "トレーニング済み",
+    "fileTooLarge": "ファイルが 95 MB を超えています。"
   }
 }

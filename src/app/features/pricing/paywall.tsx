@@ -1,8 +1,10 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useEffectEvent, useRef, useState, type FormEvent } from "react";
 import { useLocale, useTranslations } from "use-intl";
 import { Dialog } from "@/components/dialog";
 import { field, primaryButton } from "@/components/styles";
+import { PersonalDataCheckbox } from "@/features/session/personal-data";
 import { useSession } from "@/features/session/session";
+import { SignInButtons } from "@/features/session/sign-in-buttons";
 import { api, ApiError } from "@/lib/api";
 import { useErrorText } from "@/lib/use-error-text";
 import { useLoad } from "@/lib/use-load";
@@ -32,7 +34,7 @@ export function Paywall({ onClose }: { onClose: () => void }) {
   const tAccount = useTranslations("account");
   const locale = useLocale();
   const errorText = useErrorText();
-  const { session, isSignedIn, signIn } = useSession();
+  const { session, isSignedIn } = useSession();
   const { data: offers, error: loadError } = useLoad(loadOffers);
   const [chosen, setChosen] = useState<Choice>();
   const [isEmailNeeded, setIsEmailNeeded] = useState(false);
@@ -40,22 +42,19 @@ export function Paywall({ onClose }: { onClose: () => void }) {
   const [error, setError] = useState<unknown>();
   /** Counts the purchases and the cancellations. What comes of anything but the last one is of no interest any more. */
   const attempt = useRef(0);
-  const isSigningIn = step === "signing-in";
 
   async function buy(choice: Choice, email?: string) {
     const number = ++attempt.current;
     const isCancelled = () => number !== attempt.current;
     setChosen(choice);
     setError(undefined);
+    if (!session || !isSignedIn) {
+      setStep("signing-in");
+      return;
+    }
     try {
-      let person = session;
-      if (!person || !isSignedIn) {
-        setStep("signing-in");
-        person = await signIn();
-        if (isCancelled()) return;
-      }
       // Telegram does not give an email address, and the receipt needs one.
-      if (person.email || email) {
+      if (session.email || email) {
         setStep("preparing");
         const { orderId, url } = await api.createOrder({
           ...choice,
@@ -77,6 +76,13 @@ export function Paywall({ onClose }: { onClose: () => void }) {
     }
     setStep(undefined);
   }
+
+  const proceed = useEffectEvent(() => {
+    if (step === "signing-in" && chosen) void buy(chosen);
+  });
+  useEffect(() => {
+    if (isSignedIn) proceed();
+  }, [isSignedIn]);
 
   /** Leads back to where "Buy" was clicked. */
   function cancel() {
@@ -103,6 +109,16 @@ export function Paywall({ onClose }: { onClose: () => void }) {
     </p>
   );
 
+  if (step === "signing-in") {
+    return (
+      <Dialog key="sign-in" title={t("signInFirst")} onClose={close} className="w-[min(26rem,calc(100vw-2rem))]">
+        <div className="mt-6 grid justify-items-center gap-3">
+          <SignInButtons />
+        </div>
+      </Dialog>
+    );
+  }
+
   if (isEmailNeeded) {
     return (
       <>
@@ -122,7 +138,8 @@ export function Paywall({ onClose }: { onClose: () => void }) {
                 className={field}
               />
             </label>
-            <button type="submit" disabled={isSigningIn} className={primaryButton}>
+            <PersonalDataCheckbox />
+            <button type="submit" className={primaryButton}>
               {t(chosen && isSubscription(chosen.packageId) ? "subscribe" : "buy")}
             </button>
           </form>
@@ -148,7 +165,6 @@ export function Paywall({ onClose }: { onClose: () => void }) {
                 packages={offers.packages}
                 suggestedCurrency={suggestCurrency(locale, offers.country)}
                 initial={chosen}
-                isBusy={isSigningIn}
                 onBuy={(choice) => void buy(choice)}
               />
             ) : (

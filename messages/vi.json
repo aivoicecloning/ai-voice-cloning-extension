@@ -16,7 +16,7 @@
   },
   "signIn": {
     "title": "Sắp xong rồi",
-    "lead": "Hãy đăng nhập bằng Google, chúng tôi sẽ tạo âm thanh ngay. Giọng nói và văn bản của bạn vẫn được giữ nguyên.",
+    "lead": "Hãy đăng nhập, chúng tôi sẽ tạo âm thanh ngay. Giọng nói và văn bản của bạn vẫn được giữ nguyên.",
     "tokens": "Tài khoản mới nhận {free, number} token miễn phí. Văn bản này cần {cost, number}."
   },
   "account": {
@@ -37,7 +37,10 @@
     "contact": "Liên hệ hỗ trợ",
     "terms": "Điều khoản",
     "privacy": "Quyền riêng tư",
-    "refund": "Hoàn tiền"
+    "refund": "Hoàn tiền",
+    "telegram": "Đăng nhập bằng Telegram",
+    "settings": "Cài đặt tài khoản",
+    "manageSubscription": "Quản lý gói đăng ký"
   },
   "studio": {
     "voices": "Giọng nói",
@@ -118,7 +121,12 @@
     "transcriptHint": "Không bắt buộc. Lời chính xác giúp bản sao giống giọng gốc hơn.",
     "consent": "Đây là giọng của chính tôi, hoặc tôi được người nói cho phép nhân bản",
     "save": "Lưu giọng nói",
-    "saving": "Đang lưu…"
+    "saving": "Đang lưu…",
+    "original": "Bản gốc",
+    "denoised": "Giảm nhiễu",
+    "denoising": "Đang giảm nhiễu…",
+    "denoiseFailed": "Không thể giảm nhiễu. Đã chọn bản gốc.",
+    "microphoneVolume": "Âm lượng micro"
   },
   "pricing": {
     "buy": "Mua",
@@ -145,7 +153,8 @@
     "perMonth": "/ tháng",
     "tokensPerMonth": "{tokens, number} token mỗi tháng",
     "limitNote": "Mỗi tháng bắt đầu với đủ số token, phần chưa dùng không chuyển sang tháng sau. Gói đăng ký tự gia hạn và bạn có thể hủy bất cứ lúc nào.",
-    "promo": "Mã khuyến mãi"
+    "promo": "Mã khuyến mãi",
+    "signInFirst": "Đăng nhập để mua token"
   },
   "errors": {
     "unknown": "Đã xảy ra lỗi. Vui lòng thử lại.",
@@ -172,13 +181,20 @@
     "generation_failed": "Không tạo được bản ghi. Hãy thử lại sau.",
     "voice_unavailable": "Giọng nói này đã bị xóa.",
     "external_required": "Máy chủ của chúng tôi không tạo được bản ghi. Hãy cho phép dịch vụ đối tác xử lý và thử lại.",
-    "project_limit_reached": "Đã đạt giới hạn số dự án. Hãy xóa một dự án để thêm dự án khác.",
+    "project_limit_reached": "Không thể thêm dự án trong gói này. Hãy xóa bớt một dự án trước.",
     "text_count_invalid": "Quá nhiều văn bản cùng lúc. Hãy chọn ít hơn.",
     "email_invalid": "Hãy nhập đúng địa chỉ email.",
     "email_refused": "Không thể dùng địa chỉ email này để thanh toán. Hãy nhập địa chỉ khác.",
     "promo_refused": "Mã khuyến mãi này không tồn tại, đã hết hạn hoặc không dùng được cho gói này.",
     "promo_not_allowed": "Mã khuyến mãi không áp dụng cho gói này.",
-    "already_subscribed": "Bạn đã có gói đăng ký. Hãy hủy trong menu tài khoản để chọn gói khác."
+    "already_subscribed": "Bạn đã có gói đăng ký. Hãy hủy trong menu tài khoản để chọn gói khác.",
+    "default_project": "Không thể đổi tên hoặc xóa dự án mặc định.",
+    "order_not_paid": "Đơn hàng chưa được thanh toán.",
+    "training_limit_reached": "Không còn lượt huấn luyện giọng nói nào trong gói này.",
+    "training_in_progress": "Giọng nói này đang được huấn luyện rồi.",
+    "training_unavailable": "Tính năng huấn luyện giọng nói tạm thời không khả dụng.",
+    "training_failed": "Không thể huấn luyện giọng nói. Vui lòng thử lại sau.",
+    "not_enough_speech": "Bản ghi có quá ít lời nói rõ ràng: cần ít nhất 5 phút."
   },
   "projects": {
     "title": "Dự án",
@@ -214,5 +230,24 @@
     "allowMicrophone": "Hãy cho phép dùng micrô trong thẻ vừa mở, rồi bắt đầu ghi âm lại.",
     "contacts": "Liên hệ",
     "rateUs": "Đánh giá:"
+  },
+  "consent": {
+    "personalData": "Tôi đồng ý cho xử lý dữ liệu cá nhân của mình theo <link>chính sách quyền riêng tư</link>."
+  },
+  "portal": {
+    "keys": "Khóa API"
+  },
+  "training": {
+    "open": "Huấn luyện giọng {name}",
+    "title": "Huấn luyện giọng nói",
+    "experimental": "Thử nghiệm",
+    "hint": "Từ 5 đến 30 phút lời nói của cùng một người, không có nhạc. MP3, WAV, M4A, OGG, FLAC hoặc WebM, tối đa 95 MB.",
+    "start": "Bắt đầu huấn luyện",
+    "sending": "Đang tải tệp lên…",
+    "active": "Giọng nói đang được huấn luyện. Việc này mất khoảng 20 phút, bạn có thể đóng cửa sổ.",
+    "stop": "Dừng huấn luyện",
+    "completed": "Giọng nói đã được huấn luyện. Các bản ghi mới đã dùng giọng này.",
+    "trained": "Đã huấn luyện",
+    "fileTooLarge": "Tệp lớn hơn 95 MB."
   }
 }
