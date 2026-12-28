@@ -12,11 +12,12 @@ that sends selected text from any website to a project.
 - Select a text, press the right button, choose **AI Voice Cloning** and a project. Nothing opens: a note on the page says
   that the text is saved.
 - A project keeps texts, and every text keeps its recordings: it can be voiced many times. A tab shows all projects as a
-  tree, the side panel shows a menu of projects and the texts of the chosen one.
+  tree, the side panel opens the same tree from a button that names what is opened.
 - Texts that are ticked can be merged, deleted or voiced together. A merged text keeps the recordings of all its parts.
   Nothing is voiced until the person presses the button.
-- Under the mouse a project or a text shows its buttons for renaming and deleting. The name of a text does not change its
-  words.
+- Under the mouse a project or a text shows its buttons for renaming and deleting, a recording shows the one for renaming.
+  A name is changed in its place, without windows: leaving the field saves it, Escape keeps the old one. The name of a
+  text does not change its words.
 - Recordings are shown only under the studio: those of the opened text, or of the whole project when none is opened.
 - Whoever runs out of tokens chooses a package in the extension itself. The page where the card is entered opens in a new
   tab. Preparing it takes the payment system several seconds, and until then the person can cancel. After the payment the
@@ -69,7 +70,11 @@ pnpm test:e2e   # needs Docker and a running service, see e2e/run.mjs
 
 ## Release
 
-`pnpm zip` packs `voice-cloning-extension-<version>.zip` for the Chrome Web Store.
+1. Set `version` in `package.json`, for example `0.0.1`. The manifest takes it from there.
+2. Commit everything.
+3. `pnpm release` puts `voice-cloning-extension-v.0.0.1.zip` for the Chrome Web Store into `EXTENSION_RELEASES_DIR` and
+   sets the tag `v.0.0.1` on the commit. It refuses to run with uncommitted changes or a version that is already released.
+4. `git push origin v.0.0.1`
 
 ## Licence
 

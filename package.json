@@ -1,11 +1,11 @@
 {
   "name": "voice-cloning-extension",
-  "version": "0.1.0",
+  "version": "0.0.1",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "zip": "node scripts/build.mjs --zip",
+    "release": "node scripts/build.mjs --release",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

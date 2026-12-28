@@ -65,14 +65,12 @@ export function Header({ tokensRef, onLocale }: Props) {
               ))}
             </nav>
             <div ref={tokensRef} className="me-2 max-sm:hidden" />
-            {/* Only the code of the language is seen: the real list lies over it, invisible. */}
-            <span className="relative flex h-9 shrink-0 items-center gap-1 rounded-lg border border-line px-2 text-[15px] transition-colors hover:border-accent has-focus-visible:outline-2 has-focus-visible:outline-accent">
-              <span aria-hidden className="capitalize">
-                {locale}
-              </span>
-              <Icon name="chevron" className="size-3.5" />
-              <LanguageSelect onLocale={onLocale} className="absolute inset-0 w-full opacity-0" />
-            </span>
+            {/* Only the code of the language is seen; the list itself has the full names. */}
+            <LanguageSelect
+              onLocale={onLocale}
+              display={locale}
+              className="h-9 shrink-0 rounded-lg border border-line px-2 text-[15px] capitalize transition-colors hover:border-accent"
+            />
           </>
         )}
         <button

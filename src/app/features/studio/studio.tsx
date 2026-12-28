@@ -2,6 +2,7 @@ import { useTranslations } from "use-intl";
 import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useConfirm } from "@/components/confirm";
+import { ListSelect } from "@/components/list-select";
 import { Spinner } from "@/components/spinner";
 import { card, field, primaryButton } from "@/components/styles";
 import { usePaywall } from "@/features/pricing/paywall-provider";
@@ -196,6 +197,12 @@ export function Studio({ draft, onChange, project, onOrdered, slots }: Props) {
     });
   }
 
+  /** The field with the name shows the errors of this one. */
+  async function renameRecording(id: string, name: string) {
+    await api.renameRecording(id, name);
+    await reloadRecordings();
+  }
+
   function deleteRecording(id: string) {
     const remove = async () => {
       await api.deleteRecording(id);
@@ -259,21 +266,19 @@ export function Studio({ draft, onChange, project, onOrdered, slots }: Props) {
         </div>
 
         <div className={`${card} mt-2 grid gap-2 p-4 lg:p-5 lg:mt-4 lg:grid-cols-[15rem_1fr_auto] lg:items-center lg:gap-6`}>
-          <label className="grid gap-1 text-sm text-muted">
+          <div className="grid gap-1 text-sm text-muted">
             {t("speakIn")}
-            <select
+            <ListSelect
+              label={t("speakIn")}
               value={spoken}
-              onChange={({ target }) => onChange({ language: target.value === chosenVoice?.language ? "" : target.value })}
+              onChange={(next) => onChange({ language: next === chosenVoice?.language ? "" : next })}
+              options={[
+                ...(!spoken ? [{ value: "", name: t("filter") }] : []),
+                ...sort(spokenLanguages).map((code) => ({ value: code, name: nameOf(code) })),
+              ]}
               className={`${field} text-base text-ink`}
-            >
-              {!spoken && <option value="">{t("filter")}</option>}
-              {sort(spokenLanguages).map((code) => (
-                <option key={code} value={code}>
-                  {nameOf(code)}
-                </option>
-              ))}
-            </select>
-          </label>
+            />
+          </div>
           <p className="text-[15px] text-muted">{t(canTranslate ? "translateHint" : "noTranslateHint")}</p>
           <div className="max-lg:hidden">{button}</div>
           {error !== undefined && <StudioError error={error} className="col-span-full text-[15px] max-lg:hidden" />}
@@ -299,6 +304,7 @@ export function Studio({ draft, onChange, project, onOrdered, slots }: Props) {
           key={`${project.id} ${project.textId}`}
           project={project}
           onFinished={refreshQuietly}
+          onRename={renameRecording}
           onDelete={deleteRecording}
         >
           {isLoaded && (
@@ -306,6 +312,7 @@ export function Studio({ draft, onChange, project, onOrdered, slots }: Props) {
               recordings={recordings}
               emptyText={t("recordingsEmpty")}
               onShowMore={hasMore ? showMore : undefined}
+              onRename={renameRecording}
               onDelete={deleteRecording}
             />
           )}

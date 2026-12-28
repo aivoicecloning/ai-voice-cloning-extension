@@ -40,7 +40,10 @@ async function open(view, width) {
   });
   await page.goto(`${origin}/${view}.html`);
   await page.getByRole("radio").first().waitFor({ state: "attached" });
-  await page.getByRole("combobox", { name: "Speak in" }).getByRole("option", { name: "German" }).waitFor({ state: "attached" });
+  // The languages are here once they can be chosen.
+  await page.getByRole("button", { name: "Speak in" }).click();
+  await page.getByRole("option", { name: "German" }).waitFor();
+  await page.keyboard.press("Escape");
   return page;
 }
 
@@ -49,25 +52,29 @@ const chooseVoice = (page, language, number = 0) =>
 const editorOf = (page) => page.getByRole("textbox", { name: "Text", exact: true });
 const generate = (page) => page.getByRole("button", { name: "Generate speech" }).click();
 const statusOf = (scope, text) => scope.getByRole("status").filter({ hasText: text });
+const languageOf = async (page) => (await page.getByRole("button", { name: "Speak in" }).innerText()).trim();
+async function chooseLanguage(page, name) {
+  await page.getByRole("button", { name: "Speak in" }).click();
+  await page.getByRole("option", { name, exact: true }).click();
+}
 
 async function speakTheLanguageOfTheVoice() {
   const page = await open("panel", 360);
-  const speakIn = page.getByRole("combobox", { name: "Speak in" });
-  assert.equal(await speakIn.locator("option:checked").textContent(), "Voice language");
+  assert.equal(await languageOf(page), "Voice language");
   await chooseVoice(page, "English");
-  assert.equal(await speakIn.inputValue(), "en");
-  await speakIn.selectOption("de");
+  assert.equal(await languageOf(page), "English");
+  await chooseLanguage(page, "German");
   await chooseVoice(page, "English", 1);
-  assert.equal(await speakIn.inputValue(), "de");
+  assert.equal(await languageOf(page), "German");
   await chooseVoice(page, "Russian");
-  assert.equal(await speakIn.inputValue(), "ru");
+  assert.equal(await languageOf(page), "Russian");
   await page.getByText("A text in another language will be translated").waitFor();
   // Nobody translates into Khmer.
   await chooseVoice(page, "Khmer");
-  assert.equal(await speakIn.inputValue(), "km");
+  assert.equal(await languageOf(page), "Khmer");
   await page.getByText("The text must be in the language of the voice").waitFor();
 
-  await speakIn.selectOption("en");
+  await chooseLanguage(page, "English");
   await chooseVoice(page, "English");
   await editorOf(page).fill(TEXT);
   await generate(page);
@@ -128,8 +135,44 @@ async function moveCalmly(reducedMotion) {
   console.log(`ok  signs of work move calmly, reduced motion: ${reducedMotion}`);
 }
 
+/** The list of languages opens under its button, and the keys walk through it. */
+async function theListOpensDownward() {
+  const page = await open("panel", 360);
+  const trigger = page.getByRole("button", { name: "Speak in" });
+  await trigger.click();
+  const listbox = page.getByRole("listbox", { name: "Speak in" });
+  await listbox.waitFor();
+  const buttonBox = await trigger.boundingBox();
+  const listBox = await listbox.boundingBox();
+  assert.ok(listBox.y + 1 >= buttonBox.y + buttonBox.height, `the list opens upward: ${listBox.y} under ${buttonBox.y + buttonBox.height}`);
+  await page.screenshot({ path: "/results/panel-languages.png" });
+  // The chosen line is focused, the keys leave it.
+  assert.equal(await page.evaluate(() => document.activeElement?.getAttribute("aria-selected")), "true");
+  await page.keyboard.press("ArrowDown");
+  assert.equal(await page.evaluate(() => document.activeElement?.getAttribute("aria-selected")), "false");
+  // Typing a letter jumps to what starts with it, Enter chooses it.
+  await page.keyboard.press("g");
+  const picked = (await page.evaluate(() => document.activeElement?.textContent)).trim();
+  assert.match(picked, /^g/i);
+  await page.keyboard.press("Enter");
+  await listbox.waitFor({ state: "detached" });
+  assert.equal(await languageOf(page), picked);
+  assert.equal(await page.evaluate(() => document.activeElement?.getAttribute("aria-label")), "Speak in");
+  // Escape closes the list without a choice and brings the focus back.
+  await trigger.click();
+  const before = await languageOf(page);
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Escape");
+  await listbox.waitFor({ state: "detached" });
+  assert.equal(await languageOf(page), before);
+  assert.equal(await page.evaluate(() => document.activeElement?.getAttribute("aria-label")), "Speak in");
+  await page.close();
+  console.log("ok  the list of languages opens downward, the keys walk through it and Escape closes it");
+}
+
 await Promise.all([
   speakTheLanguageOfTheVoice(),
+  theListOpensDownward(),
   showTranslation("tab", 1300),
   showTranslation("panel", 360),
   moveCalmly("reduce"),

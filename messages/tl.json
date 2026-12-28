@@ -197,7 +197,6 @@
     "selected": "Napili: {count}",
     "selectAll": "Piliin lahat",
     "clearSelection": "Alisin ang pagpili",
-    "textName": "Pangalan ng teksto",
     "deleteText": "Burahin ang teksto",
     "deleteTextConfirm": "Burahin ang tekstong “{name}” kasama ang lahat ng recording nito?",
     "deleteTexts": "Burahin ang mga napiling teksto",

@@ -197,7 +197,6 @@
     "selected": "Sélection : {count}",
     "selectAll": "Tout sélectionner",
     "clearSelection": "Effacer la sélection",
-    "textName": "Nom du texte",
     "deleteText": "Supprimer le texte",
     "deleteTextConfirm": "Supprimer le texte « {name} » et tous ses enregistrements ?",
     "deleteTexts": "Supprimer les textes sélectionnés",

@@ -197,7 +197,6 @@
     "selected": "נבחרו: {count}",
     "selectAll": "בחירת הכול",
     "clearSelection": "ניקוי הבחירה",
-    "textName": "שם הטקסט",
     "deleteText": "מחיקת הטקסט",
     "deleteTextConfirm": "למחוק את הטקסט „{name}” עם כל ההקלטות שלו?",
     "deleteTexts": "מחיקת הטקסטים שנבחרו",

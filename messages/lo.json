@@ -197,7 +197,6 @@
     "selected": "ເລືອກແລ້ວ: {count}",
     "selectAll": "ເລືອກທັງໝົດ",
     "clearSelection": "ລ້າງການເລືອກ",
-    "textName": "ຊື່ຂໍ້ຄວາມ",
     "deleteText": "ລຶບຂໍ້ຄວາມ",
     "deleteTextConfirm": "ລຶບຂໍ້ຄວາມ “{name}” ພ້ອມສຽງບັນທຶກທັງໝົດບໍ?",
     "deleteTexts": "ລຶບຂໍ້ຄວາມທີ່ເລືອກ",

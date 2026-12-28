@@ -2,6 +2,7 @@ import { useLocale, useTranslations } from "use-intl";
 import { useRef, useState } from "react";
 import { CardMenu, CardMenuAction, CardMenuUpload } from "@/components/card-menu";
 import { Icon } from "@/components/icons";
+import { ListSelect } from "@/components/list-select";
 import { card, iconButton, secondaryButton } from "@/components/styles";
 import { Voiceprint } from "@/components/voiceprint";
 import { api, type Voice } from "@/lib/api";
@@ -60,23 +61,14 @@ export function VoicePicker({ voices, hasFailed, selectedId, onSelect, onAdd, on
           {t("voices")}
         </h2>
         <div className="flex min-w-0 gap-1">
-          <div className="relative min-w-0">
-            <select
-              aria-label={t("filter")}
+          <div className="min-w-0">
+            <ListSelect
+              label={t("filter")}
               value={language}
-              onChange={(event) => setLanguage(event.target.value)}
-              className="h-10 w-full max-w-52 appearance-none rounded-xl border border-line bg-surface ps-3 pe-10 text-[15px] text-ellipsis transition-colors hover:border-accent"
-            >
-              <option value="">{t("allLanguages")}</option>
-              {languages.map((code) => (
-                <option key={code} value={code}>
-                  {nameOf(code)}
-                </option>
-              ))}
-            </select>
-            <span className="pointer-events-none absolute inset-y-2.5 end-0 flex w-8 items-center justify-center border-s border-muted/50">
-              <Icon name="chevron" className="size-4" />
-            </span>
+              onChange={setLanguage}
+              options={[{ value: "", name: t("allLanguages") }, ...languages.map((code) => ({ value: code, name: nameOf(code) }))]}
+              className="h-10 w-full max-w-52 rounded-xl border border-line bg-surface ps-3 pe-2 text-[15px] transition-colors hover:border-accent"
+            />
           </div>
           <CardMenu>
             <CardMenuUpload label={t("uploadVoice")} accept={SAMPLE_TYPES} onChoose={onAdd} />

@@ -197,7 +197,6 @@
     "selected": "Выбрано: {count}",
     "selectAll": "Выбрать все",
     "clearSelection": "Снять выделение",
-    "textName": "Название текста",
     "deleteText": "Удалить текст",
     "deleteTextConfirm": "Удалить текст «{name}» со всеми его записями?",
     "deleteTexts": "Удалить выбранные тексты",

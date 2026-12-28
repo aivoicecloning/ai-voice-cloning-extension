@@ -22,8 +22,12 @@ export { ApiError } from "@/shared/protocol";
 const request = <T>(method: ApiCall["method"], path: string, body?: object, file?: ApiCall["file"]) =>
   ask<T>({ type: "api", method, path, body, file });
 
-/** Recordings of one text, or of a project. Those of a project can be searched by their words and voices. */
+/** Recordings of one text, or of a project. Those of a project can be searched by their names, words and voices. */
 export type RecordingFilter = { projectId: string; textId?: string | undefined; search?: string };
+
+/** How long a name may be: of a project or a text, and of a recording, which has more to tell. */
+export const NAME_LENGTH = 60;
+export const RECORDING_NAME_LENGTH = 100;
 
 type TextKey = Pick<SavedText, "id" | "text">;
 
@@ -72,6 +76,7 @@ export const api = {
     return request<{ items: Recording[]; total: number }>("GET", `speech?${query}`);
   },
   createRecording: (recording: NewRecording) => request<Recording>("POST", "speech", recording),
+  renameRecording: (id: string, name: string) => request<Recording>("PUT", `speech/${id}/name`, { name }),
   deleteRecording: (id: string) => request<null>("DELETE", `speech/${id}`),
   audioPath: (id: string) => `speech/${id}/audio`,
 

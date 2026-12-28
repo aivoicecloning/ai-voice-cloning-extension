@@ -197,7 +197,6 @@
     "selected": "Valda: {count}",
     "selectAll": "Välj alla",
     "clearSelection": "Rensa markeringen",
-    "textName": "Textens namn",
     "deleteText": "Radera texten",
     "deleteTextConfirm": "Radera texten ”{name}” med alla dess inspelningar?",
     "deleteTexts": "Radera valda texter",

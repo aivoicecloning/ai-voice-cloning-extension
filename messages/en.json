@@ -197,7 +197,6 @@
     "selected": "Selected: {count}",
     "selectAll": "Select all",
     "clearSelection": "Clear selection",
-    "textName": "Text name",
     "deleteText": "Delete the text",
     "deleteTextConfirm": "Delete the text “{name}” with all its recordings?",
     "deleteTexts": "Delete selected texts",

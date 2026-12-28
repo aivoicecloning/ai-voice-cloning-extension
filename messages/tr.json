@@ -197,7 +197,6 @@
     "selected": "Seçilen: {count}",
     "selectAll": "Tümünü seç",
     "clearSelection": "Seçimi temizle",
-    "textName": "Metnin adı",
     "deleteText": "Metni sil",
     "deleteTextConfirm": "“{name}” metni tüm kayıtlarıyla birlikte silinsin mi?",
     "deleteTexts": "Seçilen metinleri sil",

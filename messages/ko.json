@@ -197,7 +197,6 @@
     "selected": "선택됨: {count}",
     "selectAll": "모두 선택",
     "clearSelection": "선택 해제",
-    "textName": "텍스트 이름",
     "deleteText": "텍스트 삭제",
     "deleteTextConfirm": "텍스트 “{name}”와 모든 녹음을 삭제할까요?",
     "deleteTexts": "선택한 텍스트 삭제",

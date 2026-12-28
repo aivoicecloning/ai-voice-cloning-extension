@@ -197,7 +197,6 @@
     "selected": "Seleccionados: {count}",
     "selectAll": "Seleccionar todos",
     "clearSelection": "Quitar la selección",
-    "textName": "Nombre del texto",
     "deleteText": "Eliminar el texto",
     "deleteTextConfirm": "¿Eliminar el texto «{name}» con todas sus grabaciones?",
     "deleteTexts": "Eliminar los textos seleccionados",

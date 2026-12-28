@@ -69,14 +69,21 @@ async function open() {
   };
 }
 
-const setLocale = (page, locale) =>
-  page.evaluate(async (locale) => {
-    const select = [...document.querySelectorAll("select")].find((e) => e.querySelector("option[value=sw]") && e.closest("header"));
-    Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(select, locale);
-    select.dispatchEvent(new Event("change", { bubbles: true }));
-    while (document.documentElement.lang !== locale) await new Promise((done) => setTimeout(done, 20));
-    await document.fonts.ready;
+/** Presses the buttons of the list itself, only faster than a person: what is measured here is the layout. */
+async function setLocale(page, locale) {
+  await page.evaluate(() => {
+    const trigger = document.querySelector("header [aria-haspopup='listbox']");
+    // In the side panel the choice lies in the menu of the account, the only summary of the header.
+    if (trigger.offsetParent === null) document.querySelector("header summary")?.click();
+    trigger.click();
+  });
+  await page.waitForFunction((code) => {
+    const option = document.querySelector(`[role="option"][data-value="${code}"]`);
+    if (option) option.click();
+    return document.documentElement.lang === code;
   }, locale);
+  await page.evaluate(() => document.fonts.ready);
+}
 
 const setTicks = (page, isTicked) =>
   page.evaluate(async (isTicked) => {
@@ -122,14 +129,11 @@ async function check({ page, setWidth }, locale) {
       const tops = [...voices.children].map((e) => e.getBoundingClientRect().top).filter((top) => top < bottom);
       const rows = new Set(tops.map(Math.round)).size;
       if (rows !== (isWide ? 3 : 2)) clipped.push(`${rows} rows of voices`);
-      const filter = document.querySelector("#voices-title").parentElement.querySelector("select");
-      const { font, paddingInlineStart, paddingInlineEnd } = getComputedStyle(filter);
-      const ruler = document.createElement("canvas").getContext("2d");
-      ruler.font = font;
-      const words = ruler.measureText(filter.selectedOptions[0].text).width;
-      const room = filter.clientWidth - parseFloat(paddingInlineStart) - parseFloat(paddingInlineEnd);
+      const filter = document.querySelector("#voices-title").parentElement.querySelector('[aria-haspopup="listbox"]');
+      const words = filter.querySelector("span");
       // The narrowest panel is allowed to cut them.
-      if (innerWidth > 320 && words > room + 1) clipped.push(`the words of the filter are cut: ${words} in ${room}`);
+      if (innerWidth > 320 && words.scrollWidth > words.clientWidth + 1)
+        clipped.push(`the words of the filter are cut: ${words.scrollWidth} in ${words.clientWidth}`);
       for (const menu of document.querySelectorAll("main section details")) {
         menu.open = true;
         const { left, right } = menu.lastElementChild.getBoundingClientRect();
@@ -157,7 +161,7 @@ async function check({ page, setWidth }, locale) {
           const { left, right } = document.querySelector(selector).getBoundingClientRect();
           return document.dir === "rtl" ? nav.right - right : left - nav.left;
         };
-        const shift = startOf("main nav > ul li li input") - startOf("main nav > ul button");
+        const shift = startOf("main nav ul li li input") - startOf("main nav ul button");
         if (shift < 24) clipped.push(`texts do not stand under the name of their project: ${shift}`);
       }
       return clipped;
@@ -166,12 +170,17 @@ async function check({ page, setWidth }, locale) {
       const top = await page.evaluate(() =>
         document.querySelector("section[aria-labelledby=voices-title]").getBoundingClientRect().top);
       if (tops[isTicked].add(top).size > 1) bad.push(`the projects change their height with the width: ${[...tops[isTicked]]}`);
+      bad.push(...(await page.evaluate(checkMenu)));
     }
     const cut = await page.evaluate(() => {
       const label = document.querySelector("[role=toolbar] .truncate");
       return label !== null && label.scrollWidth > label.clientWidth && label.textContent;
     });
     if (cut) console.log(`note: ${locale} ${width}: "${cut}" is cut`);
+    if (width < WIDE) {
+      if (locale === "ru") await page.screenshot({ path: `/results/${locale}-${view}-${width}${isTicked ? "-ticked" : ""}-menu.png` });
+      await page.evaluate(() => document.querySelector("main nav > button").click());
+    }
     if (await page.evaluate(isHeaderTooLong)) bad.push("the header is too long");
     const name = `${locale}-${view}-${width}${isTicked ? "-ticked" : ""}`;
     if (bad.length > 0) problems.push(`${name}: ${bad.join(" | ")}`);
@@ -196,6 +205,24 @@ async function checkGuest({ page, setWidth }) {
     }
   }
 }
+
+/** Runs in the page of a narrow window and leaves the list of projects open. */
+const checkMenu = async () => {
+  document.querySelector("main nav > button").click();
+  await new Promise(requestAnimationFrame);
+  const menu = document.querySelector("main nav > div");
+  const content = document.querySelector("header").parentElement;
+  const { left, right, bottom } = menu.getBoundingClientRect();
+  const problems = [...menu.querySelectorAll("button:not(.truncate)")]
+    .filter((e) => e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1)
+    .map((e) => `${e.textContent} in the menu of projects`);
+  // From right to left the scrollbar is on the left.
+  const start = content.clientLeft;
+  const isInside = left >= start && right <= start + content.clientWidth && content.scrollWidth <= content.clientWidth;
+  if (!isInside) problems.push("the menu of projects sticks out");
+  if (bottom > content.getBoundingClientRect().bottom) problems.push("the end of the menu of projects is not in sight");
+  return problems;
+};
 
 /** Runs in the page. The links are cut off on purpose, the buttons are never squeezed. */
 const isHeaderTooLong = () => {

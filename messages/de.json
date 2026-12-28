@@ -197,7 +197,6 @@
     "selected": "Ausgewählt: {count}",
     "selectAll": "Alle auswählen",
     "clearSelection": "Auswahl aufheben",
-    "textName": "Name des Textes",
     "deleteText": "Text löschen",
     "deleteTextConfirm": "Text „{name}“ mit allen Aufnahmen löschen?",
     "deleteTexts": "Ausgewählte Texte löschen",

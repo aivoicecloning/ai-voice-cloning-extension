@@ -197,7 +197,6 @@
     "selected": "เลือกแล้ว: {count}",
     "selectAll": "เลือกทั้งหมด",
     "clearSelection": "ล้างการเลือก",
-    "textName": "ชื่อข้อความ",
     "deleteText": "ลบข้อความ",
     "deleteTextConfirm": "ลบข้อความ “{name}” พร้อมเสียงที่บันทึกทั้งหมดหรือไม่",
     "deleteTexts": "ลบข้อความที่เลือก",

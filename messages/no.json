@@ -197,7 +197,6 @@
     "selected": "Valgt: {count}",
     "selectAll": "Velg alle",
     "clearSelection": "Fjern markeringen",
-    "textName": "Navn på teksten",
     "deleteText": "Slett teksten",
     "deleteTextConfirm": "Slette teksten «{name}» med alle opptakene?",
     "deleteTexts": "Slett valgte tekster",

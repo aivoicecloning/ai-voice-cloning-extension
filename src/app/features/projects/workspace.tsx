@@ -8,16 +8,12 @@ import { Studio, type Slots } from "@/features/studio/studio";
 import { api, type Project, type Recording, type SavedText, type VoiceOrder } from "@/lib/api";
 import { useSavedDraft } from "@/lib/use-draft";
 import type { Draft } from "@/shared/protocol";
-import { NAME_LENGTH, NameDialog } from "./name-dialog";
 import { ProjectsPanel } from "./projects-panel";
 import { titleOf } from "./title-of";
 import { useExpanded } from "./use-expanded";
 import { useTexts } from "./use-texts";
 
 const NEW_TEXT = { text: "", textId: undefined };
-
-/** What gets a name in the open window: a new project, a project or a text of a project. */
-type NameRequest = { project?: Project; text?: { projectId: string; saved: SavedText } };
 
 type Props = {
   /** Empty until the person signs in. */
@@ -43,7 +39,6 @@ export function Workspace({ projects, start, slots, onProjectsChange }: Props) {
   /** Only texts of the opened project can be selected. */
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [search, setSearch] = useState("");
-  const [nameRequest, setNameRequest] = useState<NameRequest>();
   const [isBusy, setIsBusy] = useState(false);
   const [error, setError] = useState<unknown>();
 
@@ -174,17 +169,17 @@ export function Workspace({ projects, start, slots, onProjectsChange }: Props) {
     setDraft((current) => (current.text.trim() === text ? { ...current, textId } : current));
   }
 
-  async function saveName(name: string) {
-    if (nameRequest?.text) {
-      await api.renameSavedText(nameRequest.text.projectId, nameRequest.text.saved.id, name);
-      await reloadTexts();
-      return;
-    }
-    if (nameRequest?.project) {
-      await api.renameProject(nameRequest.project.id, name);
-      await onProjectsChange();
-      return;
-    }
+  async function renameText(projectId: string, textId: string, name: string) {
+    await api.renameSavedText(projectId, textId, name);
+    await reloadTexts();
+  }
+
+  async function renameProject(projectId: string, name: string) {
+    await api.renameProject(projectId, name);
+    await onProjectsChange();
+  }
+
+  async function createProject(name: string) {
     await saveDraft();
     const { id } = await api.createProject(name);
     await onProjectsChange();
@@ -204,8 +199,6 @@ export function Workspace({ projects, start, slots, onProjectsChange }: Props) {
     confirm({ title: t("delete"), text: t("deleteConfirm", { name }), onConfirm: () => void run(remove) });
   }
 
-  const isRenaming = nameRequest?.project !== undefined || nameRequest?.text !== undefined;
-
   return (
     <div className={`grid grid-cols-1 gap-2 lg:gap-4 ${project ? "lg:grid-cols-[17.5rem_minmax(0,1fr)]" : ""}`}>
       {project && (
@@ -223,13 +216,13 @@ export function Workspace({ projects, start, slots, onProjectsChange }: Props) {
           onExpand={toggleExpanded}
           onOpen={open}
           onToggleText={toggleText}
-          onRenameText={(projectId, saved) => setNameRequest({ text: { projectId, saved } })}
+          onRenameText={renameText}
           onDeleteText={deleteText}
           onSelectAll={(isSelected) => setSelectedIds(isSelected ? ownTexts.map(({ id }) => id) : [])}
           onMerge={() => merge(project.id)}
           onDeleteSelected={() => deleteSelected(project.id)}
-          onCreateProject={() => setNameRequest({})}
-          onRenameProject={(project) => setNameRequest({ project })}
+          onCreateProject={createProject}
+          onRenameProject={renameProject}
           onDeleteProject={deleteProject}
         />
       )}
@@ -265,17 +258,6 @@ export function Workspace({ projects, start, slots, onProjectsChange }: Props) {
         }
       />
 
-      {nameRequest && (
-        <NameDialog
-          title={t(isRenaming ? "rename" : "create")}
-          label={t(nameRequest.text ? "textName" : "name")}
-          placeholder={nameRequest.text ? undefined : t("namePlaceholder")}
-          action={t(isRenaming ? "save" : "add")}
-          name={nameRequest.text ? titleOf(nameRequest.text.saved).slice(0, NAME_LENGTH) : nameRequest.project?.name}
-          onSave={saveName}
-          onClose={() => setNameRequest(undefined)}
-        />
-      )}
       {confirmDialog}
     </div>
   );

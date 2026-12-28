@@ -197,7 +197,6 @@
     "selected": "Zaznaczono: {count}",
     "selectAll": "Zaznacz wszystkie",
     "clearSelection": "Wyczyść zaznaczenie",
-    "textName": "Nazwa tekstu",
     "deleteText": "Usuń tekst",
     "deleteTextConfirm": "Usunąć tekst „{name}” wraz ze wszystkimi nagraniami?",
     "deleteTexts": "Usuń zaznaczone teksty",

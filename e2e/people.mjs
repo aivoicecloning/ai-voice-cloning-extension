@@ -47,25 +47,102 @@ async function openPanel() {
   return page;
 }
 
+/** Opens the list of projects and texts in a narrow window, and names what is opened. */
+const menuOf = (page) => page.getByRole("button", { name: /^Project: / });
+
 async function manageProjects() {
   const page = await openPanel();
-  const menu = page.locator('main summary[aria-label^="Project:"]');
+  const menu = menuOf(page);
   await menu.click();
   await page.getByRole("button", { name: "New project" }).click();
   await page.getByLabel("Project name").fill("Podcast");
-  await page.getByRole("button", { name: "Create", exact: true }).click();
+  await page.keyboard.press("Escape");
+  await page.getByLabel("Project name").waitFor({ state: "detached" });
+  assert.equal(await menu.getAttribute("aria-expanded"), "true");
+  await page.getByRole("button", { name: "New project" }).click();
+  await page.getByLabel("Project name").fill("Podcast");
+  await page.screenshot({ path: "/results/panel-new-project.png" });
+  await page.keyboard.press("Enter");
+  await until("the menu has done its work", async () => (await menu.getAttribute("aria-expanded")) === "false");
   await menu.filter({ hasText: "Podcast" }).click();
   await page.screenshot({ path: "/results/panel-menu.png" });
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
+  await page.getByRole("button", { name: "Podcast", exact: true }).hover();
   await page.getByRole("button", { name: "Rename: Podcast" }).click();
-  await page.getByLabel("Project name").fill("Lectures");
-  await page.getByRole("button", { name: "Save", exact: true }).click();
-  await menu.filter({ hasText: "Lectures" }).click();
+  await page.getByRole("textbox", { name: "Rename: Podcast" }).fill("Lectures");
+  await page.screenshot({ path: "/results/panel-rename.png" });
+  assert.equal(await page.getByRole("dialog").count(), 0);
+  await page.keyboard.press("Enter");
+  await menu.filter({ hasText: "Lectures" }).waitFor();
+  await page.getByRole("button", { name: "Lectures", exact: true }).hover();
   await page.getByRole("button", { name: "Delete project: Lectures" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Delete project" }).click();
   await menu.filter({ hasText: "Default Project" }).waitFor();
   await page.close();
   console.log("ok  projects are created, renamed and deleted from the menu of the panel");
+}
+
+/** Every project unfolds its texts inside the menu, which closes when there is nothing more to choose. */
+async function chooseInMenu() {
+  const page = await openPanel();
+  const menu = menuOf(page);
+  const list = page.getByRole("navigation", { name: "Projects" });
+  const search = list.getByRole("searchbox");
+  const texts = list.getByRole("listitem").getByRole("checkbox");
+  const editor = page.getByRole("textbox", { name: "Text", exact: true });
+  const isOpened = async (isOpen) => assert.equal(await menu.getAttribute("aria-expanded"), String(isOpen));
+
+  assert.equal(await texts.count(), 0);
+  await menu.click();
+  await list.getByRole("button", { name: "Book", exact: true }).click();
+  await list.getByRole("button", { name: "Chapter", exact: true }).waitFor();
+  await isOpened(true);
+  const startOf = async (row) => (await row.boundingBox()).x;
+  const shift = (await startOf(texts.first())) - (await startOf(list.getByRole("button", { name: "Book", exact: true })));
+  assert.ok(shift >= 24, `texts do not stand under the name of their project: ${shift}`);
+  await list.getByRole("button", { name: "Chapter", exact: true }).click();
+  await menu.filter({ hasText: "Book" }).filter({ hasText: "Chapter" }).waitFor();
+  await isOpened(false);
+  assert.equal(await editor.inputValue(), "Chapter");
+
+  await menu.click();
+  await list.getByRole("button", { name: "New text: Book" }).click();
+  await isOpened(false);
+  await editor.fill("Second chapter");
+  await menu.click();
+  await list.getByRole("button", { name: "Chapter", exact: true }).click();
+  await until("the typed text is not lost", async () => (await editor.inputValue()) === "Chapter");
+
+  await menu.click();
+  await list.getByRole("checkbox", { name: "Chapter", exact: true }).check();
+  await list.getByRole("checkbox", { name: "Second chapter" }).check();
+  await page.screenshot({ path: "/results/panel-menu-ticked.png" });
+  await list.getByRole("button", { name: "Clear selection" }).click();
+  await isOpened(true);
+  await list.getByRole("checkbox", { name: "Chapter", exact: true }).check();
+  await list.getByRole("checkbox", { name: "Second chapter" }).check();
+  await page.locator("header").click({ position: { x: 5, y: 5 } });
+  await isOpened(false);
+  await menu.filter({ hasText: "Selected: 2" }).click();
+
+  await list.getByRole("button", { name: "Delete selected texts" }).click();
+  await page.keyboard.press("Escape");
+  await page.getByRole("dialog").waitFor({ state: "detached" });
+  await isOpened(true);
+  await list.getByRole("button", { name: "Merge" }).click();
+  await until("the texts are merged", async () => (await editor.inputValue()) === "Chapter\n\nSecond chapter");
+  await isOpened(true);
+
+  await search.fill("of default");
+  await list.getByRole("button", { name: "A text of Default", exact: true }).waitFor();
+  assert.equal(await list.getByRole("button", { name: "Book", exact: true }).count(), 0);
+  await page.keyboard.press("Escape");
+  await isOpened(false);
+  assert.ok(await menu.evaluate((e) => e === document.activeElement));
+  await menu.click();
+  assert.equal(await search.inputValue(), "");
+  await page.close();
+  console.log("ok  the menu of the panel unfolds projects, opens and ticks texts, and searches them");
 }
 
 /** The tab shows all projects next to the studio. */
@@ -84,7 +161,7 @@ async function openProjects() {
   await page.goto(`${origin}/tab.html`);
   const list = page.getByRole("navigation", { name: "Projects" });
   const isMarked = (name) => async () => {
-    const marked = await list.locator("> ul > li > div:first-child").evaluateAll((rows) =>
+    const marked = await list.locator("ul > li > div:first-child").evaluateAll((rows) =>
       rows.filter((row) => getComputedStyle(row).backgroundColor !== "rgba(0, 0, 0, 0)").map((row) => row.textContent));
     assert.deepEqual(marked, [name]);
     return true;
@@ -173,6 +250,60 @@ async function uploadVoice() {
   console.log("ok  a voice is uploaded from the menu of the voices, only with the permission, and speaks");
 }
 
+/** The name is changed in its place, also among the found recordings. */
+async function renameRecording() {
+  const page = await openPanel();
+  const recordings = page.getByRole("region", { name: "Your recordings" });
+  const row = recordings.getByRole("listitem").first();
+  const field = recordings.getByRole("textbox", { name: /^Rename: / });
+  const rename = async (name) => {
+    await row.hover();
+    await row.getByRole("button", { name: /^Rename: / }).click();
+    await field.fill(name);
+  };
+  await row.scrollIntoViewIfNeeded();
+  const { height } = await row.boundingBox();
+  await rename("The best take");
+  assert.equal((await row.boundingBox()).height, height);
+  await page.screenshot({ path: "/results/panel-rename-recording.png" });
+  assert.ok(await page.evaluate(() => {
+    const content = document.querySelector("header").parentElement;
+    return content.scrollWidth <= content.clientWidth;
+  }), "a long name of a voice widens the panel");
+  assert.equal(await page.getByRole("dialog").count(), 0);
+  await recordings.getByRole("heading").click();
+  await row.getByText("The best take", { exact: true }).waitFor();
+
+  const search = recordings.getByRole("searchbox");
+  await search.fill("no such name");
+  await recordings.getByText("Nothing found").waitFor();
+  await search.fill("BEST take");
+  await rename("The best take of all");
+  await page.keyboard.press("Enter");
+  await row.getByText("The best take of all", { exact: true }).waitFor();
+  await search.fill("");
+  await row.getByText("The best take of all", { exact: true }).waitFor();
+  await page.screenshot({ path: "/results/panel-recordings.png" });
+
+  // A name that could not be saved stays in its field.
+  await page.evaluate(() => {
+    const send = chrome.runtime.sendMessage.bind(chrome.runtime);
+    chrome.runtime.sendMessage = async (message) => {
+      if (message.method !== "PUT") return send(message);
+      chrome.runtime.sendMessage = send;
+      return { ok: false, code: "network" };
+    };
+  });
+  await rename("Kept in the field");
+  await page.keyboard.press("Enter");
+  await row.getByRole("alert").waitFor();
+  assert.equal(await field.inputValue(), "Kept in the field");
+  await field.press("Enter");
+  await row.getByText("Kept in the field", { exact: true }).waitFor();
+  await page.close();
+  console.log("ok  a recording gets a name of its own without any window, and is found by it");
+}
+
 /** People who signed in with Telegram have no email, and the list of voices must still follow the account. */
 async function changeAccount() {
   const page = await browser.newPage();
@@ -250,6 +381,8 @@ await signIn(worker);
 await changeAccount();
 await manageProjects();
 await openProjects();
+await chooseInMenu();
 await uploadVoice();
+await renameRecording();
 await allowPartnerService();
 await browser.close();

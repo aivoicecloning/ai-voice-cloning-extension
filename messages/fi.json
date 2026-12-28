@@ -197,7 +197,6 @@
     "selected": "Valittu: {count}",
     "selectAll": "Valitse kaikki",
     "clearSelection": "Tyhjennä valinta",
-    "textName": "Tekstin nimi",
     "deleteText": "Poista teksti",
     "deleteTextConfirm": "Poistetaanko teksti ”{name}” ja kaikki sen tallenteet?",
     "deleteTexts": "Poista valitut tekstit",

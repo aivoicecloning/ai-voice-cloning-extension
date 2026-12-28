@@ -47,7 +47,7 @@ step("the session is shared with the website, the draft is restored, the project
 
 await again.getByRole("button", { name: "New project" }).click();
 await again.getByLabel("Project name").fill("Podcast & 100%s");
-await again.getByRole("button", { name: "Create", exact: true }).click();
+await again.keyboard.press("Enter");
 await again.getByRole("button", { name: "Podcast & 100%s", exact: true }).waitFor();
 const menuProjects = await until("the menu knows the project", async () => {
   const { projects } = await worker.evaluate(() => chrome.storage.local.get("projects"));
@@ -63,10 +63,11 @@ const draftProject = sql(`SELECT p."Name" FROM speech.project_texts t JOIN speec
 assert.equal(draftProject, "Default");
 await again.getByRole("textbox", { name: "Text", exact: true }).fill("Draft that must survive");
 await again.getByRole("radio").first().check({ force: true });
-const speakIn = again.getByRole("combobox", { name: "Speak in" }).getByRole("option");
-await speakIn.filter({ hasText: "German" }).waitFor({ state: "attached" });
+await again.getByRole("button", { name: "Speak in" }).click();
+await again.getByRole("option", { name: "German" }).waitFor();
 // Voices speak it, but there is no translator for it.
-assert.equal(await speakIn.filter({ hasText: "Khmer" }).count(), 0);
+assert.equal(await again.getByRole("option", { name: "Khmer" }).count(), 0);
+await again.keyboard.press("Escape");
 await again.getByRole("button", { name: "Generate speech" }).click();
 await again.getByText("Ready to play").waitFor({ timeout: 30_000 });
 await again.getByRole("button", { name: "Play", exact: true }).first().click();
@@ -74,9 +75,11 @@ await again.getByRole("button", { name: "Pause" }).first().waitFor();
 const tokens = again.locator("header p").first();
 await tokens.getByText("Costs 23 tokens").waitFor();
 await until("the tokens are taken", async () => (await tokens.innerText()).includes("2,977 left"));
-await again.locator("header").getByRole("combobox", { name: "Language" }).selectOption("de");
+await again.locator("header").getByRole("button", { name: "Language" }).click();
+await again.getByRole("option", { name: "Deutsch" }).click();
 await again.getByRole("button", { name: "Sprache" }).or(again.getByRole("heading", { name: "Stimme" })).first().waitFor();
-await again.locator("header").getByRole("combobox").selectOption("en");
+await again.locator("header").getByRole("button", { name: "Sprache" }).click();
+await again.getByRole("option", { name: "English" }).click();
 await again.getByRole("heading", { name: "Voice" }).waitFor();
 const pricing = again.getByRole("navigation", { name: "Main menu" }).getByRole("link", { name: "Pricing" });
 assert.equal(await pricing.getAttribute("href"), `${SITE}/pricing`);
@@ -156,11 +159,14 @@ const recordingsOf = (words) =>
   sql(`SELECT string_agg(j."Id"::text, ',' ORDER BY j."Id") FROM speech.jobs j JOIN speech.project_texts t ON t."Id"=j."TextId"
     WHERE t."Text"='${words}' AND j."UserId"='${user}' AND j."Status"='Completed'`).split(",").filter(Boolean);
 const panel = await browser.newPage();
+// Wide enough to keep the list in sight. How it opens in a narrow window is checked in people.mjs.
+await (await browser.newCDPSession(panel)).send("Emulation.setDeviceMetricsOverride", {
+  width: 1200, height: 800, deviceScaleFactor: 1, mobile: false,
+});
 await panel.goto(`${origin}/panel.html`);
-const menu = panel.locator('main summary[aria-label^="Project:"]');
-await menu.click();
 await panel.getByRole("button", { name: "Default Project", exact: true }).click();
 const list = panel.getByRole("navigation", { name: "Projects" });
+await list.getByRole("button", { name: "Texts of the project “Podcast & 100%s”" }).click();
 const ticks = list.getByRole("listitem").getByRole("checkbox");
 const editor = panel.getByRole("textbox", { name: "Text", exact: true });
 const recordings = panel.getByRole("region", { name: "Your recordings" }).getByRole("listitem");
@@ -202,7 +208,7 @@ await until("both texts are voiced", () => recordingsOf("Changed by hand").lengt
 assert.equal(jobs(), jobsBefore + 2);
 await until("both recordings are below", async () => (await recordings.count()) === 2);
 // The list has only texts: a recording is shown in one place.
-assert.equal(await list.getByRole("listitem").count(), 3);
+assert.equal(await list.getByRole("listitem").filter({ hasText: "Default Project" }).getByRole("listitem").count(), 2);
 step("nothing is voiced until the person presses the button, which voices all ticked texts");
 
 // --- Several recordings of one text, and a merge that keeps them all
@@ -223,7 +229,7 @@ const endings = await recordings.locator("bdi + span").allTextContents();
 assert.equal(new Set(endings).size, 3);
 assert.ok(endings.every((ending) => /^-[a-z]{2}-\d$/.test(ending)), endings.join());
 assert.match(await recordings.first().locator("bdi").textContent(), /^Changed by hand/);
-await list.getByRole("button", { name: "New text" }).click();
+await list.getByRole("button", { name: "New text: Default Project" }).click();
 await until("nothing is opened", async () => (await editor.inputValue()) === "");
 await until("all recordings are below", async () => (await recordings.count()) === 3);
 await panel.screenshot({ path: "/results/merged.png" });
@@ -239,7 +245,7 @@ await until("all recordings are back", async () => (await recordings.count()) ==
 step("recordings are searched");
 
 // --- What was typed is not lost
-await list.getByRole("button", { name: "New text" }).click();
+await list.getByRole("button", { name: "New text: Default Project" }).click();
 await until("the editor is empty", async () => (await editor.inputValue()) === "");
 await editor.fill("Typed and not saved");
 await ticks.first().waitFor();
@@ -288,13 +294,24 @@ step("a file is opened from the menu next to the text");
 // --- A row of the list: its buttons appear under the mouse
 const row = list.getByRole("listitem").filter({ has: panel.getByRole("checkbox", { name: "Typed, changed and closed" }) }).last();
 await editor.hover();
-assert.equal(await list.getByRole("button", { name: /^(Rename|Delete the text): / }).count(), 0);
+const rename = row.getByRole("button", { name: "Rename: Typed, changed and closed" });
+const widthOfActions = () => rename.evaluate((button) => button.parentElement.offsetWidth);
+assert.equal(await widthOfActions(), 0);
 await row.hover();
-await row.getByRole("button", { name: "Rename: Typed, changed and closed" }).click();
-const name = panel.getByRole("dialog").getByRole("textbox", { name: "Text name" });
+assert.notEqual(await widthOfActions(), 0);
+const { height } = await row.boundingBox();
+await rename.click();
+const name = list.getByRole("textbox", { name: "Rename: Typed, changed and closed" });
 assert.equal(await name.inputValue(), "Typed, changed and closed");
+assert.equal((await row.boundingBox()).height, height);
+assert.equal(await panel.getByRole("dialog").count(), 0);
+await name.fill("Forgotten");
+await name.press("Escape");
+await name.waitFor({ state: "detached" });
+await rename.click();
 await name.fill("Notes");
-await panel.getByRole("dialog").getByRole("button", { name: "Save", exact: true }).click();
+// Leaving the field is enough.
+await editor.click();
 await list.getByRole("button", { name: "Notes", exact: true }).waitFor();
 assert.equal(sql(`SELECT t."Text" FROM speech.project_texts t JOIN speech.projects p ON p."Id"=t."ProjectId"
   WHERE t."Name"='Notes' AND p."UserId"='${user}'`), "Typed, changed and closed");
@@ -304,7 +321,7 @@ await list.getByRole("button", { name: "Delete the text: Notes" }).click();
 await panel.getByRole("dialog").getByText("Notes").waitFor();
 await panel.getByRole("dialog").getByRole("button", { name: "Delete the text" }).click();
 await until("one text is left", async () => (await ticks.count()) === 1);
-await list.getByRole("button", { name: "New text" }).click();
+await list.getByRole("button", { name: "New text: Default Project" }).click();
 await until("the recordings are below", async () => (await recordings.count()) === 3);
 step("a text gets a name of its own, which does not change its words, and is deleted from its row");
 

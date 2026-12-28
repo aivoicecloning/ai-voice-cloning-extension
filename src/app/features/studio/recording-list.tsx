@@ -8,10 +8,11 @@ type Props = {
   emptyText: string;
   /** Missing when all of them are shown. */
   onShowMore: (() => void) | undefined;
+  onRename: (id: string, name: string) => Promise<unknown>;
   onDelete: (id: string) => void;
 };
 
-export function RecordingList({ recordings, emptyText, onShowMore, onDelete }: Props) {
+export function RecordingList({ recordings, emptyText, onShowMore, onRename, onDelete }: Props) {
   const t = useTranslations("studio");
   if (recordings.length === 0) return <p className="mt-3 px-1 text-muted">{emptyText}</p>;
 
@@ -19,7 +20,7 @@ export function RecordingList({ recordings, emptyText, onShowMore, onDelete }: P
     <>
       <ul className="mt-2 divide-y divide-line border-b border-line">
         {recordings.map((recording) => (
-          <RecordingItem key={recording.id} recording={recording} onDelete={onDelete} />
+          <RecordingItem key={recording.id} recording={recording} onRename={onRename} onDelete={onDelete} />
         ))}
       </ul>
       {onShowMore && (

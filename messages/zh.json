@@ -197,7 +197,6 @@
     "selected": "已选择：{count}",
     "selectAll": "全选",
     "clearSelection": "清除选择",
-    "textName": "文本名称",
     "deleteText": "删除文本",
     "deleteTextConfirm": "删除文本“{name}”及其所有录音？",
     "deleteTexts": "删除所选文本",

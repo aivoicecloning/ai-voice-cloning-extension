@@ -197,7 +197,6 @@
     "selected": "Đã chọn: {count}",
     "selectAll": "Chọn tất cả",
     "clearSelection": "Bỏ chọn",
-    "textName": "Tên văn bản",
     "deleteText": "Xóa văn bản",
     "deleteTextConfirm": "Xóa văn bản “{name}” cùng mọi bản ghi của nó?",
     "deleteTexts": "Xóa các văn bản đã chọn",

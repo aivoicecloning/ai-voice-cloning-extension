@@ -1,34 +1,57 @@
+import { useState } from "react";
 import { useTranslations } from "use-intl";
 import { Icon } from "@/components/icons";
+import { NameField } from "@/components/name-field";
+import { RowActions } from "@/components/row-actions";
 import { Spinner } from "@/components/spinner";
 import { iconButton } from "@/components/styles";
-import { api, type Recording } from "@/lib/api";
+import { api, RECORDING_NAME_LENGTH, type Recording } from "@/lib/api";
 import { download } from "@/lib/files";
 import { useErrorText } from "@/lib/use-error-text";
 import { useLanguageNames } from "@/lib/use-language-names";
 import { Player } from "./player";
-import { endingOf, fileNameOf } from "./recording-name";
+import { fileNameOf, partsOf } from "./recording-name";
 
-type Props = { recording: Recording; onDelete: (id: string) => void };
+type Props = {
+  recording: Recording;
+  onRename: (id: string, name: string) => Promise<unknown>;
+  onDelete: (id: string) => void;
+};
 
-export function RecordingItem({ recording, onDelete }: Props) {
+export function RecordingItem({ recording, onRename, onDelete }: Props) {
   const t = useTranslations("studio");
   const errorText = useErrorText();
   const { nameOf } = useLanguageNames();
+  const [isRenaming, setIsRenaming] = useState(false);
   const { id, status } = recording;
+  const { start, end } = partsOf(recording);
   const isFinished = status === "completed" || status === "failed";
 
   return (
-    <li className="grid grid-cols-1 gap-3 py-5 sm:grid-cols-[1fr_20rem] sm:gap-8">
+    <li className="group/row grid grid-cols-1 gap-3 py-5 sm:grid-cols-[1fr_20rem] sm:gap-8">
       <div className="min-w-0">
-        <p className="text-sm text-muted">
+        <p className="text-sm wrap-anywhere text-muted">
           {recording.voiceName} · {nameOf(recording.language)}
         </p>
-        {/* A long title is cut, and the end of the name stays. */}
-        <p dir="ltr" className="mt-1 flex w-fit max-w-full">
-          <bdi className="truncate">{recording.title}</bdi>
-          <span className="shrink-0">{endingOf(recording)}</span>
-        </p>
+        <div className="mt-1 flex">
+          {isRenaming ? (
+            <NameField
+              name={start + end}
+              maxLength={RECORDING_NAME_LENGTH}
+              onSave={(name) => onRename(id, name)}
+              onClose={() => setIsRenaming(false)}
+            />
+          ) : (
+            // A long title is cut, and the end of the name stays.
+            <p dir="ltr" className="flex min-w-0">
+              <bdi className="truncate">{start}</bdi>
+              <span className="shrink-0">{end}</span>
+            </p>
+          )}
+          {isFinished && (
+            <RowActions name={start + end} isRenaming={isRenaming} onRename={() => setIsRenaming(true)} />
+          )}
+        </div>
         {recording.translatedText && (
           <p className="mt-1 line-clamp-2 text-muted">
             <span className="sr-only">{t("translation")}: </span>

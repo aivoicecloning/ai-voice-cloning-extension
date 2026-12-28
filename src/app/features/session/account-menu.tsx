@@ -52,10 +52,10 @@ export function AccountMenu({ onLocale }: { onLocale: (locale: Locale) => void }
           {session?.subscription && <Subscription {...session.subscription} confirm={confirm} />}
           {/* The tab has it in the header. */}
           {view === "panel" && (
-            <label className="grid gap-1 text-sm text-muted">
+            <div className="grid gap-1 text-sm text-muted">
               {tNav("language")}
               <LanguageSelect onLocale={onLocale} className={`${field} text-base text-ink`} />
-            </label>
+            </div>
           )}
           {isSignedIn && <ExternalConsent />}
           {session && (

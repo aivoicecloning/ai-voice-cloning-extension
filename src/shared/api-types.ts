@@ -49,6 +49,8 @@ export type Recording = {
   id: string;
   projectId: string;
   textId: string;
+  /** Missing until the person names the recording. */
+  name: string | null;
   /** What the text is called now. */
   title: string;
   /** Counts the recordings of the text in this language. */

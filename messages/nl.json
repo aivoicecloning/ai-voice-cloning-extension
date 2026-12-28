@@ -197,7 +197,6 @@
     "selected": "Geselecteerd: {count}",
     "selectAll": "Alles selecteren",
     "clearSelection": "Selectie wissen",
-    "textName": "Naam van de tekst",
     "deleteText": "Tekst verwijderen",
     "deleteTextConfirm": "Tekst ‘{name}’ met alle opnamen verwijderen?",
     "deleteTexts": "Geselecteerde teksten verwijderen",

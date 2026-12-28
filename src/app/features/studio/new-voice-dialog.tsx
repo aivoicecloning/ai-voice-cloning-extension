@@ -2,6 +2,7 @@ import { useLocale, useTranslations } from "use-intl";
 import { useEffect, useMemo, useState, type ChangeEvent, type FormEvent } from "react";
 import { Dialog } from "@/components/dialog";
 import { Icon } from "@/components/icons";
+import { ListSelect } from "@/components/list-select";
 import { field, primaryButton, secondaryButton } from "@/components/styles";
 import { useSession } from "@/features/session/session";
 import { api, type Voice } from "@/lib/api";
@@ -35,6 +36,7 @@ export function NewVoiceDialog({ sample, languages, onCreated, onClose }: Props)
   const [source, setSource] = useState<(typeof SOURCES)[number]>(sample ? "upload" : "record");
   const [recording, setRecording] = useState(sample);
   const [name, setName] = useState(sample ? nameFrom(sample) : "");
+  const [language, setLanguage] = useState(() => (languages.includes(locale) ? locale : (sort(languages)[0] ?? "")));
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState("");
 
@@ -76,7 +78,7 @@ export function NewVoiceDialog({ sample, languages, onCreated, onClose }: Props)
       await ensure();
       const voice = await api.createVoice({
         name,
-        language: String(form.get("language")),
+        language,
         transcript: String(form.get("transcript")),
         consentConfirmed: form.has("consent"),
         recording,
@@ -157,16 +159,16 @@ export function NewVoiceDialog({ sample, languages, onCreated, onClose }: Props)
               className={field}
             />
           </label>
-          <label className="grid gap-1.5 text-[15px]">
+          <div className="grid gap-1.5 text-[15px]">
             {t("language")}
-            <select name="language" defaultValue={languages.includes(locale) ? locale : undefined} className={field}>
-              {sort(languages).map((code) => (
-                <option key={code} value={code}>
-                  {nameOf(code)}
-                </option>
-              ))}
-            </select>
-          </label>
+            <ListSelect
+              label={t("language")}
+              value={language}
+              onChange={setLanguage}
+              options={sort(languages).map((code) => ({ value: code, name: nameOf(code) }))}
+              className={field}
+            />
+          </div>
         </div>
 
         <label className="grid gap-1.5 text-[15px]">

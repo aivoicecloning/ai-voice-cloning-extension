@@ -197,7 +197,6 @@
     "selected": "المحدد: {count}",
     "selectAll": "تحديد الكل",
     "clearSelection": "إلغاء التحديد",
-    "textName": "اسم النص",
     "deleteText": "حذف النص",
     "deleteTextConfirm": "هل تريد حذف النص «{name}» مع جميع تسجيلاته؟",
     "deleteTexts": "حذف النصوص المحددة",
