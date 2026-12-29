@@ -40,7 +40,9 @@
     "refund": "İadeler",
     "telegram": "Telegram ile giriş yap",
     "settings": "Hesap ayarları",
-    "manageSubscription": "Aboneliği yönet"
+    "manageSubscription": "Aboneliği yönet",
+    "acceptableUse": "Kabul edilebilir kullanım",
+    "reportAbuse": "Kötüye kullanım bildir / kaldırt"
   },
   "studio": {
     "voices": "Ses",
@@ -119,7 +121,7 @@
     "language": "Kaydın dili",
     "transcript": "Kayıtta ne söyleniyor",
     "transcriptHint": "İsteğe bağlı. Tam sözler, kopyayı aslına daha çok yaklaştırır.",
-    "consent": "Bu benim kendi sesim ya da konuşan kişiden klonlama izni aldım",
+    "consent": "Bu benim kendi sesim ya da konuşan kişiden klonlama için açık izin aldım. <terms>Kullanım koşullarını</terms> ve <use>kabul edilebilir kullanım politikasını</use> kabul ediyor, sesin <privacy>gizlilik politikasına</privacy> göre biyometrik veri olarak işlenmesine rıza gösteriyorum.",
     "save": "Sesi kaydet",
     "saving": "Kaydediliyor…",
     "original": "Orijinal",
@@ -154,7 +156,8 @@
     "tokensPerMonth": "Ayda {tokens, number} token",
     "limitNote": "Her ay tam token sayısıyla başlar, kullanılmayanlar devretmez. Abonelik kendiliğinden yenilenir, istediğiniz zaman iptal edebilirsiniz.",
     "promo": "Promosyon kodu",
-    "signInFirst": "Token satın almak için giriş yapın"
+    "signInFirst": "Token satın almak için giriş yapın",
+    "agreement": "Hizmetin hemen başlamasını istiyorum. Satın alınan tokenlarla ilk üretimi başlattığım anda 14 günlük cayma hakkımı kaybedeceğimi anlıyor, <terms>kullanım koşullarını</terms> ve <refund>iade politikasını</refund> kabul ediyorum."
   },
   "errors": {
     "unknown": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
@@ -194,7 +197,8 @@
     "training_in_progress": "Bu ses zaten eğitiliyor.",
     "training_unavailable": "Ses eğitimi geçici olarak kullanılamıyor.",
     "training_failed": "Ses eğitilemedi. Lütfen daha sonra tekrar deneyin.",
-    "not_enough_speech": "Kayıtta çok az net konuşma var: en az 5 dakika gerekiyor."
+    "not_enough_speech": "Kayıtta çok az net konuşma var: en az 5 dakika gerekiyor.",
+    "terms_required": "Lütfen ödemeden önce onayladığınızı belirtin."
   },
   "projects": {
     "title": "Projeler",

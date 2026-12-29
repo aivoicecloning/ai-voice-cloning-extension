@@ -14,6 +14,7 @@ import { browserCapture, MAX_SECONDS } from "./capture";
 import { useDenoise } from "./use-denoise";
 import { MAX_GAIN, useMicrophoneGain } from "./use-microphone-gain";
 import { useRecorder } from "./use-recorder";
+import { VoiceConsent } from "./voice-consent";
 
 const MIN_SECONDS = 5;
 const MAX_FILE_BYTES = 20 * 1024 * 1024;
@@ -229,10 +230,7 @@ export function NewVoiceDialog({ sample, languages, onCreated, onClose }: Props)
           <span className="text-sm text-muted">{t("transcriptHint")}</span>
         </label>
 
-        <label className="flex gap-3 text-[15px]">
-          <input name="consent" type="checkbox" required className="mt-1 size-4 shrink-0 accent-accent" />
-          {t("consent")}
-        </label>
+        <VoiceConsent />
         <PersonalDataCheckbox />
 
         <p role="alert" className="text-record empty:hidden">

@@ -40,7 +40,9 @@
     "refund": "Pengembalian dana",
     "telegram": "Masuk dengan Telegram",
     "settings": "Pengaturan akun",
-    "manageSubscription": "Kelola langganan"
+    "manageSubscription": "Kelola langganan",
+    "acceptableUse": "Penggunaan yang diizinkan",
+    "reportAbuse": "Laporkan penyalahgunaan / minta penghapusan"
   },
   "studio": {
     "voices": "Suara",
@@ -119,7 +121,7 @@
     "language": "Bahasa rekaman",
     "transcript": "Apa yang diucapkan dalam rekaman",
     "transcriptHint": "Opsional. Kata-kata yang tepat membuat salinan lebih mirip aslinya.",
-    "consent": "Ini suara saya sendiri, atau saya punya izin pemiliknya untuk mengkloningnya",
+    "consent": "Ini suara saya sendiri, atau saya punya izin tegas dari pemiliknya untuk mengkloningnya. Saya menerima <terms>ketentuan penggunaan</terms> dan <use>kebijakan penggunaan yang diizinkan</use>, serta menyetujui pemrosesan suara sebagai data biometrik sesuai <privacy>kebijakan privasi</privacy>.",
     "save": "Simpan suara",
     "saving": "Menyimpan…",
     "original": "Asli",
@@ -154,7 +156,8 @@
     "tokensPerMonth": "{tokens, number} token per bulan",
     "limitNote": "Setiap bulan dimulai dengan jumlah token penuh, sisanya tidak terbawa. Langganan diperpanjang otomatis dan bisa dibatalkan kapan saja.",
     "promo": "Kode promo",
-    "signInFirst": "Masuk untuk membeli token"
+    "signInFirst": "Masuk untuk membeli token",
+    "agreement": "Saya meminta layanan segera dimulai. Saya memahami bahwa hak pembatalan 14 hari hilang begitu saya memulai pembuatan pertama dengan token yang dibeli, dan saya menerima <terms>ketentuan penggunaan</terms> serta <refund>kebijakan pengembalian dana</refund>."
   },
   "errors": {
     "unknown": "Terjadi kesalahan. Silakan coba lagi.",
@@ -194,7 +197,8 @@
     "training_in_progress": "Suara ini sedang dilatih.",
     "training_unavailable": "Pelatihan suara untuk sementara tidak tersedia.",
     "training_failed": "Suara tidak dapat dilatih. Coba lagi nanti.",
-    "not_enough_speech": "Ucapan yang jelas di rekaman terlalu sedikit: perlu minimal 5 menit."
+    "not_enough_speech": "Ucapan yang jelas di rekaman terlalu sedikit: perlu minimal 5 menit.",
+    "terms_required": "Konfirmasikan persetujuan Anda sebelum membayar."
   },
   "projects": {
     "title": "Proyek",

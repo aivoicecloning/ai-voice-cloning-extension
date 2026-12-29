@@ -40,7 +40,9 @@
     "refund": "Palautukset",
     "telegram": "Kirjaudu Telegramilla",
     "settings": "Tilin asetukset",
-    "manageSubscription": "Hallitse tilausta"
+    "manageSubscription": "Hallitse tilausta",
+    "acceptableUse": "Hyväksyttävä käyttö",
+    "reportAbuse": "Ilmoita väärinkäytöstä / poistosta"
   },
   "studio": {
     "voices": "Ääni",
@@ -119,7 +121,7 @@
     "language": "Äänityksen kieli",
     "transcript": "Mitä äänityksessä sanotaan",
     "transcriptHint": "Valinnainen. Tarkat sanat tekevät kopiosta lähemmän alkuperäistä.",
-    "consent": "Tämä on oma ääneni, tai minulla on puhujan lupa kloonata se",
+    "consent": "Tämä on oma ääneni, tai minulla on puhujan nimenomainen lupa kloonata se. Hyväksyn <terms>käyttöehdot</terms> ja <use>hyväksyttävän käytön säännöt</use> ja suostun äänen käsittelyyn biometrisenä tietona <privacy>tietosuojakäytännön</privacy> mukaisesti.",
     "save": "Tallenna ääni",
     "saving": "Tallennetaan…",
     "original": "Alkuperäinen",
@@ -154,7 +156,8 @@
     "tokensPerMonth": "{tokens, number} tokenia kuukaudessa",
     "limitNote": "Joka kuukausi alkaa täydellä tokenmäärällä, eivätkä käyttämättömät siirry. Tilaus uusiutuu itsestään, ja voit perua sen milloin tahansa.",
     "promo": "Alennuskoodi",
-    "signInFirst": "Kirjaudu sisään ostaaksesi tokeneita"
+    "signInFirst": "Kirjaudu sisään ostaaksesi tokeneita",
+    "agreement": "Pyydän aloittamaan palvelun heti. Ymmärrän, että menetän 14 päivän peruuttamisoikeuden, kun käynnistän ensimmäisen luonnin ostetuilla tokeneilla, ja hyväksyn <terms>käyttöehdot</terms> ja <refund>palautuskäytännön</refund>."
   },
   "errors": {
     "unknown": "Jokin meni vikaan. Yritä uudelleen.",
@@ -194,7 +197,8 @@
     "training_in_progress": "Tätä ääntä koulutetaan jo.",
     "training_unavailable": "Äänen koulutus ei ole väliaikaisesti käytettävissä.",
     "training_failed": "Ääntä ei voitu kouluttaa. Yritä myöhemmin uudelleen.",
-    "not_enough_speech": "Äänitteessä on liian vähän selkeää puhetta: sitä tarvitaan vähintään 5 minuuttia."
+    "not_enough_speech": "Äänitteessä on liian vähän selkeää puhetta: sitä tarvitaan vähintään 5 minuuttia.",
+    "terms_required": "Vahvista hyväksyntäsi ennen maksamista."
   },
   "projects": {
     "title": "Projektit",

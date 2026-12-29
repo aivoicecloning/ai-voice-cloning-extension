@@ -40,7 +40,9 @@
     "refund": "Remboursements",
     "telegram": "Se connecter avec Telegram",
     "settings": "Paramètres du compte",
-    "manageSubscription": "Gérer l’abonnement"
+    "manageSubscription": "Gérer l’abonnement",
+    "acceptableUse": "Utilisation acceptable",
+    "reportAbuse": "Signaler un abus / retrait"
   },
   "studio": {
     "voices": "Voix",
@@ -119,7 +121,7 @@
     "language": "Langue de l’enregistrement",
     "transcript": "Ce qui est dit dans l’enregistrement",
     "transcriptHint": "Facultatif. Avec les mots exacts, la copie est plus proche de l’original.",
-    "consent": "C’est ma propre voix, ou la personne m’a autorisé à la cloner",
+    "consent": "C’est ma propre voix, ou la personne m’a expressément autorisé à la cloner. J’accepte les <terms>conditions d’utilisation</terms> et la <use>politique d’utilisation acceptable</use>, et je consens au traitement de la voix comme donnée biométrique selon la <privacy>politique de confidentialité</privacy>.",
     "save": "Enregistrer la voix",
     "saving": "Enregistrement…",
     "original": "Original",
@@ -154,7 +156,8 @@
     "tokensPerMonth": "{tokens, number} jetons par mois",
     "limitNote": "Chaque mois commence avec tous les jetons, ceux qui restent ne sont pas reportés. L’abonnement se renouvelle tout seul et peut être résilié à tout moment.",
     "promo": "Code promo",
-    "signInFirst": "Connectez-vous pour acheter des jetons"
+    "signInFirst": "Connectez-vous pour acheter des jetons",
+    "agreement": "Je demande que le service commence immédiatement. Je reconnais perdre mon droit de rétractation de 14 jours dès que je lance la première génération avec les jetons achetés, et j’accepte les <terms>conditions d’utilisation</terms> et la <refund>politique de remboursement</refund>."
   },
   "errors": {
     "unknown": "Une erreur s’est produite. Veuillez réessayer.",
@@ -194,7 +197,8 @@
     "training_in_progress": "Cette voix est déjà en cours d’entraînement.",
     "training_unavailable": "L’entraînement vocal est temporairement indisponible.",
     "training_failed": "La voix n’a pas pu être entraînée. Réessayez plus tard.",
-    "not_enough_speech": "L’enregistrement contient trop peu de parole claire : il en faut au moins 5 minutes."
+    "not_enough_speech": "L’enregistrement contient trop peu de parole claire : il en faut au moins 5 minutes.",
+    "terms_required": "Veuillez confirmer votre accord avant de payer."
   },
   "projects": {
     "title": "Projets",

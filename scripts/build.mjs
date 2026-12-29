@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { build, loadEnv } from "vite";
@@ -21,7 +21,7 @@ const save = (path, data) => writeFile(`${outDir}/${path}`, JSON.stringify(data,
 
 const { version } = await json("package.json");
 const tag = `v.${version}`;
-const archive = `${env.EXTENSION_RELEASES_DIR}/voice-cloning-extension-${tag}.zip`;
+const archive = `${env.EXTENSION_RELEASES_DIR}/${tag}.zip`;
 if (isRelease) {
   if (!env.EXTENSION_RELEASES_DIR) throw new Error("EXTENSION_RELEASES_DIR is missing, see .env.example");
   if (git("status", "--porcelain")) throw new Error("Commit all changes first: the tag must point to what is released");
@@ -69,7 +69,8 @@ if (isRelease) {
   await mkdir(env.EXTENSION_RELEASES_DIR, { recursive: true });
   // Both Windows and macOS have bsdtar, which writes ZIP files.
   const tar = process.platform === "win32" ? `${process.env.SystemRoot}\\System32\\tar.exe` : "bsdtar";
-  execFileSync(tar, ["-a", "-c", "-f", archive, "-C", outDir, "."]);
+  // Named one by one: with "." the names begin with "./", and the store does not find the manifest.
+  execFileSync(tar, ["-a", "-c", "-f", archive, "-C", outDir, ...(await readdir(outDir))]);
   await rm(outDir, { recursive: true, force: true });
   git("tag", "-a", tag, "-m", `Release ${tag}`);
   console.log(`Ready for the store: ${archive}, tag ${tag}`);

@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { OTHER_SITE, pause, signIn, SITE, sql, start, until } from "./browser.mjs";
 
 /** Orders and the page of the card are replaced, everything between them is real: tabs, the panel, the account. */
 const { browser, worker, origin } = await start();
+const termsVersion = readFileSync("/results/legal-version", "utf8");
 const CARD = `${OTHER_SITE}/about?card`;
 const RETURN = `${SITE}/app?order=1`;
 
@@ -70,6 +72,13 @@ await paywall.getByText("Best value").waitFor();
 assert.equal(await tab.getByText("Not enough tokens").filter({ visible: true }).count(), 1);
 await tab.screenshot({ path: "/results/paywall.png" });
 assert.equal(await buy.innerText(), "Subscribe");
+const agreement = paywall.getByRole("checkbox", { name: /14-day/ });
+assert.equal(await agreement.isChecked(), false);
+await buy.click();
+assert.equal(await agreement.evaluate((box) => box === document.activeElement && box.validationMessage), "Please confirm that you agree before paying.");
+assert.equal(await countOrders(), 0);
+await agreement.check();
+step("nothing is ordered without the agreement to the terms");
 await paywall.getByText("Pay as You Go").click();
 assert.equal(await buy.innerText(), "Buy");
 const preparing = tab.getByRole("dialog", { name: "Preparing payment for the selected plan…" });
@@ -130,7 +139,7 @@ await answer();
 let card = await until("the page of the card opens in a tab", cardPage);
 await until("the page of the card is in front", () => isActive(card));
 assert.equal(await tab.getByRole("dialog").count(), 0);
-const order = { packageId: "payg", locale: "en", returnPath: "/app" };
+const order = { packageId: "payg", locale: "en", returnPath: "/app", termsVersion };
 assert.deepEqual(await worker.evaluate(() => globalThis.orders), [order, order, order]);
 step("without tokens the packages are shown, and the page of the card opens in a new tab, also after a double click");
 
@@ -150,6 +159,7 @@ step("after the payment the person is back, sees the tokens and voices the same 
 
 await setState("pending");
 await tab.getByRole("button", { name: /left$/ }).click();
+await agreement.check();
 await buy.click();
 card = await until("the page of the card opens again", cardPage);
 await card.close();
@@ -162,6 +172,7 @@ await worker.evaluate(() => {
   globalThis.failures = [{ status: 400, code: "promo_refused" }, { status: 400, code: "email_refused" }, { status: 503, code: "service_unavailable" }];
 });
 await paywall.getByLabel("Promo code").fill("MINUS20");
+await agreement.check();
 await buy.click();
 await paywall.getByRole("alert").getByText("This promo code does not exist").waitFor();
 assert.equal(await paywall.getByLabel("Promo code").inputValue(), "MINUS20");
@@ -191,6 +202,7 @@ assert.deepEqual(await worker.evaluate(() => globalThis.orders.at(-1)), {
   email: "other@example.com",
   locale: "en",
   returnPath: "/app",
+  termsVersion,
 });
 step("an address that the payment system refuses can be replaced, and it is not typed twice");
 
@@ -228,6 +240,7 @@ async function buyAsGuest() {
   await page.getByTitle("Buy tokens").click();
   const packages = page.getByRole("dialog", { name: "Buy tokens" });
   const button = packages.getByRole("button", { name: "Subscribe" });
+  await packages.getByRole("checkbox", { name: /14-day/ }).check();
   await button.click();
   const signInFirst = page.getByRole("dialog", { name: "Sign in to buy tokens" });
   await signInFirst.getByRole("button", { name: "Sign in with Google" }).click();

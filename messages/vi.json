@@ -40,7 +40,9 @@
     "refund": "Hoàn tiền",
     "telegram": "Đăng nhập bằng Telegram",
     "settings": "Cài đặt tài khoản",
-    "manageSubscription": "Quản lý gói đăng ký"
+    "manageSubscription": "Quản lý gói đăng ký",
+    "acceptableUse": "Sử dụng được chấp nhận",
+    "reportAbuse": "Báo cáo lạm dụng / yêu cầu gỡ bỏ"
   },
   "studio": {
     "voices": "Giọng nói",
@@ -119,7 +121,7 @@
     "language": "Ngôn ngữ của bản thu",
     "transcript": "Nội dung nói trong bản thu",
     "transcriptHint": "Không bắt buộc. Lời chính xác giúp bản sao giống giọng gốc hơn.",
-    "consent": "Đây là giọng của chính tôi, hoặc tôi được người nói cho phép nhân bản",
+    "consent": "Đây là giọng của chính tôi, hoặc tôi được người nói cho phép rõ ràng để nhân bản. Tôi chấp nhận <terms>điều khoản sử dụng</terms> và <use>chính sách sử dụng được chấp nhận</use>, đồng thời đồng ý cho xử lý giọng nói như dữ liệu sinh trắc học theo <privacy>chính sách quyền riêng tư</privacy>.",
     "save": "Lưu giọng nói",
     "saving": "Đang lưu…",
     "original": "Bản gốc",
@@ -154,7 +156,8 @@
     "tokensPerMonth": "{tokens, number} token mỗi tháng",
     "limitNote": "Mỗi tháng bắt đầu với đủ số token, phần chưa dùng không chuyển sang tháng sau. Gói đăng ký tự gia hạn và bạn có thể hủy bất cứ lúc nào.",
     "promo": "Mã khuyến mãi",
-    "signInFirst": "Đăng nhập để mua token"
+    "signInFirst": "Đăng nhập để mua token",
+    "agreement": "Tôi yêu cầu bắt đầu dịch vụ ngay lập tức. Tôi hiểu rằng mình sẽ mất quyền rút khỏi hợp đồng trong 14 ngày khi bắt đầu lần tạo đầu tiên bằng token đã mua, và tôi chấp nhận <terms>điều khoản sử dụng</terms> cùng <refund>chính sách hoàn tiền</refund>."
   },
   "errors": {
     "unknown": "Đã xảy ra lỗi. Vui lòng thử lại.",
@@ -194,7 +197,8 @@
     "training_in_progress": "Giọng nói này đang được huấn luyện rồi.",
     "training_unavailable": "Tính năng huấn luyện giọng nói tạm thời không khả dụng.",
     "training_failed": "Không thể huấn luyện giọng nói. Vui lòng thử lại sau.",
-    "not_enough_speech": "Bản ghi có quá ít lời nói rõ ràng: cần ít nhất 5 phút."
+    "not_enough_speech": "Bản ghi có quá ít lời nói rõ ràng: cần ít nhất 5 phút.",
+    "terms_required": "Vui lòng xác nhận bạn đồng ý trước khi thanh toán."
   },
   "projects": {
     "title": "Dự án",

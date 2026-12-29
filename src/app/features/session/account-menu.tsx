@@ -5,7 +5,7 @@ import { Dropdown } from "@/components/dropdown";
 import { Icon } from "@/components/icons";
 import { field, secondaryButton } from "@/components/styles";
 import { useErrorText } from "@/lib/use-error-text";
-import { FREE_LIMITS, SITE_URL } from "@/shared/config";
+import { CONTACT_EMAIL, FREE_LIMITS, SITE_URL } from "@/shared/config";
 import { view } from "@/lib/view";
 import { sitePath, type Locale } from "@/shared/locales";
 import { LanguageSelect } from "../language-select";
@@ -19,8 +19,9 @@ const item = "rounded-lg px-2 py-2 text-start transition-colors hover:bg-accent-
 const SITE_PAGES = [
   { key: "contact", path: "/account/support" },
   { key: "terms", path: "/terms" },
-  { key: "privacy", path: "/privacy" },
+  { key: "acceptableUse", path: "/acceptable-use" },
   { key: "refund", path: "/refund" },
+  { key: "privacy", path: "/privacy" },
 ] as const;
 
 export function AccountMenu({ onLocale }: { onLocale: (locale: Locale) => void }) {
@@ -112,6 +113,11 @@ export function AccountMenu({ onLocale }: { onLocale: (locale: Locale) => void }
                 {t(key)}
               </a>
             ))}
+            {CONTACT_EMAIL && (
+              <a href={`mailto:${CONTACT_EMAIL}?subject=Report%20Abuse%20%2F%20Takedown`} className={item}>
+                {t("reportAbuse")}
+              </a>
+            )}
           </div>
           {error !== undefined && (
             <p role="alert" className="text-sm text-record">

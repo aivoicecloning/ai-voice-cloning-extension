@@ -40,7 +40,9 @@
     "refund": "Rückerstattung",
     "telegram": "Mit Telegram anmelden",
     "settings": "Kontoeinstellungen",
-    "manageSubscription": "Abo verwalten"
+    "manageSubscription": "Abo verwalten",
+    "acceptableUse": "Zulässige Nutzung",
+    "reportAbuse": "Missbrauch melden / Löschung"
   },
   "studio": {
     "voices": "Stimme",
@@ -119,7 +121,7 @@
     "language": "Sprache der Aufnahme",
     "transcript": "Was in der Aufnahme gesagt wird",
     "transcriptHint": "Optional. Mit dem genauen Wortlaut kommt die Kopie dem Original näher.",
-    "consent": "Das ist meine eigene Stimme, oder ich habe die Erlaubnis der Person, sie zu klonen",
+    "consent": "Das ist meine eigene Stimme, oder ich habe die ausdrückliche Erlaubnis der Person, sie zu klonen. Ich akzeptiere die <terms>Nutzungsbedingungen</terms> und die <use>Richtlinie zur zulässigen Nutzung</use> und willige in die Verarbeitung der Stimme als biometrische Daten gemäß der <privacy>Datenschutzerklärung</privacy> ein.",
     "save": "Stimme speichern",
     "saving": "Wird gespeichert…",
     "original": "Original",
@@ -154,7 +156,8 @@
     "tokensPerMonth": "{tokens, number} Token im Monat",
     "limitNote": "Jeder Monat beginnt mit der vollen Zahl an Token, nicht genutzte verfallen. Das Abo verlängert sich automatisch und ist jederzeit kündbar.",
     "promo": "Gutscheincode",
-    "signInFirst": "Melden Sie sich an, um Token zu kaufen"
+    "signInFirst": "Melden Sie sich an, um Token zu kaufen",
+    "agreement": "Ich verlange, dass der Dienst sofort beginnt. Mir ist bekannt, dass mein 14-tägiges Widerrufsrecht erlischt, sobald ich die erste Aufnahme mit den gekauften Token starte, und ich akzeptiere die <terms>Nutzungsbedingungen</terms> und die <refund>Rückerstattungsrichtlinie</refund>."
   },
   "errors": {
     "unknown": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
@@ -194,7 +197,8 @@
     "training_in_progress": "Diese Stimme wird bereits trainiert.",
     "training_unavailable": "Stimmentraining ist vorübergehend nicht verfügbar.",
     "training_failed": "Die Stimme konnte nicht trainiert werden. Bitte versuchen Sie es später erneut.",
-    "not_enough_speech": "Die Aufnahme enthält zu wenig klare Sprache: Mindestens 5 Minuten sind nötig."
+    "not_enough_speech": "Die Aufnahme enthält zu wenig klare Sprache: Mindestens 5 Minuten sind nötig.",
+    "terms_required": "Bitte bestätigen Sie vor der Zahlung Ihre Zustimmung."
   },
   "projects": {
     "title": "Projekte",

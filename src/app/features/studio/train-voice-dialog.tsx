@@ -9,6 +9,7 @@ import { api, type Voice, type VoiceTraining } from "@/lib/api";
 import { SAMPLE_TYPES } from "@/lib/audio";
 import { useLoad } from "@/lib/use-load";
 import { useErrorText } from "@/lib/use-error-text";
+import { VoiceConsent } from "./voice-consent";
 
 const MAX_FILE_BYTES = 95 * 1024 * 1024;
 const POLL_MS = 15_000;
@@ -128,10 +129,7 @@ export function TrainVoiceDialog({ voice, onChange, onClose }: Props) {
                 className="sr-only"
               />
             </label>
-            <label className="flex gap-3 text-[15px]">
-              <input type="checkbox" name="consent" required className="mt-1 size-4 shrink-0 accent-accent" />
-              {tVoice("consent")}
-            </label>
+            <VoiceConsent />
             <PersonalDataCheckbox />
             <button type="submit" disabled={!recording || isTooLarge || isSending} className={primaryButton}>
               {isSending ? t("sending") : t("start")}

@@ -40,7 +40,9 @@
     "refund": "Mga refund",
     "telegram": "Mag-sign in gamit ang Telegram",
     "settings": "Mga setting ng account",
-    "manageSubscription": "Pamahalaan ang subscription"
+    "manageSubscription": "Pamahalaan ang subscription",
+    "acceptableUse": "Katanggap-tanggap na paggamit",
+    "reportAbuse": "Mag-ulat ng pang-aabuso / ipaalis"
   },
   "studio": {
     "voices": "Boses",
@@ -119,7 +121,7 @@
     "language": "Wika ng recording",
     "transcript": "Ang sinasabi sa recording",
     "transcriptHint": "Opsyonal. Mas nagiging kahawig ng orihinal ang kopya kapag eksakto ang mga salita.",
-    "consent": "Boses ko ito, o may pahintulot ako ng nagsasalita na i-clone ito",
+    "consent": "Boses ko ito, o may tahasang pahintulot ako ng nagsasalita na i-clone ito. Tinatanggap ko ang <terms>mga tuntunin ng paggamit</terms> at ang <use>patakaran sa katanggap-tanggap na paggamit</use>, at pumapayag akong iproseso ang boses bilang biometric data ayon sa <privacy>patakaran sa privacy</privacy>.",
     "save": "I-save ang boses",
     "saving": "Sine-save…",
     "original": "Orihinal",
@@ -154,7 +156,8 @@
     "tokensPerMonth": "{tokens, number} token kada buwan",
     "limitNote": "Nagsisimula ang bawat buwan sa buong bilang ng token, at hindi naililipat ang hindi nagamit. Kusang nagre-renew ang subscription at puwede mo itong kanselahin anumang oras.",
     "promo": "Promo code",
-    "signInFirst": "Mag-sign in para bumili ng token"
+    "signInFirst": "Mag-sign in para bumili ng token",
+    "agreement": "Hinihiling kong simulan agad ang serbisyo. Nauunawaan kong mawawala ang 14 na araw kong karapatang umatras sa sandaling simulan ko ang unang paggawa gamit ang mga biniling token, at tinatanggap ko ang <terms>mga tuntunin ng paggamit</terms> at ang <refund>patakaran sa refund</refund>."
   },
   "errors": {
     "unknown": "May nangyaring mali. Pakisubukan ulit.",
@@ -194,7 +197,8 @@
     "training_in_progress": "Ang boses na ito ay kasalukuyang nire-train na.",
     "training_unavailable": "Pansamantalang hindi available ang voice training.",
     "training_failed": "Hindi nasanay ang boses. Pakisubukang muli mamaya.",
-    "not_enough_speech": "Masyadong kaunti ang malinaw na pagsasalita sa recording: kailangan ng hindi bababa sa 5 minuto."
+    "not_enough_speech": "Masyadong kaunti ang malinaw na pagsasalita sa recording: kailangan ng hindi bababa sa 5 minuto.",
+    "terms_required": "Pakikumpirma na sumasang-ayon ka bago magbayad."
   },
   "projects": {
     "title": "Mga proyekto",

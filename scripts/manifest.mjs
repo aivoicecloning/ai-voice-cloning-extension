@@ -16,8 +16,8 @@ export function createManifest({ version, siteUrl, key }) {
     content_security_policy: { extension_pages: "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'" },
     side_panel: { default_path: "panel.html" },
     content_scripts: [{ matches: [site], js: ["site.js"], run_at: "document_start" }],
-    // activeTab opens a page only after a click in the menu, so there is no access to all websites.
+    // All websites, so the selected text is read inside frames of other websites too.
     permissions: ["sidePanel", "contextMenus", "storage", "identity", "activeTab", "scripting"],
-    host_permissions: [site],
+    host_permissions: ["<all_urls>"],
   };
 }

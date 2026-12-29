@@ -40,7 +40,9 @@
     "refund": "Refusjon",
     "telegram": "Logg inn med Telegram",
     "settings": "Kontoinnstillinger",
-    "manageSubscription": "Administrer abonnement"
+    "manageSubscription": "Administrer abonnement",
+    "acceptableUse": "Akseptabel bruk",
+    "reportAbuse": "Meld misbruk / fjerning"
   },
   "studio": {
     "voices": "Stemme",
@@ -119,7 +121,7 @@
     "language": "Opptakets språk",
     "transcript": "Hva som blir sagt i opptaket",
     "transcriptHint": "Valgfritt. Med de nøyaktige ordene blir kopien likere originalen.",
-    "consent": "Dette er min egen stemme, eller jeg har personens tillatelse til å klone den",
+    "consent": "Dette er min egen stemme, eller jeg har personens uttrykkelige tillatelse til å klone den. Jeg godtar <terms>bruksvilkårene</terms> og <use>retningslinjene for akseptabel bruk</use> og samtykker i at stemmen behandles som biometriske data etter <privacy>personvernerklæringen</privacy>.",
     "save": "Lagre stemmen",
     "saving": "Lagrer…",
     "original": "Original",
@@ -154,7 +156,8 @@
     "tokensPerMonth": "{tokens, number} tokens i måneden",
     "limitNote": "Hver måned starter med fullt antall tokens, og ubrukte overføres ikke. Abonnementet fornyes automatisk, og du kan si det opp når som helst.",
     "promo": "Rabattkode",
-    "signInFirst": "Logg inn for å kjøpe tokens"
+    "signInFirst": "Logg inn for å kjøpe tokens",
+    "agreement": "Jeg ber om at tjenesten starter med en gang. Jeg er klar over at jeg mister angreretten på 14 dager så snart jeg starter den første genereringen med de kjøpte tokens, og jeg godtar <terms>bruksvilkårene</terms> og <refund>refusjonsreglene</refund>."
   },
   "errors": {
     "unknown": "Noe gikk galt. Prøv igjen.",
@@ -194,7 +197,8 @@
     "training_in_progress": "Denne stemmen trenes allerede.",
     "training_unavailable": "Stemmetrening er midlertidig utilgjengelig.",
     "training_failed": "Stemmen kunne ikke trenes. Prøv igjen senere.",
-    "not_enough_speech": "Det er for lite tydelig tale i opptaket: det trengs minst 5 minutter."
+    "not_enough_speech": "Det er for lite tydelig tale i opptaket: det trengs minst 5 minutter.",
+    "terms_required": "Bekreft at du godtar før du betaler."
   },
   "projects": {
     "title": "Prosjekter",

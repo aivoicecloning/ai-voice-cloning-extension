@@ -9,6 +9,7 @@ import { api, ApiError } from "@/lib/api";
 import { useErrorText } from "@/lib/use-error-text";
 import { useLoad } from "@/lib/use-load";
 import { openPayment } from "@/lib/view";
+import { LEGAL_VERSION } from "@/shared/config";
 import { sitePath } from "@/shared/locales";
 import { PlanPicker } from "./plan-picker";
 import { isSubscription, suggestCurrency, type Choice } from "./plans";
@@ -61,6 +62,7 @@ export function Paywall({ onClose }: { onClose: () => void }) {
           returnPath: sitePath(locale, "/app"),
           email,
           locale,
+          termsVersion: LEGAL_VERSION,
         });
         if (isCancelled()) return;
         await openPayment(orderId, url);

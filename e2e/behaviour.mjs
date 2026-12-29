@@ -75,7 +75,7 @@ await again.getByRole("button", { name: "Pause" }).first().waitFor();
 const tokens = again.locator("header p").first();
 await tokens.getByText("Costs 23 tokens").waitFor();
 await until("the tokens are taken", async () => (await tokens.innerText()).includes("2,977 left"));
-await again.locator("header").getByRole("button", { name: "Language" }).click();
+await again.locator("header").getByRole("button", { name: "Language", exact: true }).click();
 await again.getByRole("option", { name: "Deutsch" }).click();
 await again.getByRole("button", { name: "Sprache" }).or(again.getByRole("heading", { name: "Stimme" })).first().waitFor();
 await again.locator("header").getByRole("button", { name: "Sprache" }).click();
@@ -357,5 +357,24 @@ await until("the icon closes the tab", () => !appTab());
 step("the button of the panel returns to the tab, and the icon works with the tab again");
 
 assert.deepEqual(errors, []);
+
+// --- The end
+await pause(600);
+pressIcon();
+const last = await until("the tab opens for the last time", appTab);
+await last.getByRole("button", { name: "Language", exact: true }).click();
+await last.getByRole("option", { name: "Русский" }).click();
+await until("the menu speaks Russian", async () => (await worker.evaluate(() => chrome.storage.local.get("locale"))).locale === "ru");
+await pause(300);
+await worker.evaluate(() => void chrome.management.uninstallSelf());
+const farewell = await until("a page asks why the extension was removed", () =>
+  browser.pages().find((one) => one.url() === `${SITE}/ru/uninstall`),
+);
+await farewell.getByRole("textbox").fill("Проверка: больше не нужно");
+await farewell.locator("main button[type=submit]").click();
+await farewell.locator("main").getByRole("status").waitFor();
+assert.equal(sql(`SELECT count(*) FROM support.uninstall_feedback WHERE "Text"='Проверка: больше не нужно' AND "Locale"='ru'`), "1");
+step("after the removal the website asks for the reason in the language of the extension and saves it");
+
 await browser.close();
 console.log("All steps passed");

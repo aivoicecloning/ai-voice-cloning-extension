@@ -30,7 +30,7 @@ async function readSelection(tabId: number, info: chrome.contextMenus.OnClickDat
     });
     if (result?.trim()) return result;
   } catch {
-    // Chrome does not let extensions into its own pages, PDF files and frames of other websites.
+    // Chrome does not let extensions into its own pages, its store and PDF files.
   }
   return info.selectionText ?? "";
 }

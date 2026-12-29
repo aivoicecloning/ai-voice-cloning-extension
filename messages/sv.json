@@ -40,7 +40,9 @@
     "refund": "Återbetalning",
     "telegram": "Logga in med Telegram",
     "settings": "Kontoinställningar",
-    "manageSubscription": "Hantera abonnemang"
+    "manageSubscription": "Hantera abonnemang",
+    "acceptableUse": "Godtagbar användning",
+    "reportAbuse": "Anmäl missbruk / borttagning"
   },
   "studio": {
     "voices": "Röst",
@@ -119,7 +121,7 @@
     "language": "Inspelningens språk",
     "transcript": "Vad som sägs i inspelningen",
     "transcriptHint": "Valfritt. Med de exakta orden blir kopian mer lik originalet.",
-    "consent": "Det här är min egen röst, eller så har jag personens tillåtelse att klona den",
+    "consent": "Det här är min egen röst, eller så har jag personens uttryckliga tillåtelse att klona den. Jag godkänner <terms>användarvillkoren</terms> och <use>policyn för godtagbar användning</use> och samtycker till att rösten behandlas som biometriska uppgifter enligt <privacy>integritetspolicyn</privacy>.",
     "save": "Spara rösten",
     "saving": "Sparar…",
     "original": "Original",
@@ -154,7 +156,8 @@
     "tokensPerMonth": "{tokens, number} tokens i månaden",
     "limitNote": "Varje månad börjar med alla tokens, och oanvända följer inte med. Abonnemanget förnyas av sig självt och du kan säga upp det när som helst.",
     "promo": "Rabattkod",
-    "signInFirst": "Logga in för att köpa tokens"
+    "signInFirst": "Logga in för att köpa tokens",
+    "agreement": "Jag ber er att starta tjänsten direkt. Jag förstår att jag förlorar min ångerrätt på 14 dagar så snart jag startar den första genereringen med de köpta tokens, och jag godkänner <terms>användarvillkoren</terms> och <refund>återbetalningspolicyn</refund>."
   },
   "errors": {
     "unknown": "Något gick fel. Försök igen.",
@@ -194,7 +197,8 @@
     "training_in_progress": "Den här rösten tränas redan.",
     "training_unavailable": "Röstträning är tillfälligt otillgänglig.",
     "training_failed": "Rösten kunde inte tränas. Försök igen senare.",
-    "not_enough_speech": "Det finns för lite tydligt tal i inspelningen: minst 5 minuter behövs."
+    "not_enough_speech": "Det finns för lite tydligt tal i inspelningen: minst 5 minuter behövs.",
+    "terms_required": "Bekräfta att du godkänner innan du betalar."
   },
   "projects": {
     "title": "Projekt",

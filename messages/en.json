@@ -40,7 +40,9 @@
     "refund": "Refunds",
     "telegram": "Sign in with Telegram",
     "settings": "Account settings",
-    "manageSubscription": "Manage subscription"
+    "manageSubscription": "Manage subscription",
+    "acceptableUse": "Acceptable use",
+    "reportAbuse": "Report abuse / Takedown"
   },
   "studio": {
     "voices": "Voice",
@@ -119,7 +121,7 @@
     "language": "Language of the recording",
     "transcript": "What is said in the recording",
     "transcriptHint": "Optional. The exact words make the copy closer to the original.",
-    "consent": "This is my own voice, or I have the speaker’s permission to clone it",
+    "consent": "This is my own voice, or I have the speaker’s explicit permission to clone it. I accept the <terms>Terms</terms> and the <use>Acceptable Use Policy</use> and agree to the processing of the voice as biometric data under the <privacy>Privacy Policy</privacy>.",
     "save": "Save the voice",
     "saving": "Saving…",
     "original": "Original",
@@ -154,7 +156,8 @@
     "tokensPerMonth": "{tokens, number} tokens a month",
     "limitNote": "Every month starts with the full number of tokens, unused ones do not carry over. The subscription renews by itself, you can cancel it at any time.",
     "promo": "Promo code",
-    "signInFirst": "Sign in to buy tokens"
+    "signInFirst": "Sign in to buy tokens",
+    "agreement": "I ask you to start the service immediately. I understand that I lose the 14-day right of withdrawal as soon as I start the first generation with the purchased tokens, and I accept the <terms>Terms</terms> and the <refund>Refund Policy</refund>."
   },
   "errors": {
     "unknown": "Something went wrong. Please try again.",
@@ -194,7 +197,8 @@
     "training_in_progress": "This voice is already being trained.",
     "training_unavailable": "Voice training is temporarily unavailable.",
     "training_failed": "The voice could not be trained. Please try again later.",
-    "not_enough_speech": "There is too little clear speech in the recording: at least 5 minutes are needed."
+    "not_enough_speech": "There is too little clear speech in the recording: at least 5 minutes are needed.",
+    "terms_required": "Please confirm that you agree before paying."
   },
   "projects": {
     "title": "Projects",

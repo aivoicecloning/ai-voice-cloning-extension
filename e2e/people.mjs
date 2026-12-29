@@ -231,7 +231,7 @@ async function uploadVoice() {
   assert.ok(await dialog.evaluate((e) => e.scrollWidth <= e.clientWidth), "a long name of a file widens the window");
   await page.screenshot({ path: "/results/panel-new-voice.png" });
   await save.click();
-  await dialog.getByRole("checkbox", { name: "my own voice" }).and(page.locator(":invalid")).check();
+  await dialog.getByRole("checkbox", { name: /my own voice/ }).and(page.locator(":invalid")).check();
   await save.click();
   await dialog.waitFor({ state: "detached" });
   assert.equal(await voices.getByRole("radio", { name: /^Interview_with/ }).isChecked(), true);

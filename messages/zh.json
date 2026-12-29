@@ -40,7 +40,9 @@
     "refund": "退款",
     "telegram": "用 Telegram 登录",
     "settings": "账户设置",
-    "manageSubscription": "管理订阅"
+    "manageSubscription": "管理订阅",
+    "acceptableUse": "可接受使用",
+    "reportAbuse": "举报滥用 / 请求移除"
   },
   "studio": {
     "voices": "声音",
@@ -119,7 +121,7 @@
     "language": "录音的语言",
     "transcript": "录音里说了什么",
     "transcriptHint": "选填。文字越准确，克隆的声音越像原声。",
-    "consent": "这是我自己的声音，或者我已获得说话人的许可来克隆它",
+    "consent": "这是我自己的声音，或者我已获得说话人的明确许可来克隆它。我接受<terms>使用条款</terms>和<use>可接受使用政策</use>，并同意按照<privacy>隐私政策</privacy>将声音作为生物识别数据处理。",
     "save": "保存声音",
     "saving": "正在保存…",
     "original": "原始录音",
@@ -154,7 +156,8 @@
     "tokensPerMonth": "每月 {tokens, number} 个代币",
     "limitNote": "每月都会重新获得全部代币，未用完的不会累积。订阅自动续订，可随时取消。",
     "promo": "优惠码",
-    "signInFirst": "登录后购买代币"
+    "signInFirst": "登录后购买代币",
+    "agreement": "我要求立即开始提供服务。我明白，一旦我用所购代币启动第一次生成，便失去 14 天的撤销权，并接受<terms>使用条款</terms>和<refund>退款政策</refund>。"
   },
   "errors": {
     "unknown": "出了点问题，请重试。",
@@ -194,7 +197,8 @@
     "training_in_progress": "该声音正在训练中。",
     "training_unavailable": "语音训练暂时不可用。",
     "training_failed": "声音训练失败，请稍后再试。",
-    "not_enough_speech": "录音中清晰的讲话太少，至少需要 5 分钟。"
+    "not_enough_speech": "录音中清晰的讲话太少，至少需要 5 分钟。",
+    "terms_required": "请在付款前确认你同意。"
   },
   "projects": {
     "title": "项目",

@@ -23,6 +23,9 @@ const manifest = JSON.parse(readFileSync("test-results/dist/manifest.json", "utf
 manifest.commands = { _execute_action: { suggested_key: { default: "Alt+Shift+V" } } };
 writeFileSync("test-results/dist/manifest.json", JSON.stringify(manifest));
 
+const [, legalVersion] = readFileSync("src/shared/config.ts", "utf8").match(/LEGAL_VERSION = "(.+)"/);
+writeFileSync("test-results/legal-version", legalVersion);
+
 run("docker", ["build", "-q", "-t", "voice-extension-e2e", "e2e"]);
 const scenario = ([name, ...args]) =>
   new Promise((done) => {

@@ -40,7 +40,9 @@
     "refund": "返金",
     "telegram": "Telegram でログイン",
     "settings": "アカウント設定",
-    "manageSubscription": "定期購入を管理"
+    "manageSubscription": "定期購入を管理",
+    "acceptableUse": "利用ポリシー",
+    "reportAbuse": "不正利用の報告・削除依頼"
   },
   "studio": {
     "voices": "声",
@@ -119,7 +121,7 @@
     "language": "録音の言語",
     "transcript": "録音で話している内容",
     "transcriptHint": "任意です。正確な言葉があると、より元の声に近づきます。",
-    "consent": "これは自分の声です。または、本人からクローンの許可を得ています",
+    "consent": "これは自分の声です。または、話者本人からクローンの明確な許可を得ています。<terms>利用規約</terms>と<use>利用ポリシー</use>に同意し、<privacy>プライバシーポリシー</privacy>に従って声が生体データとして処理されることに同意します。",
     "save": "声を保存",
     "saving": "保存中…",
     "original": "オリジナル",
@@ -154,7 +156,8 @@
     "tokensPerMonth": "毎月 {tokens, number} トークン",
     "limitNote": "毎月、すべてのトークンが新しく付与されます。使わなかった分は繰り越されません。自動で更新され、いつでも解約できます。",
     "promo": "プロモコード",
-    "signInFirst": "ログインしてトークンを購入"
+    "signInFirst": "ログインしてトークンを購入",
+    "agreement": "サービスを直ちに開始するよう依頼します。購入したトークンで最初の音声の作成を始めた時点で、14 日間の撤回権を失うことを理解し、<terms>利用規約</terms>と<refund>返金ポリシー</refund>に同意します。"
   },
   "errors": {
     "unknown": "問題が発生しました。もう一度お試しください。",
@@ -194,7 +197,8 @@
     "training_in_progress": "この音声はすでにトレーニング中です。",
     "training_unavailable": "音声トレーニングは一時的に利用できません。",
     "training_failed": "声をトレーニングできませんでした。しばらくしてからもう一度お試しください。",
-    "not_enough_speech": "はっきり聞き取れる話し声が足りません。5 分以上必要です。"
+    "not_enough_speech": "はっきり聞き取れる話し声が足りません。5 分以上必要です。",
+    "terms_required": "お支払いの前に、同意の確認をお願いします。"
   },
   "projects": {
     "title": "プロジェクト",

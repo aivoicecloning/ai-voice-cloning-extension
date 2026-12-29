@@ -40,7 +40,9 @@
     "refund": "Reembolsos",
     "telegram": "Entrar com o Telegram",
     "settings": "Configurações da conta",
-    "manageSubscription": "Gerenciar assinatura"
+    "manageSubscription": "Gerenciar assinatura",
+    "acceptableUse": "Uso aceitável",
+    "reportAbuse": "Denunciar abuso / remoção"
   },
   "studio": {
     "voices": "Voz",
@@ -119,7 +121,7 @@
     "language": "Idioma da gravação",
     "transcript": "O que é dito na gravação",
     "transcriptHint": "Opcional. Com as palavras exatas, a cópia fica mais próxima do original.",
-    "consent": "Esta é a minha própria voz ou tenho permissão da pessoa para cloná-la",
+    "consent": "Esta é a minha própria voz ou tenho permissão expressa da pessoa para cloná-la. Aceito os <terms>termos de uso</terms> e a <use>política de uso aceitável</use> e concordo com o tratamento da voz como dado biométrico conforme a <privacy>política de privacidade</privacy>.",
     "save": "Salvar a voz",
     "saving": "Salvando…",
     "original": "Original",
@@ -154,7 +156,8 @@
     "tokensPerMonth": "{tokens, number} tokens por mês",
     "limitNote": "Cada mês começa com todos os tokens, e os não usados não se acumulam. A assinatura se renova sozinha e você pode cancelá-la quando quiser.",
     "promo": "Código promocional",
-    "signInFirst": "Entre para comprar tokens"
+    "signInFirst": "Entre para comprar tokens",
+    "agreement": "Peço que o serviço comece imediatamente. Entendo que perco o direito de arrependimento de 14 dias assim que iniciar a primeira geração com os tokens comprados e aceito os <terms>termos de uso</terms> e a <refund>política de reembolso</refund>."
   },
   "errors": {
     "unknown": "Algo deu errado. Tente novamente.",
@@ -194,7 +197,8 @@
     "training_in_progress": "Esta voz já está sendo treinada.",
     "training_unavailable": "O treinamento de voz está temporariamente indisponível.",
     "training_failed": "Não foi possível treinar a voz. Tente novamente mais tarde.",
-    "not_enough_speech": "Há pouca fala clara na gravação: são necessários pelo menos 5 minutos."
+    "not_enough_speech": "Há pouca fala clara na gravação: são necessários pelo menos 5 minutos.",
+    "terms_required": "Confirme que você concorda antes de pagar."
   },
   "projects": {
     "title": "Projetos",

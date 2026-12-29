@@ -27,6 +27,11 @@ that sends selected text from any website to a project.
 - The account is shared with the website: whoever has signed in there is signed in here. Telegram works only that way, the
   button leads to the website. API keys and settings are there as well.
 
+- After the installation the page `/welcome` of the website opens and shows how to pin the icon. After the removal Chrome
+  opens `/uninstall`, where the person can say why.
+- Nothing is cloned, trained or sold without a ticked agreement to the documents of the website. An order carries their
+  version, `LEGAL_VERSION` in `src/shared/config.ts`: change it together with the one of the website.
+
 ## Run
 
 ```bash
@@ -37,8 +42,9 @@ pnpm build
 
 Open `chrome://extensions`, turn on the developer mode, press "Load unpacked" and choose the folder `dist`.
 
-Signing in needs `https://<extension id>.chromiumapp.org/` among the authorized redirect URIs of the Google client. The
-identifier of a local build is fixed by `EXTENSION_KEY`; the store gives its own, so its address has to be added too.
+The identifier in the Chrome Web Store is `hgokaclcmmgklkhoojpniamomgbmmgfb`. A local build has the same one with the public
+key of the store in `EXTENSION_KEY` (Developer Dashboard, Package, View public key). Signing in needs
+`https://hgokaclcmmgklkhoojpniamomgbmmgfb.chromiumapp.org/` among the authorized redirect URIs of the Google client.
 
 ## Structure
 
@@ -77,7 +83,7 @@ pnpm test:e2e   # needs Docker and a running service, see e2e/run.mjs
 
 1. Set `version` in `package.json`, for example `0.0.1`. The manifest takes it from there.
 2. Commit everything.
-3. `pnpm release` puts `voice-cloning-extension-v.0.0.1.zip` for the Chrome Web Store into `EXTENSION_RELEASES_DIR` and
+3. `pnpm release` puts `v.0.0.1.zip` for the Chrome Web Store into `EXTENSION_RELEASES_DIR` and
    sets the tag `v.0.0.1` on the commit. It refuses to run with uncommitted changes or a version that is already released.
 4. `git push origin v.0.0.1`
 

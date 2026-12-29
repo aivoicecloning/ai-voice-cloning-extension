@@ -40,7 +40,9 @@
     "refund": "Zwroty",
     "telegram": "Zaloguj się przez Telegram",
     "settings": "Ustawienia konta",
-    "manageSubscription": "Zarządzaj subskrypcją"
+    "manageSubscription": "Zarządzaj subskrypcją",
+    "acceptableUse": "Dopuszczalne użytkowanie",
+    "reportAbuse": "Zgłoś nadużycie / usunięcie"
   },
   "studio": {
     "voices": "Głos",
@@ -119,7 +121,7 @@
     "language": "Język próbki",
     "transcript": "Co jest powiedziane w nagraniu",
     "transcriptHint": "Opcjonalnie. Dokładne słowa sprawiają, że kopia jest bliższa oryginałowi.",
-    "consent": "To mój własny głos albo mam zgodę tej osoby na jego sklonowanie",
+    "consent": "To mój własny głos albo mam wyraźną zgodę tej osoby na jego sklonowanie. Akceptuję <terms>regulamin</terms> i <use>zasady dopuszczalnego użytkowania</use> oraz zgadzam się na przetwarzanie głosu jako danych biometrycznych zgodnie z <privacy>polityką prywatności</privacy>.",
     "save": "Zapisz głos",
     "saving": "Zapisywanie…",
     "original": "Oryginał",
@@ -154,7 +156,8 @@
     "tokensPerMonth": "{tokens, number} tokenów miesięcznie",
     "limitNote": "Każdy miesiąc zaczyna się z pełną liczbą tokenów, niewykorzystane nie przechodzą dalej. Subskrypcja odnawia się sama i możesz ją anulować w każdej chwili.",
     "promo": "Kod promocyjny",
-    "signInFirst": "Zaloguj się, aby kupić tokeny"
+    "signInFirst": "Zaloguj się, aby kupić tokeny",
+    "agreement": "Proszę o natychmiastowe rozpoczęcie usługi. Rozumiem, że tracę prawo odstąpienia od umowy w ciągu 14 dni, gdy tylko uruchomię pierwsze generowanie za kupione tokeny, oraz akceptuję <terms>regulamin</terms> i <refund>zasady zwrotów</refund>."
   },
   "errors": {
     "unknown": "Coś poszło nie tak. Spróbuj ponownie.",
@@ -194,7 +197,8 @@
     "training_in_progress": "Ten głos jest już trenowany.",
     "training_unavailable": "Trening głosu jest chwilowo niedostępny.",
     "training_failed": "Nie udało się wytrenować głosu. Spróbuj ponownie później.",
-    "not_enough_speech": "W nagraniu jest za mało wyraźnej mowy: potrzeba co najmniej 5 minut."
+    "not_enough_speech": "W nagraniu jest za mało wyraźnej mowy: potrzeba co najmniej 5 minut.",
+    "terms_required": "Przed zapłatą potwierdź swoją zgodę."
   },
   "projects": {
     "title": "Projekty",

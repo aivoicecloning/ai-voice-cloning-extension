@@ -40,7 +40,9 @@
     "refund": "Refusion",
     "telegram": "Log ind med Telegram",
     "settings": "Kontoindstillinger",
-    "manageSubscription": "Administrer abonnement"
+    "manageSubscription": "Administrer abonnement",
+    "acceptableUse": "Acceptabel brug",
+    "reportAbuse": "Anmeld misbrug / fjernelse"
   },
   "studio": {
     "voices": "Stemme",
@@ -119,7 +121,7 @@
     "language": "Optagelsens sprog",
     "transcript": "Hvad der siges i optagelsen",
     "transcriptHint": "Valgfrit. Med de præcise ord kommer kopien tættere på originalen.",
-    "consent": "Det er min egen stemme, eller jeg har personens tilladelse til at klone den",
+    "consent": "Det er min egen stemme, eller jeg har personens udtrykkelige tilladelse til at klone den. Jeg accepterer <terms>brugsvilkårene</terms> og <use>politikken for acceptabel brug</use> og giver samtykke til, at stemmen behandles som biometriske data efter <privacy>privatlivspolitikken</privacy>.",
     "save": "Gem stemmen",
     "saving": "Gemmer…",
     "original": "Original",
@@ -154,7 +156,8 @@
     "tokensPerMonth": "{tokens, number} tokens om måneden",
     "limitNote": "Hver måned starter med det fulde antal tokens, og ubrugte overføres ikke. Abonnementet fornyes automatisk, og du kan opsige det når som helst.",
     "promo": "Rabatkode",
-    "signInFirst": "Log ind for at købe tokens"
+    "signInFirst": "Log ind for at købe tokens",
+    "agreement": "Jeg beder om, at tjenesten starter med det samme. Jeg er klar over, at jeg mister min fortrydelsesret på 14 dage, så snart jeg starter den første generering med de købte tokens, og jeg accepterer <terms>brugsvilkårene</terms> og <refund>refusionspolitikken</refund>."
   },
   "errors": {
     "unknown": "Noget gik galt. Prøv igen.",
@@ -194,7 +197,8 @@
     "training_in_progress": "Denne stemme trænes allerede.",
     "training_unavailable": "Stemmetræning er midlertidigt utilgængelig.",
     "training_failed": "Stemmen kunne ikke trænes. Prøv igen senere.",
-    "not_enough_speech": "Der er for lidt tydelig tale i optagelsen: der skal være mindst 5 minutter."
+    "not_enough_speech": "Der er for lidt tydelig tale i optagelsen: der skal være mindst 5 minutter.",
+    "terms_required": "Bekræft, at du accepterer, før du betaler."
   },
   "projects": {
     "title": "Projekter",

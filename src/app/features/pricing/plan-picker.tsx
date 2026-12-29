@@ -1,5 +1,6 @@
 import { useLocale, useTranslations } from "use-intl";
 import { useState, type FormEvent } from "react";
+import { ConsentCheckbox, useDocumentLinks } from "@/components/consent-checkbox";
 import { field, primaryButton } from "@/components/styles";
 import { isKnownToBrowsers } from "@/shared/locales";
 import type { TokenPackage } from "@/lib/api";
@@ -24,6 +25,7 @@ export function PlanPicker({ packages, suggestedCurrency, initial, onBuy }: Prop
   const t = useTranslations("pricing");
   const tPlan = useTranslations("pricing.packages");
   const tErrors = useTranslations("errors");
+  const links = useDocumentLinks();
   const locale = useLocale();
   const currencies = findCurrencies(packages);
   const mainCurrency = packages[0]?.currency;
@@ -135,6 +137,11 @@ export function PlanPicker({ packages, suggestedCurrency, initial, onBuy }: Prop
             {tErrors("promo_not_allowed")}
           </p>
         )}
+      </div>
+      <div className="mt-5">
+        <ConsentCheckbox name="agreed" error={tErrors("terms_required")}>
+          {t.rich("agreement", links)}
+        </ConsentCheckbox>
       </div>
       <div className="mt-5 grid items-end gap-3 sm:grid-cols-[14rem_1fr]">
         <label className="grid gap-1.5 text-[15px]">

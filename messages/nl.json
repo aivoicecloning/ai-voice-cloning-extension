@@ -40,7 +40,9 @@
     "refund": "Terugbetaling",
     "telegram": "Inloggen met Telegram",
     "settings": "Accountinstellingen",
-    "manageSubscription": "Abonnement beheren"
+    "manageSubscription": "Abonnement beheren",
+    "acceptableUse": "Aanvaardbaar gebruik",
+    "reportAbuse": "Misbruik melden / verwijdering"
   },
   "studio": {
     "voices": "Stem",
@@ -119,7 +121,7 @@
     "language": "Taal van de opname",
     "transcript": "Wat er in de opname wordt gezegd",
     "transcriptHint": "Niet verplicht. Met de exacte woorden lijkt de kopie meer op het origineel.",
-    "consent": "Dit is mijn eigen stem, of ik heb toestemming van de spreker om die te klonen",
+    "consent": "Dit is mijn eigen stem, of ik heb uitdrukkelijke toestemming van de spreker om die te klonen. Ik accepteer de <terms>gebruiksvoorwaarden</terms> en het <use>beleid voor aanvaardbaar gebruik</use> en stem in met de verwerking van de stem als biometrische gegevens volgens het <privacy>privacybeleid</privacy>.",
     "save": "Stem opslaan",
     "saving": "Opslaan…",
     "original": "Origineel",
@@ -154,7 +156,8 @@
     "tokensPerMonth": "{tokens, number} tokens per maand",
     "limitNote": "Elke maand begint met het volledige aantal tokens, ongebruikte gaan niet mee. Het abonnement wordt vanzelf verlengd en je kunt het altijd opzeggen.",
     "promo": "Kortingscode",
-    "signInFirst": "Log in om tokens te kopen"
+    "signInFirst": "Log in om tokens te kopen",
+    "agreement": "Ik vraag om de dienst meteen te starten. Ik begrijp dat ik mijn herroepingsrecht van 14 dagen verlies zodra ik de eerste generatie met de gekochte tokens start, en ik accepteer de <terms>gebruiksvoorwaarden</terms> en het <refund>terugbetalingsbeleid</refund>."
   },
   "errors": {
     "unknown": "Er ging iets mis. Probeer het opnieuw.",
@@ -194,7 +197,8 @@
     "training_in_progress": "Deze stem wordt al getraind.",
     "training_unavailable": "Stemtraining is tijdelijk niet beschikbaar.",
     "training_failed": "De stem kon niet worden getraind. Probeer het later opnieuw.",
-    "not_enough_speech": "De opname bevat te weinig duidelijke spraak: er is minstens 5 minuten nodig."
+    "not_enough_speech": "De opname bevat te weinig duidelijke spraak: er is minstens 5 minuten nodig.",
+    "terms_required": "Bevestig vóór het betalen dat je akkoord gaat."
   },
   "projects": {
     "title": "Projecten",

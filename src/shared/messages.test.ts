@@ -20,6 +20,10 @@ test.each(LOCALES)("%s has all texts", (locale) => {
   const messages = read(locale);
   expect(names(messages)).toEqual(names(read("en")));
   const { extension, projects } = messages as { extension: Record<string, string>; projects: Record<string, string> };
+  const { newVoice, pricing } = messages as Record<string, Record<string, string>>;
+  // Each names its documents, and the names are links.
+  for (const tag of ["terms", "use", "privacy"]) expect(newVoice.consent).toMatch(new RegExp(`<${tag}>.+</${tag}>`));
+  for (const tag of ["terms", "refund"]) expect(pricing.agreement).toMatch(new RegExp(`<${tag}>.+</${tag}>`));
   expect(extension.saved).toContain("{project}");
   expect(projects.deleteConfirm).toContain("{name}");
   for (const name of ["voiceSelected", "selected", "deleteTextsConfirm"]) expect(projects[name]).toContain("{count}");

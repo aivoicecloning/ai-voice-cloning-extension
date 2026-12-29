@@ -3,7 +3,7 @@ import { mkdirSync, rmSync } from "node:fs";
 import { chromium } from "playwright-core";
 
 export const SITE = "http://web";
-/** Not in the permissions of the extension, like any website that people read. */
+/** Any website that people read. */
 export const OTHER_SITE = "http://site:3000";
 const DIST = "/results/dist";
 
@@ -45,6 +45,9 @@ export async function start() {
   // Long enough for a loaded computer, short enough not to wait for nothing.
   browser.setDefaultTimeout(10_000);
   const worker = browser.serviceWorkers()[0] ?? (await browser.waitForEvent("serviceworker"));
+  const isWelcome = (page) => page.url() === `${SITE}/welcome`;
+  await until("the welcome page opens after the installation", () => browser.pages().some(isWelcome));
+  await browser.pages().find(isWelcome).close();
   const errors = [];
   worker.on("console", (message) => message.type() === "error" && errors.push(message.text()));
   return { browser, worker, errors, origin: `chrome-extension://${new URL(worker.url()).host}` };

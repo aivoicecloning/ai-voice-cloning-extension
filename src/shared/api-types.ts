@@ -106,6 +106,8 @@ export type NewOrder = {
   /** Only when the account has no email address or has one that the payment system refuses. */
   email: string | undefined;
   locale: string;
+  /** Which documents the buyer has agreed to. */
+  termsVersion: string;
 };
 
 /** "refused" means that the last attempt to pay has failed. */

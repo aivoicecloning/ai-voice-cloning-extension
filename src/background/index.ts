@@ -5,6 +5,7 @@ import { rebuildMenu, refreshProjects } from "./menu";
 import { onPaymentReturn, onTabClose, openPayment } from "./payment";
 import { onMenuClick, sendToNewProject } from "./send-text";
 import { getDraft, getLocale, saveDraft, saveSettings } from "./settings";
+import { openWelcome, setUninstallPage } from "./site-pages";
 import { applyView, notifyApp, onIconClick, switchView } from "./view";
 
 type Sender = chrome.runtime.MessageSender;
@@ -16,9 +17,13 @@ function setUp() {
   void applyView();
   void rebuildMenu();
   void refreshQuietly();
+  void setUninstallPage();
 }
 
-chrome.runtime.onInstalled.addListener(setUp);
+chrome.runtime.onInstalled.addListener(({ reason }) => {
+  setUp();
+  if (reason === "install") void openWelcome();
+});
 chrome.runtime.onStartup.addListener(setUp);
 chrome.action.onClicked.addListener((tab) => void onIconClick(tab.windowId));
 chrome.contextMenus.onClicked.addListener((info, tab) => void onMenuClick(info, tab));
@@ -60,6 +65,7 @@ async function handleApp(request: AppRequest): Promise<unknown> {
       return saveDraft(request.draft);
     case "save-locale":
       await saveSettings({ locale: request.locale });
+      await setUninstallPage();
       return rebuildMenu();
     case "allow-microphone":
       return chrome.tabs.create({ url: "microphone.html" }).then(() => null);
