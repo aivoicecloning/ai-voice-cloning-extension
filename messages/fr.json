@@ -68,8 +68,7 @@
     "speakIn": "Parler en",
     "translateHint": "Un texte dans une autre langue sera traduit",
     "noTranslateHint": "Le texte doit être dans la langue de la voix",
-    "allowExternal": "Plus rapide : j’autorise l’envoi de l’échantillon de voix et du texte à un service partenaire",
-    "allowExternalHint": "Sans cela, cela peut prendre plusieurs minutes.",
+    "allowExternal": "Si nos serveurs ne parviennent pas à créer l’enregistrement, j’autorise l’envoi de l’échantillon de voix et du texte à un service partenaire",
     "generate": "Générer l’audio",
     "generating": "Génération…",
     "cost": "Coût : {tokens, plural, one {# jeton} other {# jetons}}",
@@ -86,8 +85,7 @@
       "completed": "Prêt à écouter",
       "failed": "Non enregistré, jetons rendus"
     },
-    "progressFast": "Cela prend en général moins d’une minute, un peu plus pour un long texte.",
-    "progressSlow": "Sans le service partenaire, cela peut prendre plusieurs minutes. Vous pouvez fermer la page : l’enregistrement apparaîtra dans la liste ci-dessous.",
+    "progressHint": "Cela peut prendre plusieurs minutes. Vous pouvez fermer la page : l’enregistrement apparaîtra dans la liste ci-dessous.",
     "status": {
       "queued": "En file d’attente",
       "failed": "Non enregistré, jetons rendus"

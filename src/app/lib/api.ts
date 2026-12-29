@@ -38,6 +38,8 @@ export const api = {
   signIn: (canChooseAccount: boolean) => ask<Session>({ type: "sign-in", canChooseAccount }),
   signOut: () => request<null>("DELETE", "session"),
   deleteAccount: () => request<null>("DELETE", "session/account"),
+  /** Whether samples and texts may go to a partner service when our own servers fail. */
+  allowExternal: (isAllowed: boolean) => request<Session>("PUT", "session/external-consent", { isAllowed }),
 
   /** What voices speak. */
   getLanguages: () => request<string[]>("GET", "languages"),

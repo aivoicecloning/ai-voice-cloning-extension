@@ -68,8 +68,7 @@
     "speakIn": "Sprechen auf",
     "translateHint": "Ein Text in einer anderen Sprache wird übersetzt",
     "noTranslateHint": "Der Text muss in der Sprache der Stimme sein",
-    "allowExternal": "Schneller: Stimmprobe und Text dürfen an einen Partnerdienst gesendet werden",
-    "allowExternalHint": "Ohne diese Erlaubnis kann es mehrere Minuten dauern.",
+    "allowExternal": "Falls unsere Server die Aufnahme nicht erstellen können, dürfen Stimmprobe und Text an einen Partnerdienst gesendet werden",
     "generate": "Vertonen",
     "generating": "Wird erzeugt…",
     "cost": "Kostet {tokens, plural, one {# Token} other {# Token}}",
@@ -86,8 +85,7 @@
       "completed": "Bereit zum Anhören",
       "failed": "Nicht aufgenommen, Token erstattet"
     },
-    "progressFast": "Dauert meist weniger als eine Minute, bei langen Texten etwas länger.",
-    "progressSlow": "Ohne den Partnerdienst kann es mehrere Minuten dauern. Sie können die Seite schließen: Die Aufnahme erscheint in der Liste unten.",
+    "progressHint": "Es kann mehrere Minuten dauern. Sie können die Seite schließen: Die Aufnahme erscheint in der Liste unten.",
     "status": {
       "queued": "In der Warteschlange",
       "failed": "Nicht aufgenommen, Token erstattet"

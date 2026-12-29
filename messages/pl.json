@@ -68,8 +68,7 @@
     "speakIn": "Język nagrania",
     "translateHint": "Tekst w innym języku zostanie przetłumaczony",
     "noTranslateHint": "Tekst musi być w języku głosu",
-    "allowExternal": "Szybciej: zgadzam się na wysłanie próbki głosu i tekstu do serwisu partnerskiego",
-    "allowExternalHint": "Bez tej zgody może to potrwać kilka minut.",
+    "allowExternal": "Jeśli nasze serwery nie mogą wykonać nagrania, zgadzam się na wysłanie próbki głosu i tekstu do serwisu partnerskiego",
     "generate": "Generuj mowę",
     "generating": "Generowanie…",
     "cost": "Koszt: {tokens, plural, one {# token} few {# tokeny} many {# tokenów} other {# tokena}}",
@@ -86,8 +85,7 @@
       "completed": "Gotowe do odsłuchu",
       "failed": "Nie nagrano, tokeny zwrócone"
     },
-    "progressFast": "Zwykle trwa to krócej niż minutę, przy długich tekstach nieco dłużej.",
-    "progressSlow": "Bez serwisu partnerskiego może to potrwać kilka minut. Możesz zamknąć stronę: nagranie pojawi się na liście poniżej.",
+    "progressHint": "Może to potrwać kilka minut. Możesz zamknąć stronę: nagranie pojawi się na liście poniżej.",
     "status": {
       "queued": "W kolejce",
       "failed": "Nie nagrano, tokeny zwrócone"

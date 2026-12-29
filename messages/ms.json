@@ -68,8 +68,7 @@
     "speakIn": "Bahasa pertuturan",
     "translateHint": "Teks dalam bahasa lain akan diterjemahkan",
     "noTranslateHint": "Teks mestilah dalam bahasa suara",
-    "allowExternal": "Lebih pantas: benarkan sampel suara dan teks dihantar kepada perkhidmatan rakan kongsi",
-    "allowExternalHint": "Tanpa ini, ia mungkin mengambil beberapa minit.",
+    "allowExternal": "Jika pelayan kami tidak dapat membuat rakaman, benarkan sampel suara dan teks dihantar kepada perkhidmatan rakan kongsi",
     "generate": "Jana pertuturan",
     "generating": "Menjana…",
     "cost": "Kos {tokens, plural, other {# token}}",
@@ -86,8 +85,7 @@
       "completed": "Sedia dimainkan",
       "failed": "Tidak dirakam, token dipulangkan"
     },
-    "progressFast": "Biasanya kurang daripada seminit, lama sedikit untuk teks panjang.",
-    "progressSlow": "Tanpa perkhidmatan rakan kongsi, ia mungkin mengambil beberapa minit. Anda boleh menutup halaman: rakaman akan muncul dalam senarai di bawah.",
+    "progressHint": "Ini mungkin mengambil beberapa minit. Anda boleh menutup halaman: rakaman akan muncul dalam senarai di bawah.",
     "status": {
       "queued": "Menunggu giliran",
       "failed": "Tidak dirakam, token dipulangkan"

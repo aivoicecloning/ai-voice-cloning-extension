@@ -330,7 +330,7 @@ async function changeAccount() {
   console.log("ok  voices follow an account without an email, and disappear after signing out");
 }
 
-/** The permission is given in the account menu, stays after closing, and does not pass to the next person. */
+/** The permission is given in the account menu and saved in the account, not in the browser. */
 async function allowPartnerService() {
   const open = async () => {
     const page = await browser.newPage();
@@ -341,28 +341,28 @@ async function allowPartnerService() {
     await page.locator('summary[aria-label="Account"]').click();
     return page;
   };
-  const consent = (page) => page.getByRole("checkbox", { name: "Make it faster" });
+  const consent = (page) => page.getByRole("checkbox", { name: "partner service" });
   let page = await open();
   assert.equal(await consent(page).isChecked(), false);
-  await consent(page).check();
+  await consent(page).click();
+  await until("the permission is saved", () => consent(page).isEnabled());
+  assert.equal(await consent(page).isChecked(), true);
   await page.close();
   page = await open();
-  assert.equal(await consent(page).isChecked(), true);
+  await until("the permission is shown", () => consent(page).isChecked());
   await page.keyboard.press("Escape");
   const sent = page.evaluate(() => new Promise((done) => {
     const send = chrome.runtime.sendMessage.bind(chrome.runtime);
     chrome.runtime.sendMessage = (message) => {
-      if (message.path === "speech" && message.method === "POST") done(message.body.allowExternal);
+      if (message.path === "speech" && message.method === "POST") done("allowExternal" in message.body);
       return send(message);
     };
   }));
   await page.getByRole("button", { name: "Generate speech" }).last().click();
-  assert.equal(await sent, true);
+  assert.equal(await sent, false);
   await page.getByText("Ready to play").waitFor({ timeout: 30_000 });
-  await page.evaluate(() => localStorage.setItem("external-allowed-by", "somebody@example.com"));
   await page.close();
   page = await open();
-  assert.equal(await consent(page).isChecked(), false);
   await page.getByText("Contacts").click();
   await page.getByRole("link", { name: "@" }).waitFor();
   assert.match(await page.getByRole("link", { name: "Rate us" }).getAttribute("href"), /webstore.*\/[a-p]{32}\/reviews$/);
@@ -370,7 +370,7 @@ async function allowPartnerService() {
   await page.setViewportSize({ width: 400, height: 870 }).catch(() => {});
   await page.screenshot({ path: "/results/contacts.png" });
   await page.close();
-  console.log("ok  the permission for the partner service belongs to the person, contacts and stars are at the bottom");
+  console.log("ok  the permission for the partner service is saved in the account, contacts and stars are at the bottom");
 }
 
 await signInToGenerate();

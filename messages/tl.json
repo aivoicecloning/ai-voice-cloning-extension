@@ -68,8 +68,7 @@
     "speakIn": "Wika ng pagsasalita",
     "translateHint": "Isasalin ang tekstong nasa ibang wika",
     "noTranslateHint": "Dapat nasa wika ng boses ang teksto",
-    "allowExternal": "Mas mabilis: payagang ipadala ang sample ng boses at teksto sa partner na serbisyo",
-    "allowExternalHint": "Kung wala ito, puwedeng umabot ng ilang minuto.",
+    "allowExternal": "Kung hindi magawa ng mga server namin ang recording, payagang ipadala ang sample ng boses at teksto sa partner na serbisyo",
     "generate": "Gumawa ng pagsasalita",
     "generating": "Ginagawa…",
     "cost": "Halaga: {tokens, plural, one {# token} other {# na token}}",
@@ -86,8 +85,7 @@
       "completed": "Handa nang i-play",
       "failed": "Hindi nagawa, ibinalik ang mga token"
     },
-    "progressFast": "Karaniwang wala pang isang minuto, medyo mas matagal kung mahaba ang teksto.",
-    "progressSlow": "Kung walang partner na serbisyo, puwedeng umabot ng ilang minuto. Puwede mong isara ang page: lalabas ang recording sa listahan sa ibaba.",
+    "progressHint": "Puwedeng umabot ng ilang minuto. Puwede mong isara ang page: lalabas ang recording sa listahan sa ibaba.",
     "status": {
       "queued": "Naghihintay ng turno",
       "failed": "Hindi nagawa, ibinalik ang mga token"

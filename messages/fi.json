@@ -68,8 +68,7 @@
     "speakIn": "Puhekieli",
     "translateHint": "Muunkielinen teksti käännetään",
     "noTranslateHint": "Tekstin on oltava äänen kielellä",
-    "allowExternal": "Nopeammin: ääninäytteen ja tekstin saa lähettää kumppanipalveluun",
-    "allowExternalHint": "Ilman tätä voi mennä useita minuutteja.",
+    "allowExternal": "Jos omat palvelimemme eivät pysty tekemään tallennetta, ääninäytteen ja tekstin saa lähettää kumppanipalveluun",
     "generate": "Luo puhe",
     "generating": "Luodaan…",
     "cost": "Hinta: {tokens, plural, one {# token} other {# tokenia}}",
@@ -86,8 +85,7 @@
       "completed": "Valmis kuunneltavaksi",
       "failed": "Ei tallennettu, tokenit palautettu"
     },
-    "progressFast": "Kestää yleensä alle minuutin, pitkillä teksteillä hieman kauemmin.",
-    "progressSlow": "Ilman kumppanipalvelua voi mennä useita minuutteja. Voit sulkea sivun: tallenne ilmestyy alla olevaan luetteloon.",
+    "progressHint": "Tässä voi mennä useita minuutteja. Voit sulkea sivun: tallenne ilmestyy alla olevaan luetteloon.",
     "status": {
       "queued": "Odottaa jonossa",
       "failed": "Ei tallennettu, tokenit palautettu"

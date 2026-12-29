@@ -68,8 +68,7 @@
     "speakIn": "Tala på",
     "translateHint": "En text på ett annat språk översätts",
     "noTranslateHint": "Texten måste vara på röstens språk",
-    "allowExternal": "Snabbare: jag tillåter att röstprovet och texten skickas till en partnertjänst",
-    "allowExternalHint": "Utan detta kan det ta flera minuter.",
+    "allowExternal": "Om våra servrar inte kan göra inspelningen tillåter jag att röstprovet och texten skickas till en partnertjänst",
     "generate": "Skapa tal",
     "generating": "Skapar…",
     "cost": "Kostar {tokens, plural, one {# token} other {# tokens}}",
@@ -86,8 +85,7 @@
       "completed": "Klart att lyssna på",
       "failed": "Inte inspelat, tokens återlämnade"
     },
-    "progressFast": "Tar oftast mindre än en minut, lite längre för långa texter.",
-    "progressSlow": "Utan partnertjänsten kan det ta flera minuter. Du kan stänga sidan: inspelningen dyker upp i listan nedan.",
+    "progressHint": "Det kan ta flera minuter. Du kan stänga sidan: inspelningen dyker upp i listan nedan.",
     "status": {
       "queued": "Väntar i kö",
       "failed": "Inte inspelat, tokens återlämnade"

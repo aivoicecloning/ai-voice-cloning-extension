@@ -68,8 +68,7 @@
     "speakIn": "朗读语言",
     "translateHint": "其他语言的文本会先翻译",
     "noTranslateHint": "文本需要使用声音的语言",
-    "allowExternal": "更快：允许把声音样本和文本发送给合作服务",
-    "allowExternalHint": "不勾选的话，可能需要几分钟。",
+    "allowExternal": "如果我们的服务器无法完成录音，允许把声音样本和文本发送给合作服务",
     "generate": "生成语音",
     "generating": "正在生成…",
     "cost": "需要 {tokens, plural, other {# 个代币}}",
@@ -86,8 +85,7 @@
       "completed": "可以播放了",
       "failed": "生成失败，代币已退回"
     },
-    "progressFast": "通常不到一分钟，长文本会稍久一些。",
-    "progressSlow": "不使用合作服务时可能需要几分钟。你可以关闭页面：录音会出现在下面的列表里。",
+    "progressHint": "可能需要几分钟。你可以关闭页面：录音会出现在下面的列表里。",
     "status": {
       "queued": "排队中",
       "failed": "生成失败，代币已退回"

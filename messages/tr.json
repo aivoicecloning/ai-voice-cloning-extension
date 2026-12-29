@@ -68,8 +68,7 @@
     "speakIn": "Konuşma dili",
     "translateHint": "Başka dildeki metin çevrilir",
     "noTranslateHint": "Metin, sesin dilinde olmalı",
-    "allowExternal": "Daha hızlı: ses örneğinin ve metnin iş ortağı bir hizmete gönderilmesine izin veriyorum",
-    "allowExternalHint": "Bu izin olmadan birkaç dakika sürebilir.",
+    "allowExternal": "Sunucularımız kaydı oluşturamazsa ses örneğinin ve metnin iş ortağı bir hizmete gönderilmesine izin veriyorum",
     "generate": "Seslendir",
     "generating": "Oluşturuluyor…",
     "cost": "Ücret: {tokens, plural, one {# token} other {# token}}",
@@ -86,8 +85,7 @@
       "completed": "Dinlemeye hazır",
       "failed": "Kaydedilemedi, tokenlar iade edildi"
     },
-    "progressFast": "Genellikle bir dakikadan az sürer, uzun metinlerde biraz daha fazla.",
-    "progressSlow": "İş ortağı hizmeti olmadan birkaç dakika sürebilir. Sayfayı kapatabilirsiniz: kayıt aşağıdaki listede görünecek.",
+    "progressHint": "Bu işlem birkaç dakika sürebilir. Sayfayı kapatabilirsiniz: kayıt aşağıdaki listede görünecek.",
     "status": {
       "queued": "Sırada bekliyor",
       "failed": "Kaydedilemedi, tokenlar iade edildi"

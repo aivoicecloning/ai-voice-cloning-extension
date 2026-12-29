@@ -26,7 +26,7 @@ const textId = await worker.evaluate(async (site) => {
   // A voice speaks its own language, so a text in another one would have to be translated first.
   const { id: voiceId } = (await load("voices")).find(({ language }) => language === "en");
   for (let number = 0; number < 2; number++) {
-    await send("speech", { voiceId, text: saved.text, language: null, allowExternal: true, projectId, textId: saved.id });
+    await send("speech", { voiceId, text: saved.text, language: null, projectId, textId: saved.id });
   }
   return saved.id;
 }, SITE);

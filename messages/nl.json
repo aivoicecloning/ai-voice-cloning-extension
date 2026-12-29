@@ -68,8 +68,7 @@
     "speakIn": "Spreek in het",
     "translateHint": "Een tekst in een andere taal wordt vertaald",
     "noTranslateHint": "De tekst moet in de taal van de stem zijn",
-    "allowExternal": "Sneller: het stemfragment en de tekst mogen naar een partnerdienst worden gestuurd",
-    "allowExternalHint": "Zonder deze toestemming kan het enkele minuten duren.",
+    "allowExternal": "Als onze servers de opname niet kunnen maken, mogen het stemfragment en de tekst naar een partnerdienst worden gestuurd",
     "generate": "Audio maken",
     "generating": "Bezig…",
     "cost": "Kost {tokens, plural, one {# token} other {# tokens}}",
@@ -86,8 +85,7 @@
       "completed": "Klaar om te luisteren",
       "failed": "Niet opgenomen, tokens teruggegeven"
     },
-    "progressFast": "Duurt meestal minder dan een minuut, bij lange teksten iets langer.",
-    "progressSlow": "Zonder de partnerdienst kan het enkele minuten duren. Je kunt de pagina sluiten: de opname verschijnt in de lijst hieronder.",
+    "progressHint": "Dit kan enkele minuten duren. Je kunt de pagina sluiten: de opname verschijnt in de lijst hieronder.",
     "status": {
       "queued": "In de wachtrij",
       "failed": "Niet opgenomen, tokens teruggegeven"

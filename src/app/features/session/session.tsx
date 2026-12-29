@@ -10,9 +10,7 @@ type SessionContextValue = {
   isLoaded: boolean;
   /** Changes together with the person. Those who signed in with Telegram have no email. */
   account: string | boolean | undefined;
-  /** Whether voices and texts of this person may be sent to a partner service. */
-  allowExternal: boolean;
-  setAllowExternal: (isAllowed: boolean) => void;
+  allowExternal: (isAllowed: boolean) => Promise<void>;
   refresh: () => Promise<void>;
   /** The shortest way, without the choice, is for those who are in the middle of something. */
   signIn: (canChooseAccount: boolean) => Promise<Session>;
@@ -20,7 +18,7 @@ type SessionContextValue = {
   deleteAccount: () => Promise<void>;
 };
 
-/** Remembers who gave the permission: the next person at this computer has not given it. */
+/** Version 0.0.1 kept here who had allowed the partner service. Now the account keeps it. */
 const ALLOWED_BY = "external-allowed-by";
 
 const SessionContext = createContext<SessionContextValue | null>(null);
@@ -34,7 +32,6 @@ export function useSession(): SessionContextValue {
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [known, setSession] = useState<Session | null>();
   const session = known ?? null;
-  const [allowedBy, setAllowedBy] = useState(() => localStorage.getItem(ALLOWED_BY));
   const account = session?.email ?? session?.displayName ?? session?.isGuest;
   const refresh = useCallback(() => api.getSession().then(setSession), []);
 
@@ -45,18 +42,22 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     return onAppEvent("changed", refreshQuietly);
   }, [refresh]);
 
+  useEffect(() => {
+    if (account === undefined || localStorage.getItem(ALLOWED_BY) !== String(account)) return;
+    // The next start tries again after a failure.
+    void api.allowExternal(true).then((next) => {
+      localStorage.removeItem(ALLOWED_BY);
+      setSession(next);
+    }, () => {});
+  }, [account]);
+
   const value = useMemo(
     () => ({
       session,
       isSignedIn: session !== null && !session.isGuest,
       isLoaded: known !== undefined,
       account,
-      allowExternal: account !== undefined && allowedBy === String(account),
-      setAllowExternal: (isAllowed: boolean) => {
-        const person = isAllowed ? String(account) : "";
-        localStorage.setItem(ALLOWED_BY, person);
-        setAllowedBy(person);
-      },
+      allowExternal: async (isAllowed: boolean) => setSession(await api.allowExternal(isAllowed)),
       refresh,
       signIn: async (canChooseAccount: boolean) => {
         const session = await api.signIn(canChooseAccount);
@@ -72,7 +73,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         setSession(null);
       },
     }),
-    [known, session, account, allowedBy, refresh],
+    [known, session, account, refresh],
   );
 
   return <SessionContext value={value}>{children}</SessionContext>;

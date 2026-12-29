@@ -68,8 +68,7 @@
     "speakIn": "Falar em",
     "translateHint": "Um texto em outro idioma será traduzido",
     "noTranslateHint": "O texto precisa estar no idioma da voz",
-    "allowExternal": "Mais rápido: permito enviar a amostra de voz e o texto a um serviço parceiro",
-    "allowExternalHint": "Sem isso, pode levar vários minutos.",
+    "allowExternal": "Se nossos servidores não conseguirem fazer a gravação, permito enviar a amostra de voz e o texto a um serviço parceiro",
     "generate": "Gerar áudio",
     "generating": "Gerando…",
     "cost": "Custa {tokens, plural, one {# token} other {# tokens}}",
@@ -86,8 +85,7 @@
       "completed": "Pronto para ouvir",
       "failed": "Não foi gravado, tokens devolvidos"
     },
-    "progressFast": "Geralmente leva menos de um minuto; textos longos, um pouco mais.",
-    "progressSlow": "Sem o serviço parceiro, pode levar vários minutos. Você pode fechar a página: a gravação aparecerá na lista abaixo.",
+    "progressHint": "Isso pode levar vários minutos. Você pode fechar a página: a gravação aparecerá na lista abaixo.",
     "status": {
       "queued": "Aguardando na fila",
       "failed": "Não foi gravado, tokens devolvidos"

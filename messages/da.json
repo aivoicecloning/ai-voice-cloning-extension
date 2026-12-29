@@ -68,8 +68,7 @@
     "speakIn": "Tal på",
     "translateHint": "En tekst på et andet sprog bliver oversat",
     "noTranslateHint": "Teksten skal være på stemmens sprog",
-    "allowExternal": "Hurtigere: jeg tillader, at stemmeprøven og teksten sendes til en partnertjeneste",
-    "allowExternalHint": "Uden dette kan det tage flere minutter.",
+    "allowExternal": "Hvis vores servere ikke kan lave optagelsen, tillader jeg, at stemmeprøven og teksten sendes til en partnertjeneste",
     "generate": "Lav tale",
     "generating": "Laver tale…",
     "cost": "Koster {tokens, plural, one {# token} other {# tokens}}",
@@ -86,8 +85,7 @@
       "completed": "Klar til afspilning",
       "failed": "Ikke optaget, tokens returneret"
     },
-    "progressFast": "Tager normalt under et minut, lidt længere for lange tekster.",
-    "progressSlow": "Uden partnertjenesten kan det tage flere minutter. Du kan lukke siden: optagelsen dukker op på listen herunder.",
+    "progressHint": "Det kan tage flere minutter. Du kan lukke siden: optagelsen dukker op på listen herunder.",
     "status": {
       "queued": "Venter i kø",
       "failed": "Ikke optaget, tokens returneret"

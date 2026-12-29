@@ -8,6 +8,8 @@ export type Session = {
   /** The plan includes voice training. */
   trainingIncluded?: boolean;
   activeTrainingVoiceIds?: string[];
+  /** Samples and texts may go to a partner service when our own servers fail. */
+  allowExternal?: boolean;
   subscription: Subscription | null;
 };
 
@@ -58,7 +60,7 @@ export type SavedText = {
 };
 
 /** How to voice several saved texts at once. Those that already have recordings get one more. */
-export type VoiceOrder = { textIds: string[]; voiceId: string; language: string | null; allowExternal: boolean };
+export type VoiceOrder = { textIds: string[]; voiceId: string; language: string | null };
 
 export type Recording = {
   id: string;
@@ -116,7 +118,6 @@ export type NewRecording = {
   voiceId: string;
   text: string;
   language: string | null;
-  allowExternal: boolean;
   /** The default project when missing. */
   projectId: string | undefined;
   /** The saved text to voice, which gets the new words. When missing, a text with the same words is found or added. */

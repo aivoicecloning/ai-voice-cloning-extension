@@ -13,11 +13,10 @@ import { fileNameOf } from "./recording-name";
 type Props = {
   /** Missing while the request is on its way to the server. */
   recording: Recording | undefined;
-  isFast: boolean;
 };
 
 /** Follows the recording that was just ordered, next to the button that ordered it. */
-export function CurrentRecording({ recording, isFast }: Props) {
+export function CurrentRecording({ recording }: Props) {
   const t = useTranslations("studio");
   const errorText = useErrorText();
   const panel = useRef<HTMLDivElement>(null);
@@ -42,7 +41,7 @@ export function CurrentRecording({ recording, isFast }: Props) {
           <div aria-hidden className="h-1.5 overflow-hidden rounded-full bg-accent/20 rtl:-scale-x-100">
             {!isFinished && <div className="h-full w-2/5 animate-progress rounded-full bg-accent" />}
           </div>
-          <p className="text-[15px] text-muted">{t(isFast ? "progressFast" : "progressSlow")}</p>
+          <p className="text-[15px] text-muted">{t("progressHint")}</p>
         </div>
         {recording?.errorCode && <p className="text-[15px] text-muted">{errorText(recording.errorCode)}</p>}
         {recording?.status === "completed" && (

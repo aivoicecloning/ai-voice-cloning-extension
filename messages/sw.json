@@ -68,8 +68,7 @@
     "speakIn": "Lugha ya usemi",
     "translateHint": "Maandishi ya lugha nyingine yatatafsiriwa",
     "noTranslateHint": "Maandishi lazima yawe katika lugha ya sauti",
-    "allowExternal": "Haraka zaidi: ruhusu sampuli ya sauti na maandishi kutumwa kwa huduma mshirika",
-    "allowExternalHint": "Bila hii, inaweza kuchukua dakika kadhaa.",
+    "allowExternal": "Ikiwa seva zetu haziwezi kutengeneza rekodi, ruhusu sampuli ya sauti na maandishi kutumwa kwa huduma mshirika",
     "generate": "Tengeneza usemi",
     "generating": "Inatengeneza…",
     "cost": "Gharama: {tokens, plural, one {tokeni #} other {tokeni #}}",
@@ -86,8 +85,7 @@
       "completed": "Tayari kuchezwa",
       "failed": "Haikutengenezwa, tokeni zimerudishwa"
     },
-    "progressFast": "Kwa kawaida chini ya dakika moja, zaidi kidogo kwa maandishi marefu.",
-    "progressSlow": "Bila huduma mshirika inaweza kuchukua dakika kadhaa. Unaweza kufunga ukurasa: rekodi itaonekana kwenye orodha hapa chini.",
+    "progressHint": "Inaweza kuchukua dakika kadhaa. Unaweza kufunga ukurasa: rekodi itaonekana kwenye orodha hapa chini.",
     "status": {
       "queued": "Inasubiri zamu",
       "failed": "Haikutengenezwa, tokeni zimerudishwa"

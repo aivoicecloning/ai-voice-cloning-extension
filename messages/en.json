@@ -68,8 +68,7 @@
     "speakIn": "Speak in",
     "translateHint": "A text in another language will be translated",
     "noTranslateHint": "The text must be in the language of the voice",
-    "allowExternal": "Make it faster: allow sending the voice sample and the text to a partner service",
-    "allowExternalHint": "Without this it may take several minutes.",
+    "allowExternal": "If our servers cannot make the recording, allow sending the voice sample and the text to a partner service",
     "generate": "Generate speech",
     "generating": "Generating…",
     "cost": "Costs {tokens, plural, one {# token} other {# tokens}}",
@@ -86,8 +85,7 @@
       "completed": "Ready to play",
       "failed": "Not recorded, tokens returned"
     },
-    "progressFast": "Usually takes less than a minute, long texts a little more.",
-    "progressSlow": "Without the partner service this may take several minutes. You can close the page: the recording will appear in the list below.",
+    "progressHint": "This may take several minutes. You can close the page: the recording will appear in the list below.",
     "status": {
       "queued": "Waiting in line",
       "failed": "Not recorded, tokens returned"

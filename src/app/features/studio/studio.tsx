@@ -33,7 +33,7 @@ type Request = Omit<NewRecording, "projectId" | "textId">;
 type Order = { number: number; request: Request; recordingId?: string };
 
 const isSame = (a: Request, b: Request) =>
-  a.voiceId === b.voiceId && a.text === b.text && a.language === b.language && a.allowExternal === b.allowExternal;
+  a.voiceId === b.voiceId && a.text === b.text && a.language === b.language;
 
 const mainButton = `${primaryButton} min-h-13 w-full px-6 text-lg aria-busy:cursor-progress aria-busy:opacity-100 lg:min-w-52`;
 
@@ -78,7 +78,7 @@ export function Studio({ draft, onChange, project, onOrdered, isTextWide, slots 
   const [confirm, confirmDialog] = useConfirm();
   const openPaywall = usePaywall();
   const { nameOf, sort } = useLanguageNames();
-  const { session, account, isSignedIn, allowExternal, refresh } = useSession();
+  const { session, account, isSignedIn, refresh } = useSession();
 
   const voices = useLoad(api.getVoices);
   const languages = useLoad(api.getLanguages);
@@ -120,7 +120,7 @@ export function Studio({ draft, onChange, project, onOrdered, isTextWide, slots 
   const maxLength = session?.maxCharacters ?? FREE_LIMITS.characters;
   const selected = project?.selected ?? [];
   const cost = text.trim().length;
-  const request = voiceId ? { voiceId, text, language: language || null, allowExternal } : undefined;
+  const request = voiceId ? { voiceId, text, language: language || null } : undefined;
   const ordered = recordings.find(({ id }) => id === order?.recordingId);
   const translated = recordings.find(
     (recording) => recording.translatedText && recording.text === text.trim() && recording.language === spoken,
@@ -173,7 +173,7 @@ export function Studio({ draft, onChange, project, onOrdered, isTextWide, slots 
     await attempt(async () => {
       try {
         const textIds = texts.map(({ id }) => id);
-        await project!.onVoice({ textIds, voiceId: voiceId!, language: language || null, allowExternal });
+        await project!.onVoice({ textIds, voiceId: voiceId!, language: language || null });
       } finally {
         // Some of the texts could have been voiced before the failure.
         await reloadAfterOrder();
@@ -308,7 +308,7 @@ export function Studio({ draft, onChange, project, onOrdered, isTextWide, slots 
         </div>
 
         {order && (isSending || ordered) && (
-          <CurrentRecording key={order.number} recording={ordered} isFast={order.request.allowExternal} />
+          <CurrentRecording key={order.number} recording={ordered} />
         )}
       </div>
 
