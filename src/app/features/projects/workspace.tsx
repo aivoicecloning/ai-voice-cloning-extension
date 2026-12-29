@@ -10,6 +10,7 @@ import { useSavedDraft } from "@/lib/use-draft";
 import type { Draft } from "@/shared/protocol";
 import { ProjectsPanel } from "./projects-panel";
 import { titleOf } from "./title-of";
+import { useCollapsed } from "./use-collapsed";
 import { useExpanded } from "./use-expanded";
 import { useTexts } from "./use-texts";
 
@@ -50,6 +51,16 @@ export function Workspace({ projects, start, slots, onProjectsChange }: Props) {
   } = useTexts(
     projects.map(({ id }) => id).filter((id) => search.trim() !== "" || id === project?.id || isExpanded(id)),
   );
+
+  const [isCollapsed, setIsCollapsed] = useCollapsed();
+  const problem = error ?? loadError;
+  // The panel shows what went wrong, so it opens for that.
+  const isPanelCollapsed = project !== undefined && isCollapsed && problem === undefined;
+
+  function collapse(isCollapsed: boolean) {
+    setError(undefined);
+    setIsCollapsed(isCollapsed);
+  }
 
   const ownTexts = (project && texts[project.id]) ?? [];
   const selected = ownTexts.filter(({ id }) => selectedIds.includes(id));
@@ -199,8 +210,9 @@ export function Workspace({ projects, start, slots, onProjectsChange }: Props) {
     confirm({ title: t("delete"), text: t("deleteConfirm", { name }), onConfirm: () => void run(remove) });
   }
 
+  const columns = isPanelCollapsed ? "lg:grid-cols-[3.5rem_minmax(0,1fr)]" : "lg:grid-cols-[17.5rem_minmax(0,1fr)]";
   return (
-    <div className={`grid grid-cols-1 gap-2 lg:gap-4 ${project ? "lg:grid-cols-[17.5rem_minmax(0,1fr)]" : ""}`}>
+    <div className={`grid grid-cols-1 gap-2 lg:gap-4 ${project ? columns : ""}`}>
       {project && (
         <ProjectsPanel
           projects={projects}
@@ -209,8 +221,10 @@ export function Workspace({ projects, start, slots, onProjectsChange }: Props) {
           openedTextId={draft.textId}
           selected={selected}
           search={search}
-          error={error ?? loadError}
+          error={problem}
           isBusy={isBusy}
+          isCollapsed={isPanelCollapsed}
+          onCollapse={collapse}
           isExpanded={isExpanded}
           onSearch={setSearch}
           onExpand={toggleExpanded}
@@ -239,6 +253,7 @@ export function Workspace({ projects, start, slots, onProjectsChange }: Props) {
         draft={draft}
         onChange={changeDraft}
         onOrdered={openOrdered}
+        isTextWide={isPanelCollapsed}
         slots={slots}
         project={
           project && {

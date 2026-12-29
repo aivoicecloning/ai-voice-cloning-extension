@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { writeFileSync } from "node:fs";
-import { signIn, SITE, start, until } from "./browser.mjs";
+import { openReadyVoices, signIn, SITE, start, until } from "./browser.mjs";
 
 const { browser, worker, origin } = await start();
 
@@ -18,6 +18,7 @@ async function signInToGenerate() {
     };
   });
   await page.goto(`${origin}/panel.html`);
+  await openReadyVoices(page);
   await page.getByRole("radio").first().check({ force: true });
   await page.getByRole("textbox", { name: "Text", exact: true }).fill("Typed by a guest");
   assert.equal(await page.getByRole("navigation").count(), 0);
@@ -201,11 +202,10 @@ function tone(seconds) {
   return Buffer.concat([header, Uint8Array.from({ length }, (_, index) => 128 + 60 * Math.sin(index / 3))]);
 }
 
-/** A file is chosen right in the menu, becomes a voice and speaks. */
+/** A file is chosen right in the card of the voices, becomes a voice and speaks. */
 async function uploadVoice() {
   const page = await openPanel();
   const voices = page.getByRole("region", { name: "Voice", exact: true });
-  const openMenu = () => voices.locator("summary").click();
   const dialog = page.getByRole("dialog", { name: "Add a voice" });
   const save = dialog.getByRole("button", { name: "Save the voice" });
   const fileName = "Interview_with_my_grandmother_about_the_old_town_and_the_market_by_the_river_part_two";
@@ -216,13 +216,11 @@ async function uploadVoice() {
     return path;
   };
 
-  await openMenu();
-  await page.screenshot({ path: "/results/panel-voice-menu.png" });
+  await page.locator("[data-tab=own]").click();
   const chooser = page.waitForEvent("filechooser");
-  await voices.getByText("Upload a voice sample").click();
+  await voices.locator("label[data-upload]").click();
   await (await chooser).setFiles(file(Buffer.alloc(20 * 1024 * 1024 + 1)));
   await dialog.getByRole("alert").getByText("larger than 20 MB").waitFor();
-  assert.equal(await voices.locator("details[open]").count(), 0);
   assert.equal(await save.isDisabled(), true);
 
   await dialog.locator("input[type=file]").setInputFiles(file(tone(6)));
@@ -242,12 +240,11 @@ async function uploadVoice() {
   const recordings = page.getByRole("region", { name: "Your recordings" }).getByRole("listitem");
   await recordings.filter({ hasText: "Interview_with" }).filter({ hasText: "Spoken with the uploaded voice" }).waitFor();
 
-  await openMenu();
-  await voices.getByRole("button", { name: "Record a voice" }).click();
+  await voices.getByRole("button", { name: "Record your voice" }).click();
   await dialog.getByRole("button", { name: "Start recording" }).waitFor();
   assert.equal(await dialog.getByLabel("Voice name").inputValue(), "");
   await page.close();
-  console.log("ok  a voice is uploaded from the menu of the voices, only with the permission, and speaks");
+  console.log("ok  a voice is uploaded from the card of the voices, only with the permission, and speaks");
 }
 
 /** The name is changed in its place, also among the found recordings. */
@@ -338,6 +335,7 @@ async function allowPartnerService() {
   const open = async () => {
     const page = await browser.newPage();
     await page.goto(`${origin}/panel.html`);
+    await openReadyVoices(page);
     await page.getByRole("radio").first().check({ force: true });
     await page.getByRole("textbox", { name: "Text" }).fill("Fast please");
     await page.locator('summary[aria-label="Account"]').click();

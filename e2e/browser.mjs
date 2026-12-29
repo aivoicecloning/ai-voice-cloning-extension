@@ -53,6 +53,12 @@ export async function start() {
   return { browser, worker, errors, origin: `chrome-extension://${new URL(worker.url()).host}` };
 }
 
+/** Voices of the person come first, ready ones are in the other tab. */
+export async function openReadyVoices(page) {
+  await page.locator("[data-tab=ready]").click();
+  await page.getByRole("radio").first().waitFor({ state: "attached" });
+}
+
 /** Google cannot be used in a test, so a guest with a real cookie becomes a signed-in user in the database. */
 export async function signIn(worker) {
   // Scenarios run at the same time, and the newest guest must be their own.

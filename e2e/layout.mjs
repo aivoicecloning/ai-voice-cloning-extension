@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readdirSync } from "node:fs";
-import { signIn, SITE, start, until } from "./browser.mjs";
+import { openReadyVoices, signIn, SITE, start, until } from "./browser.mjs";
 
 /** The narrowest side panel and a usual one, a tab from small to full. */
 const PAGES = { panel: [320, 400, 700], tab: [400, 768, 1024, 1400] };
@@ -54,7 +54,7 @@ async function open() {
   });
   page.on("pageerror", (error) => problems.push(`${view}: ${error.message}`));
   await page.goto(`${origin}/${view}.html`);
-  await page.getByRole("radio").first().waitFor({ state: "attached" });
+  await openReadyVoices(page);
   // Everything that can be done with texts is on the screen: two can be ticked, the third one has unsaved changes.
   await page.locator("nav li input[type=checkbox]").nth(2).waitFor();
   await page.locator("nav li li label + button").nth(2).click();
@@ -124,12 +124,12 @@ async function check({ page, setWidth }, locale) {
       const hasScrolled = content.scrollTop > 0 || content.scrollHeight <= content.clientHeight;
       if (!hasScrolled || (!isWide && places[0] !== places[1])) clipped.push(`the button moves: ${places}`);
       content.scrollTo({ top: 0, behavior: "instant" });
-      const voices = document.querySelector("section[aria-labelledby=voices-title] input[type=radio]").closest(".grid");
-      const { bottom } = voices.getBoundingClientRect();
-      const tops = [...voices.children].map((e) => e.getBoundingClientRect().top).filter((top) => top < bottom);
-      const rows = new Set(tops.map(Math.round)).size;
-      if (rows !== (isWide ? 3 : 2)) clipped.push(`${rows} rows of voices`);
-      const filter = document.querySelector("#voices-title").parentElement.querySelector('[aria-haspopup="listbox"]');
+      const card = document.querySelector("section:has(> [role=tabpanel])");
+      const list = card.querySelector("input[type=radio]").closest(".overflow-y-auto");
+      const { bottom } = list.getBoundingClientRect();
+      const rows = [...list.children].filter((e) => e.getBoundingClientRect().bottom <= bottom).length;
+      if (rows < 3) clipped.push(`${rows} rows of voices`);
+      const filter = card.querySelector('[aria-haspopup="listbox"]');
       const words = filter.querySelector("span");
       // The narrowest panel is allowed to cut them.
       if (innerWidth > 320 && words.scrollWidth > words.clientWidth + 1)
@@ -140,6 +140,20 @@ async function check({ page, setWidth }, locale) {
         if (left < 0 || right > content.clientWidth) clipped.push(`the menu of a card sticks out: ${left} ${right}`);
         menu.open = false;
       }
+      const heightOfReady = card.offsetHeight;
+      document.querySelector("[data-tab=own]").click();
+      await new Promise((done) => setTimeout(done, 30));
+      const own = document.querySelector("section:has(> [role=tabpanel])");
+      if (isWide && own.offsetHeight !== heightOfReady) clipped.push(`the tabs have different heights: ${own.offsetHeight} ${heightOfReady}`);
+      const edge = own.getBoundingClientRect();
+      if ([...own.querySelectorAll(":not(.sr-only)")].some((e) => e.checkVisibility() && (e.getBoundingClientRect().right > edge.right + 1 || e.getBoundingClientRect().left < edge.left - 1)))
+        clipped.push("something sticks out of the own voices");
+      clipped.push(...[...own.querySelectorAll("button")].filter(isClipped).map((e) => `${e.textContent} in the own voices`));
+      const area = own.querySelector("label[data-upload]").closest(".overflow-y-auto");
+      if (area.scrollHeight > area.clientHeight) clipped.push(`the upload area is scrolled: ${area.scrollHeight} in ${area.clientHeight}`);
+      document.querySelector("[data-tab=ready]").click();
+      await new Promise((done) => setTimeout(done, 30));
+
       const counter = document.querySelector("#text-counter");
       const save = counter.nextElementSibling;
       const row = counter.parentElement;
@@ -168,7 +182,7 @@ async function check({ page, setWidth }, locale) {
     }, width >= WIDE);
     if (width < WIDE) {
       const top = await page.evaluate(() =>
-        document.querySelector("section[aria-labelledby=voices-title]").getBoundingClientRect().top);
+        document.querySelector("[role=tablist]").getBoundingClientRect().top);
       if (tops[isTicked].add(top).size > 1) bad.push(`the projects change their height with the width: ${[...tops[isTicked]]}`);
       bad.push(...(await page.evaluate(checkMenu)));
     }
@@ -210,7 +224,7 @@ async function checkGuest({ page, setWidth }) {
 const checkMenu = async () => {
   document.querySelector("main nav > button").click();
   await new Promise(requestAnimationFrame);
-  const menu = document.querySelector("main nav > div");
+  const menu = document.querySelector("main nav > [id]");
   const content = document.querySelector("header").parentElement;
   const { left, right, bottom } = menu.getBoundingClientRect();
   const problems = [...menu.querySelectorAll("button:not(.truncate)")]

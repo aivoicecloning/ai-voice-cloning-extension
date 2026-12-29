@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { signIn, start, until } from "./browser.mjs";
+import { openReadyVoices, signIn, start, until } from "./browser.mjs";
 
 const TEXT = "Привет, это проверка перевода";
 const TRANSLATION = "Hello, this is a translation check";
@@ -39,7 +39,7 @@ async function open(view, width) {
     };
   });
   await page.goto(`${origin}/${view}.html`);
-  await page.getByRole("radio").first().waitFor({ state: "attached" });
+  await openReadyVoices(page);
   // The languages are here once they can be chosen.
   await page.getByRole("button", { name: "Speak in" }).click();
   await page.getByRole("option", { name: "German" }).waitFor();

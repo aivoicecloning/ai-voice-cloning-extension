@@ -40,7 +40,7 @@ const scenario = ([name, ...args]) =>
   });
 
 const scenarios = [
-  ["behaviour.mjs"], ["people.mjs"], ["voices.mjs"], ["generation.mjs"], ["payment.mjs"], ["layout.mjs", "panel"], ["layout.mjs", "tab"],
+  ["behaviour.mjs"], ["people.mjs"], ["voices.mjs"], ["tabs.mjs"], ["generation.mjs"], ["payment.mjs"], ["layout.mjs", "panel"], ["layout.mjs", "tab"],
 ];
 const codes = await Promise.all(scenarios.map(scenario));
 process.exitCode = codes.every((code) => code === 0) ? 0 : 1;

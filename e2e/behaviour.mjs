@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { OTHER_SITE, pause, screenshot, signIn, SITE, sql, start, until, xdo } from "./browser.mjs";
+import { openReadyVoices, OTHER_SITE, pause, screenshot, signIn, SITE, sql, start, until, xdo } from "./browser.mjs";
 
 const { browser, worker, errors, origin } = await start();
 const contexts = (type) =>
@@ -16,7 +16,7 @@ await page.locator("main p").first().waitFor();
 // --- The tab
 pressIcon();
 const tab = await until("the icon opens a tab", appTab);
-await tab.getByRole("radio").first().waitFor({ state: "attached" });
+await openReadyVoices(tab);
 step("the icon opens the service in a tab, voices are loaded through the worker");
 
 await tab.getByRole("textbox", { name: "Text" }).fill("Draft that must survive");
@@ -62,6 +62,7 @@ const draftProject = sql(`SELECT p."Name" FROM speech.project_texts t JOIN speec
   WHERE t."Text"='Draft that must survive' AND p."UserId"='${user}'`);
 assert.equal(draftProject, "Default");
 await again.getByRole("textbox", { name: "Text", exact: true }).fill("Draft that must survive");
+await openReadyVoices(again);
 await again.getByRole("radio").first().check({ force: true });
 await again.getByRole("button", { name: "Speak in" }).click();
 await again.getByRole("option", { name: "German" }).waitFor();
@@ -198,6 +199,7 @@ xdo("key", "Return");
 await until("one more text is saved", () => texts() === before + 2);
 assert.equal(jobs(), jobsBefore);
 await panel.bringToFront();
+await openReadyVoices(panel);
 await panel.getByRole("radio").first().check({ force: true });
 assert.equal(await panel.getByRole("button", { name: "Voice all" }).count(), 0);
 await until("the new text is in the list", async () => (await ticks.count()) === 2);

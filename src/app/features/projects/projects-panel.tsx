@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef } from "react";
 import { useTranslations } from "use-intl";
 import { Icon } from "@/components/icons";
-import { field, primaryButton } from "@/components/styles";
+import { field, iconButton, primaryButton } from "@/components/styles";
 import type { Project, SavedText } from "@/lib/api";
 import { useErrorText } from "@/lib/use-error-text";
 import { NewProject } from "./new-project";
@@ -22,6 +22,9 @@ type Props = {
   search: string;
   error: unknown;
   isBusy: boolean;
+  /** Only on wide screens. */
+  isCollapsed: boolean;
+  onCollapse: (isCollapsed: boolean) => void;
   isExpanded: (projectId: string) => boolean;
   onSearch: (search: string) => void;
   onExpand: (projectId: string) => void;
@@ -43,7 +46,7 @@ type Props = {
  * scrolled inside. In the side panel and other narrow windows the same list opens from a button that names what is opened.
  */
 export function ProjectsPanel(props: Props) {
-  const { projects, current, texts, selected, search, error, isBusy } = props;
+  const { projects, current, texts, selected, search, error, isBusy, isCollapsed } = props;
   const t = useTranslations("projects");
   const errorText = useErrorText();
 
@@ -87,6 +90,19 @@ export function ProjectsPanel(props: Props) {
       aria-label={t("title")}
       className="relative flex min-w-0 flex-col gap-2 lg:row-span-3 lg:gap-3 lg:rounded-2xl lg:border lg:border-line lg:bg-surface lg:p-3 lg:contain-size"
     >
+      <div className="hidden items-center justify-between lg:flex">
+        {!isCollapsed && <h2 className="ps-1 text-lg font-semibold">{t("title")}</h2>}
+        <button
+          type="button"
+          onClick={() => props.onCollapse(!isCollapsed)}
+          aria-expanded={!isCollapsed}
+          aria-label={t("title")}
+          title={t("title")}
+          className={`${iconButton} -my-1 size-9! ${isCollapsed ? "mx-auto" : ""}`}
+        >
+          <Icon name="projects" className="size-6 rtl:-scale-x-100" />
+        </button>
+      </div>
       <button
         ref={triggerRef}
         type="button"
@@ -114,7 +130,7 @@ export function ProjectsPanel(props: Props) {
 
       <div
         id={menuId}
-        className={`flex-col gap-2 max-lg:absolute max-lg:inset-x-0 max-lg:top-full max-lg:z-10 max-lg:mt-2 max-lg:max-h-[max(13rem,calc(100dvh-15.25rem))] max-lg:rounded-2xl max-lg:border max-lg:border-line max-lg:bg-surface max-lg:p-2 max-lg:shadow-lg lg:contents ${isOpen ? "flex" : "hidden"}`}
+        className={`flex-col gap-2 max-lg:absolute max-lg:inset-x-0 max-lg:top-full max-lg:z-10 max-lg:mt-2 max-lg:max-h-[max(13rem,calc(100dvh-15.25rem))] max-lg:rounded-2xl max-lg:border max-lg:border-line max-lg:bg-surface max-lg:p-2 max-lg:shadow-lg ${isCollapsed ? "lg:hidden" : "lg:contents"} ${isOpen ? "flex" : "hidden"}`}
       >
         <label className="relative block shrink-0">
           <Icon name="search" className="absolute start-3 top-3 size-5 text-muted" />

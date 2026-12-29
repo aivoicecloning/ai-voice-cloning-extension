@@ -1,9 +1,7 @@
-import type { ComponentProps, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { useTranslations } from "use-intl";
 import { Dropdown } from "./dropdown";
 import { Icon } from "./icons";
-
-type IconName = ComponentProps<typeof Icon>["name"];
 
 const item =
   "flex min-h-10 w-full items-center gap-2 rounded-lg px-3 text-start text-[15px] transition-colors hover:bg-accent-soft focus-within:outline-2 focus-within:outline-accent";
@@ -20,17 +18,6 @@ export function CardMenu({ children }: { children: ReactNode }) {
     >
       {children}
     </Dropdown>
-  );
-}
-
-type ActionProps = { icon: IconName; label: string; onClick: () => void };
-
-export function CardMenuAction({ icon, label, onClick }: ActionProps) {
-  return (
-    <button type="button" data-closes onClick={onClick} className={item}>
-      <Icon name={icon} className="size-4 shrink-0" />
-      {label}
-    </button>
   );
 }
 

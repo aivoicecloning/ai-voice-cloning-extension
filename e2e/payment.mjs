@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { OTHER_SITE, pause, signIn, SITE, sql, start, until } from "./browser.mjs";
+import { openReadyVoices, OTHER_SITE, pause, signIn, SITE, sql, start, until } from "./browser.mjs";
 
 /** Orders and the page of the card are replaced, everything between them is real: tabs, the panel, the account. */
 const { browser, worker, origin } = await start();
@@ -62,6 +62,7 @@ sql(`UPDATE billing.wallets SET "Balance"=5 WHERE "UserId"='${user}'`);
 
 const tab = await browser.newPage();
 await tab.goto(`${origin}/tab.html`);
+await openReadyVoices(tab);
 await tab.getByRole("radio").first().check({ force: true });
 await tab.getByRole("textbox", { name: "Text", exact: true }).fill("Costs more than five tokens");
 await tab.getByRole("button", { name: "Generate speech" }).click();

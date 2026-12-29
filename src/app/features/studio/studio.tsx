@@ -24,6 +24,7 @@ import { canOpenTraining } from "./training-access";
 import { TokenBadge } from "./token-badge";
 import { isActive, useRecordings } from "./use-recordings";
 import { VoicePicker } from "./voice-picker";
+import { VoiceTabs, type VoiceTab } from "./voice-tabs";
 
 /** The project and its text are added when the order is sent: before signing in there are none. */
 type Request = Omit<NewRecording, "projectId" | "textId">;
@@ -64,10 +65,12 @@ type Props = {
   /** Missing until the person signs in. */
   project: StudioProject | undefined;
   onOrdered: (recording: Recording) => Promise<unknown>;
+  /** The place of the collapsed panel with the projects goes to the text. */
+  isTextWide: boolean;
   slots: Slots;
 };
 
-export function Studio({ draft, onChange, project, onOrdered, slots }: Props) {
+export function Studio({ draft, onChange, project, onOrdered, isTextWide, slots }: Props) {
   const { text, voiceId, language } = draft;
   const t = useTranslations("studio");
   const tProjects = useTranslations("projects");
@@ -87,6 +90,8 @@ export function Studio({ draft, onChange, project, onOrdered, slots }: Props) {
     project?.contents,
   );
 
+  /** Missing until the person opens one of them. */
+  const [openedTab, setOpenedTab] = useState<VoiceTab>();
   const [newVoice, setNewVoice] = useState<{ sample: File | undefined }>();
   const [voiceToTrain, setVoiceToTrain] = useState<Voice>();
   const [isSending, setIsSending] = useState(false);
@@ -105,6 +110,8 @@ export function Studio({ draft, onChange, project, onOrdered, slots }: Props) {
   }, [account, reloadRecordings]);
 
   const chosenVoice = voices.data?.find(({ id }) => id === voiceId);
+  // Until then it is the one with the chosen voice.
+  const tab = openedTab ?? (chosenVoice?.isPreset ? "ready" : "own");
   const spoken = language || chosenVoice?.language || "";
   const canTranslate = !spoken || (translations.data?.includes(spoken) ?? true);
   // Nobody translates into some languages, but a voice still speaks its own.
@@ -189,6 +196,8 @@ export function Studio({ draft, onChange, project, onOrdered, slots }: Props) {
 
   function deleteVoice(voice: Voice) {
     const remove = async () => {
+      // The tab stays open even without its last voice.
+      setOpenedTab("own");
       await api.deleteVoice(voice.id);
       if (voice.id === voiceId) onChange({ voiceId: undefined });
       await reloadVoices();
@@ -249,8 +258,17 @@ export function Studio({ draft, onChange, project, onOrdered, slots }: Props) {
     <>
       {slots.tokens && createPortal(<TokenBadge cost={voiceId ? orderCost : undefined} />, slots.tokens)}
       <div className={project ? "min-w-0 lg:col-start-2" : "min-w-0"}>
-        <div className="grid grid-cols-1 gap-2 lg:grid-cols-2 lg:gap-4">
+        <div className="mb-2 text-center lg:mb-3">
+          <VoiceTabs value={tab} onChange={setOpenedTab} />
+        </div>
+        <div
+          // The panel gives 14rem, and the card with the voices stays as wide as it was: half of the rest without the gap.
+          className={`grid grid-cols-1 gap-2 lg:gap-4 ${isTextWide ? "lg:grid-cols-[calc((100%-15rem)/2)_minmax(0,1fr)]" : "lg:grid-cols-2"}`}
+        >
           <VoicePicker
+            // Its own for each tab: the sample of a voice stops together with the button that stops it.
+            key={tab}
+            tab={tab}
             voices={voices.data}
             hasFailed={voices.error !== undefined}
             selectedId={voiceId}

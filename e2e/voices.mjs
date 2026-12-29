@@ -27,7 +27,7 @@ async function open(view, replies = {}) {
     };
   }, replies);
   await page.goto(`${origin}/${view}.html`);
-  await page.getByRole("radio").first().waitFor({ state: "attached" });
+  await page.locator("[data-tab=own]").click();
   return page;
 }
 
@@ -55,7 +55,7 @@ async function signInToSave() {
   const own = { id: "11111111-1111-1111-1111-111111111111", name: "Grandmother", language: "en", isPreset: false };
   const page = await open("panel", { "GET region": { country: "DE" }, "GET session": null, "POST voices": own });
   await page.evaluate(() => (globalThis.answerOfGoogle = { ok: false, code: "sign_in_required" }));
-  await page.getByRole("button", { name: "Record or upload" }).click();
+  await page.getByRole("button", { name: "Record your voice" }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("button", { name: "Upload a file" }).click();
   await dialog.locator("input[type=file]").setInputFiles({ name: "Grandmother.wav", mimeType: "audio/wav", buffer: Buffer.alloc(9_000, 1) });
@@ -80,7 +80,7 @@ async function signInToSave() {
 
 async function recordVoice(view) {
   const page = await open(view, { "GET region": { country: "DE" } });
-  await page.getByRole("button", { name: "Record or upload" }).click();
+  await page.getByRole("button", { name: "Record your voice" }).click();
   const dialog = page.getByRole("dialog");
   assert.equal(await dialog.getByRole("checkbox").count(), 1);
   const volume = dialog.getByRole("slider", { name: "Microphone volume" });
@@ -107,8 +107,8 @@ async function recordVoice(view) {
   const [voice] = await page.evaluate(() => globalThis.voices);
   assert.equal(voice.type, "audio/wav");
   await page.reload();
-  await page.getByRole("radio").first().waitFor({ state: "attached" });
-  await page.getByRole("button", { name: "Record or upload" }).click();
+  await page.locator("[data-tab=own]").click();
+  await page.getByRole("button", { name: "Record your voice" }).click();
   assert.equal(await volume.inputValue(), "4");
   await page.close();
   step(`in the ${view} a voice is recorded louder, cleaned from noise and saved, and the volume is remembered`);
