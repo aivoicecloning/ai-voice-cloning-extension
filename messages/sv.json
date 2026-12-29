@@ -154,7 +154,7 @@
     "limitNote": "Varje månad börjar med alla tokens, och oanvända följer inte med. Abonnemanget förnyas av sig självt och du kan säga upp det när som helst.",
     "promo": "Rabattkod",
     "signInFirst": "Logga in för att köpa tokens",
-    "agreement": "Jag ber er att starta tjänsten direkt. Jag förstår att jag förlorar min ångerrätt på 14 dagar så snart jag startar den första genereringen med de köpta tokens, och jag godkänner <terms>användarvillkoren</terms> och <refund>återbetalningspolicyn</refund>."
+    "agreement": "Jag ber er att leverera det digitala innehållet direkt. Jag kan få pengarna tillbaka inom 14 dagar, så länge jag inte har startat den första genereringen med de köpta tokens. Därefter förlorar jag min ångerrätt. Jag godkänner <terms>användarvillkoren</terms> och <refund>återbetalningspolicyn</refund>."
   },
   "errors": {
     "unknown": "Något gick fel. Försök igen.",

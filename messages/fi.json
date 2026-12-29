@@ -154,7 +154,7 @@
     "limitNote": "Joka kuukausi alkaa täydellä tokenmäärällä, eivätkä käyttämättömät siirry. Tilaus uusiutuu itsestään, ja voit perua sen milloin tahansa.",
     "promo": "Alennuskoodi",
     "signInFirst": "Kirjaudu sisään ostaaksesi tokeneita",
-    "agreement": "Pyydän aloittamaan palvelun heti. Ymmärrän, että menetän 14 päivän peruuttamisoikeuden, kun käynnistän ensimmäisen luonnin ostetuilla tokeneilla, ja hyväksyn <terms>käyttöehdot</terms> ja <refund>palautuskäytännön</refund>."
+    "agreement": "Pyydän toimittamaan digitaalisen sisällön heti. Voin saada rahani takaisin 14 päivän kuluessa, jos en ole vielä käynnistänyt ensimmäistä luontia ostetuilla tokeneilla. Sen jälkeen menetän peruuttamisoikeuden. Hyväksyn <terms>käyttöehdot</terms> ja <refund>palautuskäytännön</refund>."
   },
   "errors": {
     "unknown": "Jokin meni vikaan. Yritä uudelleen.",

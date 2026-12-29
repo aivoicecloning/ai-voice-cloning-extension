@@ -154,7 +154,7 @@
     "limitNote": "Chaque mois commence avec tous les jetons, ceux qui restent ne sont pas reportés. L’abonnement se renouvelle tout seul et peut être résilié à tout moment.",
     "promo": "Code promo",
     "signInFirst": "Connectez-vous pour acheter des jetons",
-    "agreement": "Je demande que le service commence immédiatement. Je reconnais perdre mon droit de rétractation de 14 jours dès que je lance la première génération avec les jetons achetés, et j’accepte les <terms>conditions d’utilisation</terms> et la <refund>politique de remboursement</refund>."
+    "agreement": "Je demande que le contenu numérique soit fourni immédiatement. Je peux être remboursé dans les 14 jours, tant que je n’ai pas lancé la première génération avec les jetons achetés. Ensuite, je perds mon droit de rétractation. J’accepte les <terms>conditions d’utilisation</terms> et la <refund>politique de remboursement</refund>."
   },
   "errors": {
     "unknown": "Une erreur s’est produite. Veuillez réessayer.",

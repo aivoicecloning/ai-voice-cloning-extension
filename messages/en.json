@@ -154,7 +154,7 @@
     "limitNote": "Every month starts with the full number of tokens, unused ones do not carry over. The subscription renews by itself, you can cancel it at any time.",
     "promo": "Promo code",
     "signInFirst": "Sign in to buy tokens",
-    "agreement": "I ask you to start the service immediately. I understand that I lose the 14-day right of withdrawal as soon as I start the first generation with the purchased tokens, and I accept the <terms>Terms</terms> and the <refund>Refund Policy</refund>."
+    "agreement": "Please provide the digital content immediately. I can get my money back within 14 days, as long as I have not started the first generation with the purchased tokens. After that, I lose the right of withdrawal. I accept the <terms>Terms</terms> and the <refund>Refund Policy</refund>."
   },
   "errors": {
     "unknown": "Something went wrong. Please try again.",

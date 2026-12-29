@@ -154,7 +154,7 @@
     "limitNote": "Jeder Monat beginnt mit der vollen Zahl an Token, nicht genutzte verfallen. Das Abo verlängert sich automatisch und ist jederzeit kündbar.",
     "promo": "Gutscheincode",
     "signInFirst": "Melden Sie sich an, um Token zu kaufen",
-    "agreement": "Ich verlange, dass der Dienst sofort beginnt. Mir ist bekannt, dass mein 14-tägiges Widerrufsrecht erlischt, sobald ich die erste Aufnahme mit den gekauften Token starte, und ich akzeptiere die <terms>Nutzungsbedingungen</terms> und die <refund>Rückerstattungsrichtlinie</refund>."
+    "agreement": "Ich verlange, dass die digitalen Inhalte sofort bereitgestellt werden. Ich kann mein Geld innerhalb von 14 Tagen zurückbekommen, solange ich die erste Aufnahme mit den gekauften Token noch nicht gestartet habe. Danach erlischt mein Widerrufsrecht. Ich akzeptiere die <terms>Nutzungsbedingungen</terms> und die <refund>Rückerstattungsrichtlinie</refund>."
   },
   "errors": {
     "unknown": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",

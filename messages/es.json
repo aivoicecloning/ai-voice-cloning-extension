@@ -154,7 +154,7 @@
     "limitNote": "Cada mes empieza con todos los tokens y los que no uses no se acumulan. La suscripción se renueva sola y puedes cancelarla cuando quieras.",
     "promo": "Código promocional",
     "signInFirst": "Inicia sesión para comprar tokens",
-    "agreement": "Pido que el servicio empiece de inmediato. Entiendo que pierdo el derecho de desistimiento de 14 días en cuanto inicie la primera generación con los tokens comprados, y acepto las <terms>condiciones de uso</terms> y la <refund>política de reembolso</refund>."
+    "agreement": "Pido que se me suministre el contenido digital de inmediato. Puedo recuperar mi dinero en un plazo de 14 días, siempre que no haya iniciado la primera generación con los tokens comprados. Después pierdo el derecho de desistimiento. Acepto las <terms>condiciones de uso</terms> y la <refund>política de reembolso</refund>."
   },
   "errors": {
     "unknown": "Algo ha salido mal. Inténtalo de nuevo.",

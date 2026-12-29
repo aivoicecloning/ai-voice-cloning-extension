@@ -154,7 +154,7 @@
     "limitNote": "Her ay tam token sayısıyla başlar, kullanılmayanlar devretmez. Abonelik kendiliğinden yenilenir, istediğiniz zaman iptal edebilirsiniz.",
     "promo": "Promosyon kodu",
     "signInFirst": "Token satın almak için giriş yapın",
-    "agreement": "Hizmetin hemen başlamasını istiyorum. Satın alınan tokenlarla ilk üretimi başlattığım anda 14 günlük cayma hakkımı kaybedeceğimi anlıyor, <terms>kullanım koşullarını</terms> ve <refund>iade politikasını</refund> kabul ediyorum."
+    "agreement": "Dijital içeriğin hemen sunulmasını istiyorum. Satın alınan tokenlarla ilk üretimi başlatmadığım sürece paramı 14 gün içinde geri alabilirim. Sonrasında cayma hakkımı kaybederim. <terms>Kullanım koşullarını</terms> ve <refund>iade politikasını</refund> kabul ediyorum."
   },
   "errors": {
     "unknown": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",

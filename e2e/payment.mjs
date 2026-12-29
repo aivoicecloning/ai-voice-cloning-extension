@@ -72,7 +72,7 @@ await paywall.getByText("Best value").waitFor();
 assert.equal(await tab.getByText("Not enough tokens").filter({ visible: true }).count(), 1);
 await tab.screenshot({ path: "/results/paywall.png" });
 assert.equal(await buy.innerText(), "Subscribe");
-const agreement = paywall.getByRole("checkbox", { name: /14-day/ });
+const agreement = paywall.getByRole("checkbox", { name: /14 days/ });
 assert.equal(await agreement.isChecked(), false);
 await buy.click();
 assert.equal(await agreement.evaluate((box) => box === document.activeElement && box.validationMessage), "Please confirm that you agree before paying.");
@@ -240,7 +240,7 @@ async function buyAsGuest() {
   await page.getByTitle("Buy tokens").click();
   const packages = page.getByRole("dialog", { name: "Buy tokens" });
   const button = packages.getByRole("button", { name: "Subscribe" });
-  await packages.getByRole("checkbox", { name: /14-day/ }).check();
+  await packages.getByRole("checkbox", { name: /14 days/ }).check();
   await button.click();
   const signInFirst = page.getByRole("dialog", { name: "Sign in to buy tokens" });
   await signInFirst.getByRole("button", { name: "Sign in with Google" }).click();

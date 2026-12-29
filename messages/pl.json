@@ -154,7 +154,7 @@
     "limitNote": "Każdy miesiąc zaczyna się z pełną liczbą tokenów, niewykorzystane nie przechodzą dalej. Subskrypcja odnawia się sama i możesz ją anulować w każdej chwili.",
     "promo": "Kod promocyjny",
     "signInFirst": "Zaloguj się, aby kupić tokeny",
-    "agreement": "Proszę o natychmiastowe rozpoczęcie usługi. Rozumiem, że tracę prawo odstąpienia od umowy w ciągu 14 dni, gdy tylko uruchomię pierwsze generowanie za kupione tokeny, oraz akceptuję <terms>regulamin</terms> i <refund>zasady zwrotów</refund>."
+    "agreement": "Proszę o natychmiastowe dostarczenie treści cyfrowych. Mogę odzyskać pieniądze w ciągu 14 dni, dopóki nie uruchomię pierwszego generowania za kupione tokeny. Potem tracę prawo odstąpienia od umowy. Akceptuję <terms>regulamin</terms> i <refund>zasady zwrotów</refund>."
   },
   "errors": {
     "unknown": "Coś poszło nie tak. Spróbuj ponownie.",

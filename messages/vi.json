@@ -154,7 +154,7 @@
     "limitNote": "Mỗi tháng bắt đầu với đủ số token, phần chưa dùng không chuyển sang tháng sau. Gói đăng ký tự gia hạn và bạn có thể hủy bất cứ lúc nào.",
     "promo": "Mã khuyến mãi",
     "signInFirst": "Đăng nhập để mua token",
-    "agreement": "Tôi yêu cầu bắt đầu dịch vụ ngay lập tức. Tôi hiểu rằng mình sẽ mất quyền rút khỏi hợp đồng trong 14 ngày khi bắt đầu lần tạo đầu tiên bằng token đã mua, và tôi chấp nhận <terms>điều khoản sử dụng</terms> cùng <refund>chính sách hoàn tiền</refund>."
+    "agreement": "Tôi yêu cầu cung cấp nội dung số ngay lập tức. Tôi có thể nhận lại tiền trong vòng 14 ngày, miễn là chưa bắt đầu lần tạo đầu tiên bằng token đã mua. Sau đó, tôi mất quyền rút khỏi hợp đồng. Tôi chấp nhận <terms>điều khoản sử dụng</terms> và <refund>chính sách hoàn tiền</refund>."
   },
   "errors": {
     "unknown": "Đã xảy ra lỗi. Vui lòng thử lại.",

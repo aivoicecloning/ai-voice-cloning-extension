@@ -154,7 +154,7 @@
     "limitNote": "Hver måned starter med det fulde antal tokens, og ubrugte overføres ikke. Abonnementet fornyes automatisk, og du kan opsige det når som helst.",
     "promo": "Rabatkode",
     "signInFirst": "Log ind for at købe tokens",
-    "agreement": "Jeg beder om, at tjenesten starter med det samme. Jeg er klar over, at jeg mister min fortrydelsesret på 14 dage, så snart jeg starter den første generering med de købte tokens, og jeg accepterer <terms>brugsvilkårene</terms> og <refund>refusionspolitikken</refund>."
+    "agreement": "Jeg beder om at få det digitale indhold leveret med det samme. Jeg kan få pengene tilbage inden for 14 dage, så længe jeg ikke har startet den første generering med de købte tokens. Derefter mister jeg fortrydelsesretten. Jeg accepterer <terms>brugsvilkårene</terms> og <refund>refusionspolitikken</refund>."
   },
   "errors": {
     "unknown": "Noget gik galt. Prøv igen.",
