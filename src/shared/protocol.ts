@@ -30,7 +30,8 @@ export type StartState = { locale: string; draft: Draft | null };
 export type AppRequest =
   | ApiCall
   | { type: "file"; path: string }
-  | { type: "sign-in" }
+  /** Without the choice of an account Google opens no window when it knows the person and has asked them before. */
+  | { type: "sign-in"; canChooseAccount: boolean }
   | { type: "start" }
   | { type: "save-draft"; draft: Draft }
   | { type: "save-locale"; locale: string }

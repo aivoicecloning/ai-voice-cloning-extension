@@ -22,7 +22,6 @@
   "account": {
     "title": "Akaunti",
     "guest": "Ingia ili kutengeneza usemi. Akaunti mpya hupata tokeni {tokens, number} za bure.",
-    "retention": "Sauti zilizohifadhiwa bila kuingia hufutwa baada ya siku 30.",
     "signInUnavailable": "Kuingia bado hakujawekwa kwenye tovuti hii.",
     "balance": "{tokens, plural, one {tokeni #} other {tokeni #}}",
     "buy": "Nunua tokeni",

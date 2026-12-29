@@ -22,7 +22,6 @@
   "account": {
     "title": "Account",
     "guest": "Accedi per generare audio. Un nuovo account riceve {tokens, number} token gratuiti.",
-    "retention": "Le voci salvate senza accedere vengono eliminate dopo 30 giorni.",
     "signInUnavailable": "L’accesso non è ancora configurato su questo sito.",
     "balance": "{tokens, plural, one {# token} other {# token}}",
     "buy": "Acquista token",

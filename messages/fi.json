@@ -22,7 +22,6 @@
   "account": {
     "title": "Tili",
     "guest": "Kirjaudu sisään luodaksesi puhetta. Uusi tili saa {tokens, number} ilmaista tokenia.",
-    "retention": "Ilman kirjautumista tallennetut äänet poistetaan 30 päivän kuluttua.",
     "signInUnavailable": "Kirjautumista ei ole vielä otettu käyttöön tällä sivustolla.",
     "balance": "{tokens, plural, one {# token} other {# tokenia}}",
     "buy": "Osta tokeneita",

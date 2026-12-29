@@ -22,7 +22,6 @@
   "account": {
     "title": "Akaun",
     "guest": "Log masuk untuk menjana pertuturan. Akaun baharu mendapat {tokens, number} token percuma.",
-    "retention": "Suara yang disimpan tanpa log masuk akan dipadam selepas 30 hari.",
     "signInUnavailable": "Log masuk belum disediakan di laman ini.",
     "balance": "{tokens, plural, other {# token}}",
     "buy": "Beli token",

@@ -35,8 +35,7 @@ type TextKey = Pick<SavedText, "id" | "text">;
 
 export const api = {
   getSession: () => request<Session | null>("GET", "session"),
-  startSession: () => request<Session>("POST", "session"),
-  signIn: () => ask<Session>({ type: "sign-in" }),
+  signIn: (canChooseAccount: boolean) => ask<Session>({ type: "sign-in", canChooseAccount }),
   signOut: () => request<null>("DELETE", "session"),
   deleteAccount: () => request<null>("DELETE", "session/account"),
 

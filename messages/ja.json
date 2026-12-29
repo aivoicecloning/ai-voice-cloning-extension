@@ -22,7 +22,6 @@
   "account": {
     "title": "アカウント",
     "guest": "音声を作成するにはログインしてください。新しいアカウントには無料トークンが {tokens, number} 個付きます。",
-    "retention": "ログインせずに保存した声は 30 日後に削除されます。",
     "signInUnavailable": "このサイトではログインがまだ設定されていません。",
     "balance": "{tokens, plural, other {# トークン}}",
     "buy": "トークンを購入",

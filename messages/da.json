@@ -22,7 +22,6 @@
   "account": {
     "title": "Konto",
     "guest": "Log ind for at lave tale. En ny konto får {tokens, number} gratis tokens.",
-    "retention": "Stemmer, der er gemt uden login, slettes efter 30 dage.",
     "signInUnavailable": "Login er endnu ikke sat op på dette websted.",
     "balance": "{tokens, plural, one {# token} other {# tokens}}",
     "buy": "Køb tokens",

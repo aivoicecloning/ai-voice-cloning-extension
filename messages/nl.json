@@ -22,7 +22,6 @@
   "account": {
     "title": "Account",
     "guest": "Log in om audio te maken. Een nieuw account krijgt {tokens, number} gratis tokens.",
-    "retention": "Stemmen die zonder inloggen zijn opgeslagen, worden na 30 dagen verwijderd.",
     "signInUnavailable": "Inloggen is op deze site nog niet ingesteld.",
     "balance": "{tokens, plural, one {# token} other {# tokens}}",
     "buy": "Tokens kopen",

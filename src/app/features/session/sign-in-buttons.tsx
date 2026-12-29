@@ -26,7 +26,7 @@ export function SignInButtons() {
     setIsWaiting(true);
     setError(undefined);
     try {
-      await signIn();
+      await signIn(true);
     } catch (reason) {
       setError(reason);
     }

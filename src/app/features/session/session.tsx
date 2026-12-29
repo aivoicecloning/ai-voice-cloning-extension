@@ -14,9 +14,8 @@ type SessionContextValue = {
   allowExternal: boolean;
   setAllowExternal: (isAllowed: boolean) => void;
   refresh: () => Promise<void>;
-  /** Creates a guest account if there is no account, so that a voice can be saved before signing in. */
-  ensure: () => Promise<void>;
-  signIn: () => Promise<Session>;
+  /** The shortest way, without the choice, is for those who are in the middle of something. */
+  signIn: (canChooseAccount: boolean) => Promise<Session>;
   signOut: () => Promise<void>;
   deleteAccount: () => Promise<void>;
 };
@@ -36,7 +35,6 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [known, setSession] = useState<Session | null>();
   const session = known ?? null;
   const [allowedBy, setAllowedBy] = useState(() => localStorage.getItem(ALLOWED_BY));
-  const hasSession = session !== null;
   const account = session?.email ?? session?.displayName ?? session?.isGuest;
   const refresh = useCallback(() => api.getSession().then(setSession), []);
 
@@ -60,11 +58,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         setAllowedBy(person);
       },
       refresh,
-      ensure: async () => {
-        if (!hasSession) setSession(await api.startSession());
-      },
-      signIn: async () => {
-        const session = await api.signIn();
+      signIn: async (canChooseAccount: boolean) => {
+        const session = await api.signIn(canChooseAccount);
         setSession(session);
         return session;
       },
@@ -77,7 +72,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         setSession(null);
       },
     }),
-    [known, session, hasSession, account, allowedBy, refresh],
+    [known, session, account, allowedBy, refresh],
   );
 
   return <SessionContext value={value}>{children}</SessionContext>;

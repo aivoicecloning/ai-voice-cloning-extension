@@ -22,7 +22,6 @@
   "account": {
     "title": "Hesap",
     "guest": "Ses oluşturmak için giriş yapın. Yeni hesap {tokens, number} ücretsiz token alır.",
-    "retention": "Giriş yapmadan kaydedilen sesler 30 gün sonra silinir.",
     "signInUnavailable": "Bu sitede giriş henüz ayarlanmadı.",
     "balance": "{tokens, plural, one {# token} other {# token}}",
     "buy": "Token satın al",

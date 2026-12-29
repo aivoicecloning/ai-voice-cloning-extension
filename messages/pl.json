@@ -22,7 +22,6 @@
   "account": {
     "title": "Konto",
     "guest": "Zaloguj się, aby generować mowę. Nowe konto otrzymuje {tokens, number} darmowych tokenów.",
-    "retention": "Głosy zapisane bez logowania są usuwane po 30 dniach.",
     "signInUnavailable": "Logowanie nie jest jeszcze skonfigurowane w tym serwisie.",
     "balance": "{tokens, plural, one {# token} few {# tokeny} many {# tokenów} other {# tokena}}",
     "buy": "Kup tokeny",

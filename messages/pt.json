@@ -22,7 +22,6 @@
   "account": {
     "title": "Conta",
     "guest": "Entre para gerar áudio. Uma conta nova recebe {tokens, number} tokens grátis.",
-    "retention": "Vozes salvas sem entrar na conta são excluídas após 30 dias.",
     "signInUnavailable": "O login ainda não está configurado neste site.",
     "balance": "{tokens, plural, one {# token} other {# tokens}}",
     "buy": "Comprar tokens",

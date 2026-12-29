@@ -22,7 +22,6 @@
   "account": {
     "title": "Cuenta",
     "guest": "Inicia sesión para generar audio. Una cuenta nueva recibe {tokens, number} tokens gratis.",
-    "retention": "Las voces guardadas sin iniciar sesión se eliminan a los 30 días.",
     "signInUnavailable": "El inicio de sesión aún no está configurado en este sitio.",
     "balance": "{tokens, plural, one {# token} other {# tokens}}",
     "buy": "Comprar tokens",

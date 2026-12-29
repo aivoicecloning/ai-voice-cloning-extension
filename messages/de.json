@@ -22,7 +22,6 @@
   "account": {
     "title": "Konto",
     "guest": "Melden Sie sich an, um Texte vertonen zu lassen. Ein neues Konto erhält {tokens, number} kostenlose Token.",
-    "retention": "Ohne Anmeldung gespeicherte Stimmen werden nach 30 Tagen gelöscht.",
     "signInUnavailable": "Die Anmeldung ist auf dieser Website noch nicht eingerichtet.",
     "balance": "{tokens, plural, one {# Token} other {# Token}}",
     "buy": "Token kaufen",

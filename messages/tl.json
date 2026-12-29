@@ -22,7 +22,6 @@
   "account": {
     "title": "Account",
     "guest": "Mag-sign in para makagawa ng pagsasalita. May {tokens, number} libreng token ang bagong account.",
-    "retention": "Ang mga boses na na-save nang hindi naka-sign in ay buburahin pagkatapos ng 30 araw.",
     "signInUnavailable": "Hindi pa nakaayos ang pag-sign in sa site na ito.",
     "balance": "{tokens, plural, one {# token} other {# na token}}",
     "buy": "Bumili ng token",

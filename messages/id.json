@@ -22,7 +22,6 @@
   "account": {
     "title": "Akun",
     "guest": "Masuk untuk membuat ucapan. Akun baru mendapat {tokens, number} token gratis.",
-    "retention": "Suara yang disimpan tanpa masuk akan dihapus setelah 30 hari.",
     "signInUnavailable": "Fitur masuk belum disiapkan di situs ini.",
     "balance": "{tokens, plural, other {# token}}",
     "buy": "Beli token",

@@ -22,7 +22,6 @@
   "account": {
     "title": "Account",
     "guest": "Sign in to generate speech. A new account gets {tokens, number} free tokens.",
-    "retention": "Voices saved without signing in are deleted after 30 days.",
     "signInUnavailable": "Signing in is not set up on this site yet.",
     "balance": "{tokens, plural, one {# token} other {# tokens}}",
     "buy": "Buy tokens",

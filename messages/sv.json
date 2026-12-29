@@ -22,7 +22,6 @@
   "account": {
     "title": "Konto",
     "guest": "Logga in för att skapa tal. Ett nytt konto får {tokens, number} gratis tokens.",
-    "retention": "Röster som sparats utan inloggning raderas efter 30 dagar.",
     "signInUnavailable": "Inloggning är inte inställd på den här webbplatsen än.",
     "balance": "{tokens, plural, one {# token} other {# tokens}}",
     "buy": "Köp tokens",

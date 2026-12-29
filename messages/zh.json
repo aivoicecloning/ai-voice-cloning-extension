@@ -22,7 +22,6 @@
   "account": {
     "title": "账户",
     "guest": "登录后即可生成语音。新账户可获得 {tokens, number} 个免费代币。",
-    "retention": "未登录时保存的声音会在 30 天后删除。",
     "signInUnavailable": "本网站尚未设置登录功能。",
     "balance": "{tokens, plural, other {# 个代币}}",
     "buy": "购买代币",

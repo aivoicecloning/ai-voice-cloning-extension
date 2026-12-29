@@ -22,7 +22,6 @@
   "account": {
     "title": "Compte",
     "guest": "Connectez-vous pour générer de l’audio. Un nouveau compte reçoit {tokens, number} jetons gratuits.",
-    "retention": "Les voix enregistrées sans connexion sont supprimées au bout de 30 jours.",
     "signInUnavailable": "La connexion n’est pas encore configurée sur ce site.",
     "balance": "{tokens, plural, one {# jeton} other {# jetons}}",
     "buy": "Acheter des jetons",

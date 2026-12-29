@@ -22,7 +22,6 @@
   "account": {
     "title": "Tài khoản",
     "guest": "Đăng nhập để tạo giọng đọc. Tài khoản mới nhận {tokens, number} token miễn phí.",
-    "retention": "Giọng nói lưu khi chưa đăng nhập sẽ bị xóa sau 30 ngày.",
     "signInUnavailable": "Trang này chưa thiết lập đăng nhập.",
     "balance": "{tokens, plural, other {# token}}",
     "buy": "Mua token",

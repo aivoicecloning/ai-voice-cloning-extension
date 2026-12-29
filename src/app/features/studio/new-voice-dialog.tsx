@@ -36,7 +36,7 @@ export function NewVoiceDialog({ sample, languages, onCreated, onClose }: Props)
   const tExtension = useTranslations("extension");
   const locale = useLocale();
   const errorText = useErrorText();
-  const { ensure } = useSession();
+  const { isSignedIn, signIn } = useSession();
   const { nameOf, sort } = useLanguageNames();
   const [source, setSource] = useState<(typeof SOURCES)[number]>(sample ? "upload" : "record");
   const [recording, setOriginal] = useState(sample);
@@ -87,7 +87,8 @@ export function NewVoiceDialog({ sample, languages, onCreated, onClose }: Props)
     setIsSaving(true);
     setError("");
     try {
-      await ensure();
+      // A voice belongs to an account. What has been recorded stays in the window.
+      if (!isSignedIn) await signIn(false);
       const voice = await api.createVoice({
         name,
         language,

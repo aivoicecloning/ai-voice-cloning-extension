@@ -12,6 +12,12 @@ async function open(view, replies = {}) {
     globalThis.voices = [];
     const send = chrome.runtime.sendMessage.bind(chrome.runtime);
     chrome.runtime.sendMessage = async (message) => {
+      if (message.type === "sign-in" && globalThis.answerOfGoogle) {
+        globalThis.signIns = [...(globalThis.signIns ?? []), message.canChooseAccount];
+        const answer = globalThis.answerOfGoogle;
+        if (answer.ok) globalThis.replies["GET session"] = answer.data;
+        return answer;
+      }
       const key = `${message.method} ${message.path}`;
       if (key in globalThis.replies) return { ok: true, data: globalThis.replies[key] };
       if (key === "POST voices") globalThis.voices.push({ ...message.body, type: message.file.type, size: message.file.base64.length });
@@ -43,6 +49,33 @@ async function signInFromRussia() {
   await page.screenshot({ path: "/results/sign-in.png" });
   await page.close();
   step("in Russia the agreement comes before signing in, and Telegram leads to the website");
+}
+
+async function signInToSave() {
+  const own = { id: "11111111-1111-1111-1111-111111111111", name: "Grandmother", language: "en", isPreset: false };
+  const page = await open("panel", { "GET region": { country: "DE" }, "GET session": null, "POST voices": own });
+  await page.evaluate(() => (globalThis.answerOfGoogle = { ok: false, code: "sign_in_required" }));
+  await page.getByRole("button", { name: "Record or upload" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "Upload a file" }).click();
+  await dialog.locator("input[type=file]").setInputFiles({ name: "Grandmother.wav", mimeType: "audio/wav", buffer: Buffer.alloc(9_000, 1) });
+  await dialog.getByRole("checkbox").check();
+  const save = dialog.getByRole("button", { name: "Save the voice" });
+  await save.click();
+  await dialog.getByRole("alert").getByText("Please sign in first").waitFor();
+  assert.equal(await dialog.getByLabel("Name").inputValue(), "Grandmother");
+
+  const person = { isGuest: false, email: "maria@example.com", displayName: "Maria", balance: 3000, maxCharacters: 5000 };
+  await page.evaluate(([person, voice]) => {
+    globalThis.answerOfGoogle = { ok: true, data: person };
+    globalThis.replies["GET voices"] = [voice];
+  }, [person, own]);
+  await save.click();
+  await dialog.waitFor({ state: "detached" });
+  await page.getByRole("radio", { name: /Grandmother/ }).waitFor({ state: "attached" });
+  assert.deepEqual(await page.evaluate(() => globalThis.signIns), [false, false]);
+  await page.close();
+  step("saving a voice opens Google at once, without the choice of an account, and then saves by itself");
 }
 
 async function recordVoice(view) {
@@ -140,6 +173,7 @@ async function followLinks() {
 }
 
 await signInFromRussia();
+await signInToSave();
 await signIn(worker);
 await recordVoice("tab");
 await recordVoice("panel");
