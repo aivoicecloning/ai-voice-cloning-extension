@@ -167,10 +167,10 @@ async function check({ page, setWidth }, locale) {
         const nav = document.querySelector("main nav").getBoundingClientRect();
         const recordings = document.querySelector("section[aria-labelledby=recordings-title]");
         const gaps = [
-          nav.top - document.querySelector("header").getBoundingClientRect().bottom - 16,
+          nav.top - document.querySelector("section:has(> [role=tabpanel])").getBoundingClientRect().top,
           recordings.getBoundingClientRect().bottom - nav.bottom,
         ];
-        if (gaps.some((gap) => Math.abs(gap) > 1)) clipped.push(`the projects do not end with the recordings: ${gaps}`);
+        if (gaps.some((gap) => Math.abs(gap) > 1)) clipped.push(`the projects do not begin with the cards or end with the recordings: ${gaps}`);
         const startOf = (selector) => {
           const { left, right } = document.querySelector(selector).getBoundingClientRect();
           return document.dir === "rtl" ? nav.right - right : left - nav.left;

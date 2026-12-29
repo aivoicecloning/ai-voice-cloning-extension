@@ -84,6 +84,10 @@ async function dropSample() {
 
 async function collapseProjects() {
   const page = await open("tab", 1280);
+  const topOf = async (part) => Math.round((await part.boundingBox()).y);
+  const card = page.locator("section:has(> [role=tabpanel])");
+  await card.waitFor();
+  assert.equal(await topOf(page.getByRole("navigation", { name: "Projects" })), await topOf(card), "the panel is on the line of the cards");
   const toggle = page.getByRole("navigation", { name: "Projects" }).getByRole("button", { name: "Projects", exact: true });
   const search = page.getByRole("searchbox", { name: "Search", exact: true });
   const widthOf = async (selector) => Math.round((await page.locator(selector).boundingBox()).width);
