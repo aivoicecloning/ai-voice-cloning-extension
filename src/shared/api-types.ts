@@ -39,7 +39,6 @@ export type NewVoice = {
   name: string;
   language: string;
   recording: File;
-  transcript: string;
   consentConfirmed: boolean;
 };
 
