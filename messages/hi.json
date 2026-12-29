@@ -130,6 +130,7 @@
     "buy": "ख़रीदें",
     "subscribe": "सदस्यता लें",
     "bestValue": "सबसे किफ़ायती",
+    "trainings": "प्रति 30 दिन वॉयस ट्रेनिंग: {count, number}",
     "once": "एक बार भुगतान करें। टोकन समाप्त नहीं होते।",
     "tokens": "{tokens, number} टोकन",
     "perThousand": "{price} प्रति 1,000 अक्षर",
@@ -237,6 +238,7 @@
     "keys": "API कुंजियाँ"
   },
   "training": {
+    "action": "ट्रेन करें",
     "open": "{name} आवाज़ को ट्रेन करें",
     "title": "आवाज़ की ट्रेनिंग",
     "experimental": "प्रायोगिक",

@@ -130,6 +130,7 @@
     "buy": "Nunua",
     "subscribe": "Jisajili",
     "bestValue": "Nafuu zaidi",
+    "trainings": "Mafunzo ya sauti kwa siku 30: {count, number}",
     "once": "Lipa mara moja. Tokeni haziishi muda.",
     "tokens": "Tokeni {tokens, number}",
     "perThousand": "{price} kwa kila herufi 1,000",
@@ -237,6 +238,7 @@
     "keys": "Funguo za API"
   },
   "training": {
+    "action": "Funza",
     "open": "Funza sauti {name}",
     "title": "Mafunzo ya sauti",
     "experimental": "Ya majaribio",

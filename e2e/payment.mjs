@@ -24,11 +24,11 @@ await worker.evaluate((card) => {
     if (path === "region") return json({ country: globalThis.country ?? null });
     if (path === "billing/packages") {
       return json([
-        { id: "start-month", tokens: 50_000, months: 1, price: 5.99, currency: "USD", prices: { USD: 5.99, EUR: 5.69, RUB: 600 }, acceptsPromo: false },
-        { id: "start-year", tokens: 50_000, months: 12, price: 49.99, currency: "USD", prices: { USD: 49.99, EUR: 46.99, RUB: 5500 }, acceptsPromo: true },
-        { id: "studio-month", tokens: 700_000, months: 1, price: 39.99, currency: "USD", prices: { USD: 39.99, EUR: 36.99, RUB: 4390 }, acceptsPromo: true },
-        { id: "studio-year", tokens: 700_000, months: 12, price: 335.92, currency: "USD", prices: { USD: 335.92, EUR: 329.99, RUB: 39_990 }, acceptsPromo: true },
-        { id: "payg", tokens: 1_000_000, months: 0, price: 69.99, currency: "USD", prices: { USD: 69.99, EUR: 64.99, RUB: 7690 }, acceptsPromo: false },
+        { id: "start-month", tokens: 50_000, months: 1, price: 5.99, currency: "USD", prices: { USD: 5.99, EUR: 5.69, RUB: 600 }, acceptsPromo: false, limits: { trainings: 1 } },
+        { id: "start-year", tokens: 50_000, months: 12, price: 49.99, currency: "USD", prices: { USD: 49.99, EUR: 46.99, RUB: 5500 }, acceptsPromo: true, limits: { trainings: 1 } },
+        { id: "studio-month", tokens: 700_000, months: 1, price: 39.99, currency: "USD", prices: { USD: 39.99, EUR: 36.99, RUB: 4390 }, acceptsPromo: true, limits: { trainings: 3 } },
+        { id: "studio-year", tokens: 700_000, months: 12, price: 335.92, currency: "USD", prices: { USD: 335.92, EUR: 329.99, RUB: 39_990 }, acceptsPromo: true, limits: { trainings: 3 } },
+        { id: "payg", tokens: 1_000_000, months: 0, price: 69.99, currency: "USD", prices: { USD: 69.99, EUR: 64.99, RUB: 7690 }, acceptsPromo: false, limits: { trainings: 3 } },
       ]);
     }
     if (path === "billing/orders") {
@@ -243,6 +243,8 @@ async function buyAsGuest() {
   await page.getByTitle("Buy tokens").click();
   const packages = page.getByRole("dialog", { name: "Buy tokens" });
   const button = packages.getByRole("button", { name: "Subscribe" });
+  await packages.getByText("Voice trainings per 30 days: 1").waitFor();
+  assert.equal(await packages.getByText("Voice trainings per 30 days: 3").count(), 2);
   await packages.getByRole("checkbox", { name: /14 days/ }).check();
   await button.click();
   const signInFirst = page.getByRole("dialog", { name: "Sign in to buy tokens" });

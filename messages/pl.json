@@ -130,6 +130,7 @@
     "buy": "Kup",
     "subscribe": "Subskrybuj",
     "bestValue": "Najkorzystniej",
+    "trainings": "Treningi głosu na 30 dni: {count, number}",
     "once": "Płacisz raz. Tokeny nie wygasają.",
     "tokens": "{tokens, number} tokenów",
     "perThousand": "{price} za 1000 znaków",
@@ -237,6 +238,7 @@
     "keys": "Klucze API"
   },
   "training": {
+    "action": "Wytrenuj",
     "open": "Wytrenuj głos {name}",
     "title": "Trening głosu",
     "experimental": "Eksperymentalne",

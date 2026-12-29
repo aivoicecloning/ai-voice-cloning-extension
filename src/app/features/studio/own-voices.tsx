@@ -14,13 +14,12 @@ type Props = {
   choice: VoiceChoice;
   onAdd: (sample?: File) => void;
   onDelete: (voice: Voice) => void;
-  canTrain: (voice: Voice) => boolean;
   onTrain: (voice: Voice) => void;
 };
 
-const tile = "group relative z-1 h-28 min-w-0 rounded-xl border p-3 text-start transition-colors";
+const tile = "group relative z-1 min-w-0 rounded-xl border p-3 text-start transition-colors";
 
-export function OwnVoices({ voices, failure, choice, onAdd, onDelete, canTrain, onTrain }: Props) {
+export function OwnVoices({ voices, failure, choice, onAdd, onDelete, onTrain }: Props) {
   const t = useTranslations("studio");
   const tTraining = useTranslations("training");
   const tVoice = useTranslations("newVoice");
@@ -51,7 +50,7 @@ export function OwnVoices({ voices, failure, choice, onAdd, onDelete, canTrain, 
           <button
             type="button"
             onClick={() => onAdd()}
-            className={`${tile} flex flex-col items-center justify-center gap-1.5 border-transparent bg-accent px-1.5! @min-[20rem]:gap-2 text-center! text-on-accent hover:bg-accent/85`}
+            className={`${tile} flex min-h-28 flex-col items-center justify-center gap-1.5 border-transparent bg-accent px-1.5! @min-[20rem]:gap-2 text-center! text-on-accent hover:bg-accent/85`}
           >
             <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-on-accent/15 @min-[20rem]:size-11 ring-1 ring-on-accent/40">
               <Icon name="microphone" className="size-6" />
@@ -62,9 +61,9 @@ export function OwnVoices({ voices, failure, choice, onAdd, onDelete, canTrain, 
           {voices?.map((voice) => (
             <div
               key={voice.id}
-              className={`${tile} border-line bg-surface hover:border-accent has-checked:border-accent has-checked:bg-accent-soft has-focus-visible:outline-2 has-focus-visible:outline-accent`}
+              className={`${tile} h-38 border-line bg-surface hover:border-accent has-checked:border-accent has-checked:bg-accent-soft has-focus-visible:outline-2 has-focus-visible:outline-accent`}
             >
-              <label className="absolute inset-0 flex flex-col justify-end p-3">
+              <label className="absolute inset-0 flex flex-col justify-end p-3 pb-12">
                 <input
                   type="radio"
                   name="voice"
@@ -80,23 +79,7 @@ export function OwnVoices({ voices, failure, choice, onAdd, onDelete, canTrain, 
               </label>
               <div className="flex items-center gap-2">
                 <SampleButton voice={voice} choice={choice} />
-                {canTrain(voice) ? (
-                  // Two buttons leave no room for the picture.
-                  <>
-                    <span className="flex-1" />
-                    <button
-                      type="button"
-                      onClick={() => onTrain(voice)}
-                      aria-label={tTraining("open", { name: voice.name })}
-                      title={tTraining("title")}
-                      className={`${iconButton} relative -me-2 size-8`}
-                    >
-                      <Icon name="train" className="size-4" />
-                    </button>
-                  </>
-                ) : (
-                  <Voiceprint seed={voice.id} className="pointer-events-none h-6 min-w-0 flex-1 text-accent @max-[20rem]:invisible" />
-                )}
+                <Voiceprint seed={voice.id} className="pointer-events-none h-6 min-w-0 flex-1 text-accent @max-[20rem]:invisible" />
                 <button
                   type="button"
                   onClick={() => onDelete(voice)}
@@ -106,6 +89,14 @@ export function OwnVoices({ voices, failure, choice, onAdd, onDelete, canTrain, 
                   <Icon name="trash" className="size-4" />
                 </button>
               </div>
+              <button
+                type="button"
+                onClick={() => onTrain(voice)}
+                aria-label={tTraining("open", { name: voice.name })}
+                className="absolute inset-x-2 bottom-2 flex h-8 items-center justify-center rounded-lg border border-line bg-surface px-1 text-[13px] font-medium @min-[20rem]:text-sm transition-colors hover:border-accent"
+              >
+                <span className="truncate">{tTraining("action")}</span>
+              </button>
             </div>
           ))}
         </div>

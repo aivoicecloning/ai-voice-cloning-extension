@@ -130,6 +130,7 @@
     "buy": "Satın al",
     "subscribe": "Abone ol",
     "bestValue": "En avantajlı",
+    "trainings": "30 gün başına ses eğitimi: {count, number}",
     "once": "Bir kez ödeyin. Tokenların süresi dolmaz.",
     "tokens": "{tokens, number} token",
     "perThousand": "1.000 karakter için {price}",
@@ -237,6 +238,7 @@
     "keys": "API anahtarları"
   },
   "training": {
+    "action": "Eğit",
     "open": "{name} sesini eğit",
     "title": "Ses eğitimi",
     "experimental": "Deneysel",

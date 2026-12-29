@@ -18,12 +18,11 @@ type Props = {
   /** With a sample that is already chosen, or without one to record it. */
   onAdd: (sample?: File) => void;
   onDelete: (voice: Voice) => void;
-  canTrain: (voice: Voice) => boolean;
   onTrain: (voice: Voice) => void;
   onRetry: () => void;
 };
 
-export function VoicePicker({ tab, voices, hasFailed, selectedId, onSelect, onAdd, onDelete, canTrain, onTrain, onRetry }: Props) {
+export function VoicePicker({ tab, voices, hasFailed, selectedId, onSelect, onAdd, onDelete, onTrain, onRetry }: Props) {
   const t = useTranslations("studio");
   const [playingId, setPlayingId] = useState<string | null>(null);
   const audio = useRef<HTMLAudioElement>(null);
@@ -69,7 +68,6 @@ export function VoicePicker({ tab, voices, hasFailed, selectedId, onSelect, onAd
             choice={choice}
             onAdd={onAdd}
             onDelete={onDelete}
-            canTrain={canTrain}
             onTrain={onTrain}
           />
         )}

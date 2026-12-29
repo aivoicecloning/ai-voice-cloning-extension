@@ -95,6 +95,8 @@ export type TokenPackage = {
   /** By currency. An answer kept from before an update of the server does not have it. */
   prices?: Partial<Record<string, number>>;
   acceptsPromo: boolean;
+  /** An older server does not have it. */
+  limits?: { trainings: number };
 };
 
 export type NewOrder = {

@@ -123,6 +123,9 @@ export function PlanPicker({ packages, suggestedCurrency, initial, onBuy }: Prop
                   {months > 0 && <span className="inline-block text-sm text-muted">&nbsp;{t("perMonth")}</span>}
                 </span>
                 <span className="max-sm:col-span-full max-sm:text-sm sm:mt-3">{t(months > 0 ? "tokensPerMonth" : "tokens", { tokens })}</span>
+                {!!offered.limits?.trainings && (
+                  <span className="mt-1 text-sm text-muted max-sm:col-span-full">{t("trainings", { count: offered.limits.trainings })}</span>
+                )}
               </label>
             </li>
           );

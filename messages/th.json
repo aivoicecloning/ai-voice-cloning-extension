@@ -130,6 +130,7 @@
     "buy": "ซื้อ",
     "subscribe": "สมัครสมาชิก",
     "bestValue": "คุ้มที่สุด",
+    "trainings": "การฝึกเสียงต่อ 30 วัน: {count, number}",
     "once": "จ่ายครั้งเดียว โทเค็นไม่หมดอายุ",
     "tokens": "{tokens, number} โทเค็น",
     "perThousand": "{price} ต่อ 1,000 ตัวอักษร",
@@ -237,6 +238,7 @@
     "keys": "คีย์ API"
   },
   "training": {
+    "action": "ฝึก",
     "open": "ฝึกเสียง {name}",
     "title": "การฝึกเสียง",
     "experimental": "ทดลองใช้",

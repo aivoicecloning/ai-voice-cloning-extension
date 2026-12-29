@@ -130,6 +130,7 @@
     "buy": "Acquista",
     "subscribe": "Abbonati",
     "bestValue": "Più conveniente",
+    "trainings": "Addestramenti vocali per 30 giorni: {count, number}",
     "once": "Paghi una volta sola. I token non scadono.",
     "tokens": "{tokens, number} token",
     "perThousand": "{price} ogni 1.000 caratteri",
@@ -237,6 +238,7 @@
     "keys": "Chiavi API"
   },
   "training": {
+    "action": "Addestra",
     "open": "Addestra la voce {name}",
     "title": "Addestramento della voce",
     "experimental": "Sperimentale",

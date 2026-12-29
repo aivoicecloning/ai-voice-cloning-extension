@@ -130,6 +130,7 @@
     "buy": "شراء",
     "subscribe": "اشترك",
     "bestValue": "الأوفر",
+    "trainings": "تدريبات الصوت كل 30 يومًا: {count, number}",
     "once": "ادفع مرة واحدة. الرموز لا تنتهي صلاحيتها.",
     "tokens": "{tokens, number} رمز",
     "perThousand": "{price} لكل 1000 حرف",
@@ -237,6 +238,7 @@
     "keys": "مفاتيح API"
   },
   "training": {
+    "action": "تدريب",
     "open": "تدريب الصوت {name}",
     "title": "تدريب الصوت",
     "experimental": "تجريبي",

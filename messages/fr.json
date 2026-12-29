@@ -130,6 +130,7 @@
     "buy": "Acheter",
     "subscribe": "S’abonner",
     "bestValue": "Le plus avantageux",
+    "trainings": "Entraînements vocaux par 30 jours : {count, number}",
     "once": "Payez une seule fois. Les jetons n’expirent pas.",
     "tokens": "{tokens, number} jetons",
     "perThousand": "{price} pour 1 000 caractères",
@@ -237,6 +238,7 @@
     "keys": "Clés API"
   },
   "training": {
+    "action": "Entraîner",
     "open": "Entraîner la voix {name}",
     "title": "Entraînement de la voix",
     "experimental": "Expérimental",

@@ -130,6 +130,7 @@
     "buy": "Αγορά",
     "subscribe": "Συνδρομή",
     "bestValue": "Πιο συμφέρον",
+    "trainings": "Εκπαιδεύσεις φωνής ανά 30 ημέρες: {count, number}",
     "once": "Πληρώνετε μία φορά. Τα token δεν λήγουν.",
     "tokens": "{tokens, number} token",
     "perThousand": "{price} ανά 1.000 χαρακτήρες",
@@ -237,6 +238,7 @@
     "keys": "Κλειδιά API"
   },
   "training": {
+    "action": "Εκπαίδευση",
     "open": "Εκπαίδευση της φωνής {name}",
     "title": "Εκπαίδευση φωνής",
     "experimental": "Πειραματικό",

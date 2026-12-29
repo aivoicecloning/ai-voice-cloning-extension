@@ -130,6 +130,7 @@
     "buy": "Comprar",
     "subscribe": "Assinar",
     "bestValue": "Melhor preço",
+    "trainings": "Treinamentos de voz por 30 dias: {count, number}",
     "once": "Pague uma única vez. Os tokens não expiram.",
     "tokens": "{tokens, number} tokens",
     "perThousand": "{price} por 1.000 caracteres",
@@ -237,6 +238,7 @@
     "keys": "Chaves de API"
   },
   "training": {
+    "action": "Treinar",
     "open": "Treinar a voz {name}",
     "title": "Treinamento de voz",
     "experimental": "Experimental",

@@ -130,6 +130,7 @@
     "buy": "Bumili",
     "subscribe": "Mag-subscribe",
     "bestValue": "Pinakasulit",
+    "trainings": "Mga voice training bawat 30 araw: {count, number}",
     "once": "Isang beses lang magbabayad. Hindi nag-e-expire ang mga token.",
     "tokens": "{tokens, number} token",
     "perThousand": "{price} kada 1,000 character",
@@ -237,6 +238,7 @@
     "keys": "Mga API key"
   },
   "training": {
+    "action": "Sanayin",
     "open": "Sanayin ang boses na {name}",
     "title": "Pagsasanay ng boses",
     "experimental": "Eksperimental",

@@ -114,6 +114,18 @@ async function recordVoice(view) {
   step(`in the ${view} a voice is recorded louder, cleaned from noise and saved, and the volume is remembered`);
 }
 
+async function offerPlan() {
+  const own = { id: "11111111-1111-1111-1111-111111111111", name: "Grandmother", language: "en", isPreset: false };
+  const page = await open("panel", { session: { isAdmin: false, trainingIncluded: false }, "GET voices": [own] });
+  await page.getByRole("button", { name: "Train the voice Grandmother" }).waitFor();
+  await page.screenshot({ path: "/results/panel-own-voices.png" });
+  await page.getByRole("button", { name: "Train the voice Grandmother" }).click();
+  await page.getByRole("dialog", { name: "Buy tokens" }).waitFor();
+  assert.equal(await page.getByRole("dialog", { name: "Voice training" }).count(), 0);
+  await page.close();
+  step("without a paid plan the training of a voice leads to the plans");
+}
+
 async function train() {
   const latest = (status, errorCode = null) => ({ status, errorCode, createdAt: new Date().toISOString() });
   const own = { id: "11111111-1111-1111-1111-111111111111", name: "Grandmother", language: "en", isPreset: false };
@@ -177,6 +189,7 @@ await signInToSave();
 await signIn(worker);
 await recordVoice("tab");
 await recordVoice("panel");
+await offerPlan();
 await train();
 await followLinks();
 await browser.close();

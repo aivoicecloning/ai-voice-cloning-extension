@@ -130,6 +130,7 @@
     "buy": "ຊື້",
     "subscribe": "ສະໝັກສະມາຊິກ",
     "bestValue": "ຄຸ້ມທີ່ສຸດ",
+    "trainings": "ການຝຶກສຽງຕໍ່ 30 ມື້: {count}",
     "once": "ຈ່າຍຄັ້ງດຽວ. ໂທເຄັນບໍ່ໝົດອາຍຸ.",
     "tokens": "{tokens} ໂທເຄັນ",
     "perThousand": "{price} ຕໍ່ 1,000 ຕົວອັກສອນ",
@@ -237,6 +238,7 @@
     "keys": "ກະແຈ API"
   },
   "training": {
+    "action": "ຝຶກ",
     "open": "ຝຶກສຽງ {name}",
     "title": "ການຝຶກສຽງ",
     "experimental": "ທົດລອງ",

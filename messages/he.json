@@ -130,6 +130,7 @@
     "buy": "קנייה",
     "subscribe": "רכישת מינוי",
     "bestValue": "הכי משתלם",
+    "trainings": "אימוני קול לכל 30 יום: {count, number}",
     "once": "משלמים פעם אחת. האסימונים אינם פגים.",
     "tokens": "{tokens, number} אסימונים",
     "perThousand": "{price} ל-1,000 תווים",
@@ -237,6 +238,7 @@
     "keys": "מפתחות API"
   },
   "training": {
+    "action": "אימון",
     "open": "אימון הקול {name}",
     "title": "אימון קול",
     "experimental": "ניסיוני",

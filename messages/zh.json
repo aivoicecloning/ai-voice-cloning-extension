@@ -130,6 +130,7 @@
     "buy": "购买",
     "subscribe": "订阅",
     "bestValue": "最划算",
+    "trainings": "每 30 天语音训练次数: {count, number}",
     "once": "一次付款，代币不会过期。",
     "tokens": "{tokens, number} 个代币",
     "perThousand": "每 1,000 个字符 {price}",
@@ -237,6 +238,7 @@
     "keys": "API 密钥"
   },
   "training": {
+    "action": "训练",
     "open": "训练声音 {name}",
     "title": "声音训练",
     "experimental": "实验功能",

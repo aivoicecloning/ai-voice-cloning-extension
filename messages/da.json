@@ -130,6 +130,7 @@
     "buy": "Køb",
     "subscribe": "Abonnér",
     "bestValue": "Bedste pris",
+    "trainings": "Stemmetræninger pr. 30 dage: {count, number}",
     "once": "Betal én gang. Tokens udløber ikke.",
     "tokens": "{tokens, number} tokens",
     "perThousand": "{price} pr. 1.000 tegn",
@@ -237,6 +238,7 @@
     "keys": "API-nøgler"
   },
   "training": {
+    "action": "Træn",
     "open": "Træn stemmen {name}",
     "title": "Stemmetræning",
     "experimental": "Eksperimentel",

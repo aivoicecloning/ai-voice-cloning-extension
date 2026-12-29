@@ -130,6 +130,7 @@
     "buy": "Mua",
     "subscribe": "Đăng ký",
     "bestValue": "Lợi nhất",
+    "trainings": "Lượt huấn luyện giọng mỗi 30 ngày: {count, number}",
     "once": "Trả một lần. Token không hết hạn.",
     "tokens": "{tokens, number} token",
     "perThousand": "{price} cho mỗi 1.000 ký tự",
@@ -237,6 +238,7 @@
     "keys": "Khóa API"
   },
   "training": {
+    "action": "Huấn luyện",
     "open": "Huấn luyện giọng {name}",
     "title": "Huấn luyện giọng nói",
     "experimental": "Thử nghiệm",

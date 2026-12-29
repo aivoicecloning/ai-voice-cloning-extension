@@ -130,6 +130,7 @@
     "buy": "購入",
     "subscribe": "定期購入",
     "bestValue": "一番お得",
+    "trainings": "30日ごとの音声トレーニング: {count, number}",
     "once": "お支払いは一度だけ。トークンに期限はありません。",
     "tokens": "{tokens, number} トークン",
     "perThousand": "1,000 文字あたり {price}",
@@ -237,6 +238,7 @@
     "keys": "API キー"
   },
   "training": {
+    "action": "トレーニング",
     "open": "声「{name}」をトレーニング",
     "title": "声のトレーニング",
     "experimental": "試験運用中",

@@ -130,6 +130,7 @@
     "buy": "구매",
     "subscribe": "구독",
     "bestValue": "가장 알뜰한 선택",
+    "trainings": "30일당 음성 학습: {count, number}",
     "once": "한 번만 결제하세요. 토큰은 만료되지 않습니다.",
     "tokens": "토큰 {tokens, number}개",
     "perThousand": "1,000자당 {price}",
@@ -237,6 +238,7 @@
     "keys": "API 키"
   },
   "training": {
+    "action": "학습",
     "open": "{name} 목소리 학습",
     "title": "목소리 학습",
     "experimental": "실험 기능",

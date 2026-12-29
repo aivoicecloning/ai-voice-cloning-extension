@@ -130,6 +130,7 @@
     "buy": "Kaufen",
     "subscribe": "Abonnieren",
     "bestValue": "Bester Preis",
+    "trainings": "Stimmentrainings pro 30 Tage: {count, number}",
     "once": "Einmal zahlen. Token verfallen nicht.",
     "tokens": "{tokens, number} Token",
     "perThousand": "{price} pro 1.000 Zeichen",
@@ -237,6 +238,7 @@
     "keys": "API-Schlüssel"
   },
   "training": {
+    "action": "Trainieren",
     "open": "Stimme {name} trainieren",
     "title": "Stimmtraining",
     "experimental": "Experimentell",

@@ -130,6 +130,7 @@
     "buy": "Osta",
     "subscribe": "Tilaa",
     "bestValue": "Edullisin",
+    "trainings": "Äänien koulutukset 30 päivässä: {count, number}",
     "once": "Maksa kerran. Tokenit eivät vanhene.",
     "tokens": "{tokens, number} tokenia",
     "perThousand": "{price} / 1 000 merkkiä",
@@ -237,6 +238,7 @@
     "keys": "API-avaimet"
   },
   "training": {
+    "action": "Kouluta",
     "open": "Kouluta ääni {name}",
     "title": "Äänen koulutus",
     "experimental": "Kokeellinen",

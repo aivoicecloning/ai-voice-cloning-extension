@@ -130,6 +130,7 @@
     "buy": "Köp",
     "subscribe": "Abonnera",
     "bestValue": "Bästa pris",
+    "trainings": "Röstträningar per 30 dagar: {count, number}",
     "once": "Betala en gång. Tokens går inte ut.",
     "tokens": "{tokens, number} tokens",
     "perThousand": "{price} per 1 000 tecken",
@@ -237,6 +238,7 @@
     "keys": "API-nycklar"
   },
   "training": {
+    "action": "Träna",
     "open": "Träna rösten {name}",
     "title": "Röstträning",
     "experimental": "Experimentell",

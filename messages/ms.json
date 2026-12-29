@@ -130,6 +130,7 @@
     "buy": "Beli",
     "subscribe": "Langgan",
     "bestValue": "Paling jimat",
+    "trainings": "Latihan suara setiap 30 hari: {count, number}",
     "once": "Bayar sekali. Token tidak luput.",
     "tokens": "{tokens, number} token",
     "perThousand": "{price} bagi setiap 1,000 aksara",
@@ -237,6 +238,7 @@
     "keys": "Kunci API"
   },
   "training": {
+    "action": "Latih",
     "open": "Latih suara {name}",
     "title": "Latihan suara",
     "experimental": "Percubaan",
