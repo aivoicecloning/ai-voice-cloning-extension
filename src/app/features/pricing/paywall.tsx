@@ -63,6 +63,7 @@ export function Paywall({ onClose }: { onClose: () => void }) {
           email,
           locale,
           termsVersion: LEGAL_VERSION,
+          agreement: t.markup("agreement", { terms: (text) => text, refund: (text) => text }),
         });
         if (isCancelled()) return;
         await openPayment(orderId, url);

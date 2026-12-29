@@ -109,6 +109,8 @@ export type NewOrder = {
   locale: string;
   /** Which documents the buyer has agreed to. */
   termsVersion: string;
+  /** The words next to the ticked box, for the confirmation by email. */
+  agreement: string;
 };
 
 /** "refused" means that the last attempt to pay has failed. */

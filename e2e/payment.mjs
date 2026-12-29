@@ -75,6 +75,7 @@ await tab.screenshot({ path: "/results/paywall.png" });
 assert.equal(await buy.innerText(), "Subscribe");
 const agreement = paywall.getByRole("checkbox", { name: /14 days/ });
 assert.equal(await agreement.isChecked(), false);
+const words = (await agreement.evaluate((box) => box.closest("label").innerText)).trim();
 await buy.click();
 assert.equal(await agreement.evaluate((box) => box === document.activeElement && box.validationMessage), "Please confirm that you agree before paying.");
 assert.equal(await countOrders(), 0);
@@ -140,7 +141,7 @@ await answer();
 let card = await until("the page of the card opens in a tab", cardPage);
 await until("the page of the card is in front", () => isActive(card));
 assert.equal(await tab.getByRole("dialog").count(), 0);
-const order = { packageId: "payg", locale: "en", returnPath: "/app", termsVersion };
+const order = { packageId: "payg", locale: "en", returnPath: "/app", termsVersion, agreement: words };
 assert.deepEqual(await worker.evaluate(() => globalThis.orders), [order, order, order]);
 step("without tokens the packages are shown, and the page of the card opens in a new tab, also after a double click");
 
@@ -204,6 +205,7 @@ assert.deepEqual(await worker.evaluate(() => globalThis.orders.at(-1)), {
   locale: "en",
   returnPath: "/app",
   termsVersion,
+  agreement: words,
 });
 step("an address that the payment system refuses can be replaced, and it is not typed twice");
 
