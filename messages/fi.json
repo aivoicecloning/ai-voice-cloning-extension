@@ -101,6 +101,7 @@
   },
   "newVoice": {
     "title": "Lisää ääni",
+    "signInFirst": "Kirjaudu sisään lisätäksesi äänen",
     "record": "Äänitä",
     "upload": "Lataa tiedosto",
     "recordHint": "Puhu 10–30 sekuntia hiljaisessa huoneessa. Voit lukea tämän ääneen:",
@@ -219,8 +220,7 @@
     "deleteTextsConfirm": "Poistetaanko valitut tekstit ({count}) ja kaikki niiden tallenteet?",
     "showTexts": "Projektin ”{name}” tekstit",
     "merge": "Yhdistä",
-    "voiceSelected": "Lue valitut ääneen ({count})",
-    "signIn": "Kirjaudu sisään, niin voit säilyttää tekstit ja tallenteet projekteissa."
+    "voiceSelected": "Lue valitut ääneen ({count})"
   },
   "extension": {
     "toPanel": "Siirrä sivupaneeliin",

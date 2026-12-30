@@ -1,9 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "use-intl";
 import { useConfirm } from "@/components/confirm";
-import { card } from "@/components/styles";
 import { useSession } from "@/features/session/session";
-import { SignInButtons } from "@/features/session/sign-in-buttons";
 import { Studio, type Slots } from "@/features/studio/studio";
 import { api, type Project, type Recording, type SavedText, type VoiceOrder } from "@/lib/api";
 import { useSavedDraft } from "@/lib/use-draft";
@@ -28,7 +26,7 @@ type Props = {
 /** Projects with their texts, and the studio for the opened text. */
 export function Workspace({ projects, start, slots, onProjectsChange }: Props) {
   const t = useTranslations("projects");
-  const { account, isSignedIn } = useSession();
+  const { account } = useSession();
   const [confirm, confirmDialog] = useConfirm();
 
   const [draft, setDraft] = useState<Draft>(start ?? { ...NEW_TEXT, language: "" });
@@ -243,12 +241,6 @@ export function Workspace({ projects, start, slots, onProjectsChange }: Props) {
 
       {/* The panel already shows the name. */}
       {project && <h1 className="sr-only">{project.name}</h1>}
-      {!project && !isSignedIn && (
-        <div className={`${card} flex flex-wrap items-center justify-between gap-4 p-4`}>
-          <p className="min-w-0 flex-1 basis-56 text-[15px]">{t("signIn")}</p>
-          <SignInButtons />
-        </div>
-      )}
       <Studio
         draft={draft}
         onChange={changeDraft}

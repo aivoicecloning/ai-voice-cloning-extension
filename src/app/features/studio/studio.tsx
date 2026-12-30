@@ -75,6 +75,7 @@ export function Studio({ draft, onChange, project, onOrdered, isTextWide, slots 
   const t = useTranslations("studio");
   const tProjects = useTranslations("projects");
   const tErrors = useTranslations("errors");
+  const tSignIn = useTranslations("signIn");
   const [confirm, confirmDialog] = useConfirm();
   const openPaywall = usePaywall();
   const { nameOf, sort } = useLanguageNames();
@@ -343,13 +344,18 @@ export function Studio({ draft, onChange, project, onOrdered, isTextWide, slots 
 
       {requestToSignInFor && (
         <SignInDialog
-          cost={requestToSignInFor.text.trim().length}
+          title={tSignIn("title")}
           onSignedIn={() => {
             setRequestToSignInFor(undefined);
             void generate(requestToSignInFor);
           }}
           onClose={() => setRequestToSignInFor(undefined)}
-        />
+        >
+          <p className="mt-4">{tSignIn("lead")}</p>
+          <p className="mt-2 text-muted">
+            {tSignIn("tokens", { free: FREE_LIMITS.signUpTokens, cost: requestToSignInFor.text.trim().length })}
+          </p>
+        </SignInDialog>
       )}
       {confirmDialog}
       {newVoice && (

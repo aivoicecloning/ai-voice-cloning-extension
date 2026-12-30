@@ -13,7 +13,7 @@ type SessionContextValue = {
   allowExternal: (isAllowed: boolean) => Promise<void>;
   refresh: () => Promise<void>;
   /** The shortest way, without the choice, is for those who are in the middle of something. */
-  signIn: (canChooseAccount: boolean) => Promise<Session>;
+  signIn: () => Promise<Session>;
   signOut: () => Promise<void>;
   deleteAccount: () => Promise<void>;
 };
@@ -59,8 +59,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       account,
       allowExternal: async (isAllowed: boolean) => setSession(await api.allowExternal(isAllowed)),
       refresh,
-      signIn: async (canChooseAccount: boolean) => {
-        const session = await api.signIn(canChooseAccount);
+      signIn: async () => {
+        const session = await api.signIn();
         setSession(session);
         return session;
       },

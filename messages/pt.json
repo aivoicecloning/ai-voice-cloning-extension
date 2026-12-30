@@ -101,6 +101,7 @@
   },
   "newVoice": {
     "title": "Adicionar uma voz",
+    "signInFirst": "Entre para adicionar uma voz",
     "record": "Gravar",
     "upload": "Enviar um arquivo",
     "recordHint": "Fale de 10 a 30 segundos em um ambiente silencioso. Você pode ler isto em voz alta:",
@@ -219,8 +220,7 @@
     "deleteTextsConfirm": "Excluir os textos selecionados ({count}) com todas as gravações?",
     "showTexts": "Textos do projeto “{name}”",
     "merge": "Juntar",
-    "voiceSelected": "Transformar selecionados ({count})",
-    "signIn": "Entre para guardar textos e gravações em projetos."
+    "voiceSelected": "Transformar selecionados ({count})"
   },
   "extension": {
     "toPanel": "Mover para o painel lateral",

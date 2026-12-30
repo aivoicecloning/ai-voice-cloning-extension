@@ -101,6 +101,7 @@
   },
   "newVoice": {
     "title": "Dodaj głos",
+    "signInFirst": "Zaloguj się, aby dodać głos",
     "record": "Nagraj",
     "upload": "Prześlij plik",
     "recordHint": "Mów od 10 do 30 sekund w cichym pokoju. Możesz przeczytać na głos ten tekst:",
@@ -219,8 +220,7 @@
     "deleteTextsConfirm": "Usunąć zaznaczone teksty ({count}) wraz ze wszystkimi nagraniami?",
     "showTexts": "Teksty projektu „{name}”",
     "merge": "Połącz",
-    "voiceSelected": "Odczytaj zaznaczone ({count})",
-    "signIn": "Zaloguj się, aby przechowywać teksty i nagrania w projektach."
+    "voiceSelected": "Odczytaj zaznaczone ({count})"
   },
   "extension": {
     "toPanel": "Przenieś do panelu bocznego",

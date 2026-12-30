@@ -101,6 +101,7 @@
   },
   "newVoice": {
     "title": "Tilføj en stemme",
+    "signInFirst": "Log ind for at tilføje en stemme",
     "record": "Optag",
     "upload": "Upload en fil",
     "recordHint": "Tal i 10 til 30 sekunder i et stille rum. Du kan læse dette højt:",
@@ -219,8 +220,7 @@
     "deleteTextsConfirm": "Slet de valgte tekster ({count}) med alle deres optagelser?",
     "showTexts": "Tekster i projektet “{name}”",
     "merge": "Flet",
-    "voiceSelected": "Indtal valgte ({count})",
-    "signIn": "Log ind for at samle tekster og optagelser i projekter."
+    "voiceSelected": "Indtal valgte ({count})"
   },
   "extension": {
     "toPanel": "Flyt til sidepanelet",

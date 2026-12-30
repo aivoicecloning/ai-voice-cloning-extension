@@ -13,7 +13,6 @@ async function open(view, replies = {}) {
     const send = chrome.runtime.sendMessage.bind(chrome.runtime);
     chrome.runtime.sendMessage = async (message) => {
       if (message.type === "sign-in" && globalThis.answerOfGoogle) {
-        globalThis.signIns = [...(globalThis.signIns ?? []), message.canChooseAccount];
         const answer = globalThis.answerOfGoogle;
         if (answer.ok) globalThis.replies["GET session"] = answer.data;
         return answer;
@@ -38,7 +37,6 @@ async function openMenu(page) {
 async function signInFromRussia() {
   const page = await open("tab", { "GET region": { country: "RU" } });
   await openMenu(page);
-  // The same buttons stand above the studio.
   const menu = page.locator("details[open]");
   const google = menu.getByRole("button", { name: "Sign in with Google" });
   const telegram = menu.getByRole("link", { name: "Sign in with Telegram" });
@@ -56,13 +54,20 @@ async function signInToSave() {
   const page = await open("panel", { "GET region": { country: "DE" }, "GET session": null, "POST voices": own });
   await page.evaluate(() => (globalThis.answerOfGoogle = { ok: false, code: "sign_in_required" }));
   await page.getByRole("button", { name: "Record your voice" }).click();
-  const dialog = page.getByRole("dialog");
+  const dialog = page.getByRole("dialog", { name: "Add a voice" });
   await dialog.getByRole("button", { name: "Upload a file" }).click();
   await dialog.locator("input[type=file]").setInputFiles({ name: "Grandmother.wav", mimeType: "audio/wav", buffer: Buffer.alloc(9_000, 1) });
   await dialog.getByRole("checkbox").check();
   const save = dialog.getByRole("button", { name: "Save the voice" });
   await save.click();
-  await dialog.getByRole("alert").getByText("Please sign in first").waitFor();
+  const signInFirst = page.getByRole("dialog", { name: "Sign in to add a voice" });
+  const google = signInFirst.getByRole("button", { name: "Sign in with Google" });
+  await google.click();
+  await signInFirst.getByRole("alert").getByText("Please sign in first").waitFor();
+  await signInFirst.getByRole("link", { name: "Sign in with Telegram" }).waitFor();
+  await page.screenshot({ path: "/results/sign-in-to-save.png" });
+  await signInFirst.getByRole("button", { name: "Close" }).click();
+  await signInFirst.waitFor({ state: "detached" });
   assert.equal(await dialog.getByLabel("Name").inputValue(), "Grandmother");
 
   const person = { isGuest: false, email: "maria@example.com", displayName: "Maria", balance: 3000, maxCharacters: 5000 };
@@ -71,11 +76,36 @@ async function signInToSave() {
     globalThis.replies["GET voices"] = [voice];
   }, [person, own]);
   await save.click();
+  await google.click();
   await dialog.waitFor({ state: "detached" });
   await page.getByRole("radio", { name: /Grandmother/ }).waitFor({ state: "attached" });
-  assert.deepEqual(await page.evaluate(() => globalThis.signIns), [false, false]);
   await page.close();
-  step("saving a voice opens Google at once, without the choice of an account, and then saves by itself");
+  step("saving a voice asks a guest to sign in and then saves by itself");
+}
+
+async function signInToRecord(view) {
+  const page = await open(view, { "GET region": { country: "DE" }, "GET session": null });
+  // Nobody is asked to sign in before they press something.
+  await page.getByRole("button", { name: "Record your voice" }).waitFor();
+  assert.equal(await page.locator("button:visible", { hasText: "Sign in with Google" }).count(), 0);
+  await page.screenshot({ path: `/results/${view}-guest.png` });
+  await page.getByRole("button", { name: "Record your voice" }).click();
+  const dialog = page.getByRole("dialog", { name: "Add a voice" });
+  const begin = dialog.getByRole("button", { name: "Start recording" });
+  await begin.click();
+  const signInFirst = page.getByRole("dialog", { name: "Sign in to add a voice" });
+  await signInFirst.waitFor();
+  await page.screenshot({ path: `/results/${view}-sign-in-to-record.png` });
+  const person = { isGuest: false, email: "maria@example.com", displayName: "Maria", balance: 3000, maxCharacters: 5000 };
+  await page.evaluate((person) => (globalThis.answerOfGoogle = { ok: true, data: person }), person);
+  await signInFirst.getByRole("button", { name: "Sign in with Google" }).click();
+  await signInFirst.waitFor({ state: "detached" });
+  // The microphone waits for another press.
+  assert.equal(await dialog.locator("button.bg-record").count(), 0);
+  await begin.click();
+  await dialog.locator("button.bg-record").waitFor();
+  await page.close();
+  step(`in the ${view} a guest sees no request to sign in until the recording is started`);
 }
 
 async function recordVoice(view) {
@@ -186,6 +216,8 @@ async function followLinks() {
 
 await signInFromRussia();
 await signInToSave();
+await signInToRecord("tab");
+await signInToRecord("panel");
 await signIn(worker);
 await recordVoice("tab");
 await recordVoice("panel");

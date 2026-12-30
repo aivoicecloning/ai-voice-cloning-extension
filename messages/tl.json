@@ -101,6 +101,7 @@
   },
   "newVoice": {
     "title": "Magdagdag ng boses",
+    "signInFirst": "Mag-sign in para magdagdag ng boses",
     "record": "Mag-record",
     "upload": "Mag-upload ng file",
     "recordHint": "Magsalita nang 10 hanggang 30 segundo sa tahimik na silid. Puwede mo itong basahin nang malakas:",
@@ -219,8 +220,7 @@
     "deleteTextsConfirm": "Burahin ang mga napiling teksto ({count}) kasama ang lahat ng recording ng mga ito?",
     "showTexts": "Mga teksto ng proyektong “{name}”",
     "merge": "Pagsamahin",
-    "voiceSelected": "Bigkasin ang mga napili ({count})",
-    "signIn": "Mag-sign in para maitago ang mga teksto at recording sa mga proyekto."
+    "voiceSelected": "Bigkasin ang mga napili ({count})"
   },
   "extension": {
     "toPanel": "Ilipat sa side panel",

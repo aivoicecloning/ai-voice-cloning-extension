@@ -101,6 +101,7 @@
   },
   "newVoice": {
     "title": "Ongeza sauti",
+    "signInFirst": "Ingia ili kuongeza sauti",
     "record": "Rekodi",
     "upload": "Pakia faili",
     "recordHint": "Zungumza kwa sekunde 10 hadi 30 katika chumba tulivu. Unaweza kusoma hii kwa sauti:",
@@ -219,8 +220,7 @@
     "deleteTextsConfirm": "Ungependa kufuta maandishi yaliyochaguliwa ({count}) pamoja na rekodi zake zote?",
     "showTexts": "Maandishi ya mradi “{name}”",
     "merge": "Unganisha",
-    "voiceSelected": "Tamka yaliyochaguliwa ({count})",
-    "signIn": "Ingia ili kuhifadhi maandishi na rekodi katika miradi."
+    "voiceSelected": "Tamka yaliyochaguliwa ({count})"
   },
   "extension": {
     "toPanel": "Hamia kwenye paneli ya kando",

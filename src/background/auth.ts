@@ -4,7 +4,7 @@ import { ApiError } from "../shared/protocol";
 import { callApi } from "./api";
 
 /** Opens the window of Google and exchanges its answer for a session of the service. */
-export async function signIn(canChooseAccount = true): Promise<Session> {
+export async function signIn(): Promise<Session> {
   const nonce = crypto.randomUUID();
   const url = new URL("https://accounts.google.com/o/oauth2/v2/auth");
   url.search = new URLSearchParams({
@@ -12,7 +12,7 @@ export async function signIn(canChooseAccount = true): Promise<Session> {
     response_type: "id_token",
     redirect_uri: chrome.identity.getRedirectURL(),
     scope: "openid email profile",
-    ...(canChooseAccount && { prompt: "select_account" }),
+    prompt: "select_account",
     nonce,
   }).toString();
 

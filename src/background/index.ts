@@ -55,7 +55,7 @@ async function handleApp(request: AppRequest): Promise<unknown> {
     case "file":
       return loadFile(request.path);
     case "sign-in": {
-      const session = await signIn(request.canChooseAccount);
+      const session = await signIn();
       await refreshQuietly();
       return session;
     }

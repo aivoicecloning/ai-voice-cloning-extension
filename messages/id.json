@@ -101,6 +101,7 @@
   },
   "newVoice": {
     "title": "Tambah suara",
+    "signInFirst": "Masuk untuk menambah suara",
     "record": "Rekam",
     "upload": "Unggah berkas",
     "recordHint": "Bicaralah selama 10 sampai 30 detik di ruangan yang tenang. Anda bisa membaca ini dengan lantang:",
@@ -219,8 +220,7 @@
     "deleteTextsConfirm": "Hapus teks yang dipilih ({count}) beserta semua rekamannya?",
     "showTexts": "Teks proyek “{name}”",
     "merge": "Gabungkan",
-    "voiceSelected": "Suarakan yang dipilih ({count})",
-    "signIn": "Masuk untuk menyimpan teks dan rekaman dalam proyek."
+    "voiceSelected": "Suarakan yang dipilih ({count})"
   },
   "extension": {
     "toPanel": "Pindah ke panel samping",

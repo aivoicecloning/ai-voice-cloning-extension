@@ -101,6 +101,7 @@
   },
   "newVoice": {
     "title": "声を追加",
+    "signInFirst": "ログインして声を追加",
     "record": "録音",
     "upload": "ファイルをアップロード",
     "recordHint": "静かな部屋で 10〜30 秒話してください。次の文を読み上げても構いません。",
@@ -219,8 +220,7 @@
     "deleteTextsConfirm": "選択したテキスト ({count}) をすべての録音とともに削除しますか？",
     "showTexts": "プロジェクト「{name}」のテキスト",
     "merge": "結合",
-    "voiceSelected": "選択したものを音声にする ({count})",
-    "signIn": "テキストと音声をプロジェクトに保存するには、ログインしてください。"
+    "voiceSelected": "選択したものを音声にする ({count})"
   },
   "extension": {
     "toPanel": "サイドパネルに移動",

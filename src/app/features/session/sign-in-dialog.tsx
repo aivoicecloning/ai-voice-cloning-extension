@@ -1,15 +1,12 @@
-import { useTranslations } from "use-intl";
-import { useEffect, useEffectEvent } from "react";
+import { useEffect, useEffectEvent, type ReactNode } from "react";
 import { Dialog } from "@/components/dialog";
-import { FREE_LIMITS } from "@/shared/config";
 import { useSession } from "./session";
 import { SignInButtons } from "./sign-in-buttons";
 
-type Props = { cost: number; onSignedIn: () => void; onClose: () => void };
+type Props = { title: string; children?: ReactNode; onSignedIn: () => void; onClose: () => void };
 
-/** The last step before the first recording, which then starts by itself. */
-export function SignInDialog({ cost, onSignedIn, onClose }: Props) {
-  const t = useTranslations("signIn");
+/** Opens when a guest presses something that needs an account. */
+export function SignInDialog({ title, children, onSignedIn, onClose }: Props) {
   const { isSignedIn } = useSession();
   const proceed = useEffectEvent(onSignedIn);
 
@@ -18,10 +15,9 @@ export function SignInDialog({ cost, onSignedIn, onClose }: Props) {
   }, [isSignedIn]);
 
   return (
-    <Dialog title={t("title")} onClose={onClose} className="w-[min(26rem,calc(100vw-2rem))]">
-      <p className="mt-4">{t("lead")}</p>
-      <p className="mt-2 mb-6 text-muted">{t("tokens", { free: FREE_LIMITS.signUpTokens, cost })}</p>
-      <div className="grid justify-items-center gap-3">
+    <Dialog title={title} onClose={onClose} className="w-[min(26rem,calc(100vw-2rem))]">
+      {children}
+      <div className="mt-6 grid justify-items-center gap-3">
         <SignInButtons />
       </div>
     </Dialog>

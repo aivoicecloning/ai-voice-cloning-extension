@@ -101,6 +101,7 @@
   },
   "newVoice": {
     "title": "목소리 추가",
+    "signInFirst": "로그인하고 목소리 추가",
     "record": "녹음",
     "upload": "파일 업로드",
     "recordHint": "조용한 방에서 10~30초 동안 말하세요. 아래 글을 소리 내어 읽어도 됩니다.",
@@ -219,8 +220,7 @@
     "deleteTextsConfirm": "선택한 텍스트({count})와 모든 녹음을 삭제할까요?",
     "showTexts": "프로젝트 “{name}”의 텍스트",
     "merge": "합치기",
-    "voiceSelected": "선택한 항목을 음성으로 만들기 ({count})",
-    "signIn": "텍스트와 음성을 프로젝트에 보관하려면 로그인하세요."
+    "voiceSelected": "선택한 항목을 음성으로 만들기 ({count})"
   },
   "extension": {
     "toPanel": "사이드 패널로 이동",

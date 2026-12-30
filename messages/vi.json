@@ -101,6 +101,7 @@
   },
   "newVoice": {
     "title": "Thêm giọng nói",
+    "signInFirst": "Đăng nhập để thêm giọng nói",
     "record": "Thu âm",
     "upload": "Tải tệp lên",
     "recordHint": "Hãy nói từ 10 đến 30 giây trong phòng yên tĩnh. Bạn có thể đọc to đoạn này:",
@@ -219,8 +220,7 @@
     "deleteTextsConfirm": "Xóa các văn bản đã chọn ({count}) cùng mọi bản ghi của chúng?",
     "showTexts": "Văn bản của dự án “{name}”",
     "merge": "Gộp",
-    "voiceSelected": "Đọc mục đã chọn ({count})",
-    "signIn": "Đăng nhập để lưu văn bản và bản ghi trong các dự án."
+    "voiceSelected": "Đọc mục đã chọn ({count})"
   },
   "extension": {
     "toPanel": "Chuyển sang bảng bên",

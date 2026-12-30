@@ -101,6 +101,7 @@
   },
   "newVoice": {
     "title": "Aggiungi una voce",
+    "signInFirst": "Accedi per aggiungere una voce",
     "record": "Registra",
     "upload": "Carica un file",
     "recordHint": "Parla da 10 a 30 secondi in una stanza silenziosa. Puoi leggere questo testo ad alta voce:",
@@ -219,8 +220,7 @@
     "deleteTextsConfirm": "Eliminare i testi selezionati ({count}) con tutte le registrazioni?",
     "showTexts": "Testi del progetto «{name}»",
     "merge": "Unisci",
-    "voiceSelected": "Trasforma i selezionati ({count})",
-    "signIn": "Accedi per conservare testi e registrazioni nei progetti."
+    "voiceSelected": "Trasforma i selezionati ({count})"
   },
   "extension": {
     "toPanel": "Passa al pannello laterale",

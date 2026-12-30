@@ -101,6 +101,7 @@
   },
   "newVoice": {
     "title": "添加声音",
+    "signInFirst": "登录后添加声音",
     "record": "录音",
     "upload": "上传文件",
     "recordHint": "在安静的房间里说 10 到 30 秒。可以朗读这段话：",
@@ -219,8 +220,7 @@
     "deleteTextsConfirm": "删除所选文本（{count}）及其所有录音？",
     "showTexts": "项目“{name}”的文本",
     "merge": "合并",
-    "voiceSelected": "为所选内容生成语音 ({count})",
-    "signIn": "登录后即可将文本和录音保存在项目中。"
+    "voiceSelected": "为所选内容生成语音 ({count})"
   },
   "extension": {
     "toPanel": "移到侧边栏",

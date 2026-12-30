@@ -101,6 +101,7 @@
   },
   "newVoice": {
     "title": "Legg til en stemme",
+    "signInFirst": "Logg inn for å legge til en stemme",
     "record": "Ta opp",
     "upload": "Last opp en fil",
     "recordHint": "Snakk i 10 til 30 sekunder i et stille rom. Du kan lese dette høyt:",
@@ -219,8 +220,7 @@
     "deleteTextsConfirm": "Slette de valgte tekstene ({count}) med alle opptakene?",
     "showTexts": "Tekster i prosjektet «{name}»",
     "merge": "Slå sammen",
-    "voiceSelected": "Les inn valgte ({count})",
-    "signIn": "Logg inn for å samle tekster og opptak i prosjekter."
+    "voiceSelected": "Les inn valgte ({count})"
   },
   "extension": {
     "toPanel": "Flytt til sidepanelet",

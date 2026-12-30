@@ -101,6 +101,7 @@
   },
   "newVoice": {
     "title": "Stem toevoegen",
+    "signInFirst": "Log in om een stem toe te voegen",
     "record": "Opnemen",
     "upload": "Bestand uploaden",
     "recordHint": "Spreek 10 tot 30 seconden in een stille kamer. Je kunt dit hardop voorlezen:",
@@ -219,8 +220,7 @@
     "deleteTextsConfirm": "Geselecteerde teksten ({count}) met alle opnamen verwijderen?",
     "showTexts": "Teksten van het project ‘{name}’",
     "merge": "Samenvoegen",
-    "voiceSelected": "Selectie laten voorlezen ({count})",
-    "signIn": "Log in om teksten en opnames in projecten te bewaren."
+    "voiceSelected": "Selectie laten voorlezen ({count})"
   },
   "extension": {
     "toPanel": "Naar het zijpaneel",

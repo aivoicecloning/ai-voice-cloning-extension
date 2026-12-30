@@ -101,6 +101,7 @@
   },
   "newVoice": {
     "title": "Stimme hinzufügen",
+    "signInFirst": "Melden Sie sich an, um eine Stimme hinzuzufügen",
     "record": "Aufnehmen",
     "upload": "Datei hochladen",
     "recordHint": "Sprechen Sie 10 bis 30 Sekunden in einem ruhigen Raum. Sie können diesen Text vorlesen:",
@@ -219,8 +220,7 @@
     "deleteTextsConfirm": "Ausgewählte Texte ({count}) mit allen Aufnahmen löschen?",
     "showTexts": "Texte des Projekts „{name}“",
     "merge": "Zusammenführen",
-    "voiceSelected": "Ausgewählte vertonen ({count})",
-    "signIn": "Melden Sie sich an, um Texte und Aufnahmen in Projekten zu ordnen."
+    "voiceSelected": "Ausgewählte vertonen ({count})"
   },
   "extension": {
     "toPanel": "In die Seitenleiste wechseln",

@@ -101,6 +101,7 @@
   },
   "newVoice": {
     "title": "Add a voice",
+    "signInFirst": "Sign in to add a voice",
     "record": "Record",
     "upload": "Upload a file",
     "recordHint": "Speak for 10 to 30 seconds in a quiet room. You can read this aloud:",
@@ -219,8 +220,7 @@
     "deleteTextsConfirm": "Delete the selected texts ({count}) with all their recordings?",
     "showTexts": "Texts of the project “{name}”",
     "merge": "Merge",
-    "voiceSelected": "Voice selected ({count})",
-    "signIn": "Sign in to keep texts and recordings in projects."
+    "voiceSelected": "Voice selected ({count})"
   },
   "extension": {
     "toPanel": "Move to the side panel",

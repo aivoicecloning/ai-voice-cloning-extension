@@ -101,6 +101,7 @@
   },
   "newVoice": {
     "title": "Lägg till en röst",
+    "signInFirst": "Logga in för att lägga till en röst",
     "record": "Spela in",
     "upload": "Ladda upp en fil",
     "recordHint": "Tala i 10 till 30 sekunder i ett tyst rum. Du kan läsa det här högt:",
@@ -219,8 +220,7 @@
     "deleteTextsConfirm": "Radera de valda texterna ({count}) med alla inspelningar?",
     "showTexts": "Texter i projektet ”{name}”",
     "merge": "Slå ihop",
-    "voiceSelected": "Läs in valda ({count})",
-    "signIn": "Logga in för att samla texter och inspelningar i projekt."
+    "voiceSelected": "Läs in valda ({count})"
   },
   "extension": {
     "toPanel": "Flytta till sidopanelen",

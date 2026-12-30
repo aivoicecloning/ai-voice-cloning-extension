@@ -101,6 +101,7 @@
   },
   "newVoice": {
     "title": "Ses ekle",
+    "signInFirst": "Ses eklemek için giriş yapın",
     "record": "Kaydet",
     "upload": "Dosya yükle",
     "recordHint": "Sessiz bir odada 10 ile 30 saniye arasında konuşun. Bunu yüksek sesle okuyabilirsiniz:",
@@ -219,8 +220,7 @@
     "deleteTextsConfirm": "Seçilen metinler ({count}) tüm kayıtlarıyla birlikte silinsin mi?",
     "showTexts": "“{name}” projesinin metinleri",
     "merge": "Birleştir",
-    "voiceSelected": "Seçilenleri seslendir ({count})",
-    "signIn": "Metinleri ve kayıtları projelerde saklamak için giriş yapın."
+    "voiceSelected": "Seçilenleri seslendir ({count})"
   },
   "extension": {
     "toPanel": "Yan panele geç",

@@ -35,7 +35,7 @@ type TextKey = Pick<SavedText, "id" | "text">;
 
 export const api = {
   getSession: () => request<Session | null>("GET", "session"),
-  signIn: (canChooseAccount: boolean) => ask<Session>({ type: "sign-in", canChooseAccount }),
+  signIn: () => ask<Session>({ type: "sign-in" }),
   signOut: () => request<null>("DELETE", "session"),
   deleteAccount: () => request<null>("DELETE", "session/account"),
   /** Whether samples and texts may go to a partner service when our own servers fail. */
