@@ -1,4 +1,4 @@
-import { useEffect, useRef, type SyntheticEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type SyntheticEvent } from "react";
 import { useTranslations } from "use-intl";
 import { Icon } from "@/components/icons";
 import { Spinner } from "@/components/spinner";
@@ -12,6 +12,10 @@ export function PreparingPayment({ onCancel }: { onCancel: () => void }) {
   const t = useTranslations("pricing");
   const tDialog = useTranslations("dialog");
   const ref = useRef<HTMLDialogElement>(null);
+
+  /** The second half of a double click on "Buy" can land on the button to cancel. */
+  const [openedAt] = useState(() => performance.now());
+  const isAccidental = (event: MouseEvent) => event.detail > 1 || (event.detail > 0 && event.timeStamp - openedAt < 500);
 
   useEffect(() => ref.current!.showModal(), []);
 
@@ -42,10 +46,10 @@ export function PreparingPayment({ onCancel }: { onCancel: () => void }) {
         <p className="mt-2 text-muted">{t("preparingHint")}</p>
         <button
           type="button"
-          // The second half of a double click on "Buy" can land here, and so do the repeats of a held Enter.
           onClick={(event) => {
-            if (event.detail < 2) cancel(event);
+            if (!isAccidental(event)) cancel(event);
           }}
+          // Enter that is still held down lands here too.
           onKeyDown={(event) => {
             if (event.repeat) event.preventDefault();
           }}

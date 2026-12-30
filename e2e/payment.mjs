@@ -96,6 +96,7 @@ assert.equal(
 assert.deepEqual(await paywall.boundingBox(), place);
 await tab.screenshot({ path: "/results/preparing.png" });
 const cancelPlace = await cancel.boundingBox();
+await pause(600);
 await cancel.click();
 await answer();
 await assertNothingOpens();
