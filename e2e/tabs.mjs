@@ -99,13 +99,22 @@ async function collapseProjects() {
   const [voicesAfter, textAfter] = await measure();
   assert.ok(Math.abs(voicesAfter - voices) <= 1, `the voices: ${voices} ${voicesAfter}`);
   assert.equal(textAfter - text, 224);
+  const panel = page.getByRole("navigation", { name: "Projects" });
+  assert.equal(await topOf(panel), await topOf(card), "the button is on the line of the cards");
+  for (const width of [1024, 1160, 1280, 1920]) {
+    await page.setViewportSize({ width, height: 800 });
+    const { x, width: size, height } = await panel.boundingBox();
+    assert.ok(x >= 4 && x <= 24, `at ${width} the button is ${x} from the edge of the window`);
+    assert.deepEqual([size, height], [56, 56]);
+    assert.ok(x + size < (await card.boundingBox()).x, `at ${width} the button does not touch the cards`);
+  }
   await page.reload();
   await toggle.waitFor();
   assert.equal(await toggle.getAttribute("aria-expanded"), "false");
   await toggle.click();
   await search.waitFor();
   await page.close();
-  console.log("ok  the projects are collapsed to give their place to the text, also after a reload");
+  console.log("ok  the projects collapse to a button at the edge of the window and give their place to the text, also after a reload");
 }
 
 async function takePictures() {
