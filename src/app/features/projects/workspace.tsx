@@ -14,6 +14,13 @@ import { useTexts } from "./use-texts";
 
 const NEW_TEXT = { text: "", textId: undefined };
 
+/**
+ * The button of the collapsed panel stands next to the cards, and the cards in the middle of the page: everything moves by
+ * half of the button with its gap. In a narrower window there is less room for that. The page is 72rem wide.
+ */
+const COLLAPSED =
+  "lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:-ms-[min(2.25rem,0.75rem+max(0rem,(100vw-73rem)/2))] lg:me-[min(2.25rem,0.75rem+max(0rem,(100vw-73rem)/2))]";
+
 type Props = {
   /** Empty until the person signs in. */
   projects: Project[];
@@ -208,7 +215,7 @@ export function Workspace({ projects, start, slots, onProjectsChange }: Props) {
     confirm({ title: t("delete"), text: t("deleteConfirm", { name }), onConfirm: () => void run(remove) });
   }
 
-  const columns = isPanelCollapsed ? "lg:grid-cols-[3.5rem_minmax(0,1fr)]" : "lg:grid-cols-[17.5rem_minmax(0,1fr)]";
+  const columns = isPanelCollapsed ? COLLAPSED : "lg:grid-cols-[17.5rem_minmax(0,1fr)]";
   return (
     <div className={`grid grid-cols-1 gap-2 lg:gap-4 ${project ? columns : ""}`}>
       {project && (

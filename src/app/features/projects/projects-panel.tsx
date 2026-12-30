@@ -41,9 +41,6 @@ type Props = {
   onDeleteProject: (project: Project) => void;
 };
 
-/** The collapsed panel is a button at the edge of the window, away from the cards. The page is 72rem wide, a scrollbar takes 1rem. */
-const COLLAPSED = "lg:size-14 lg:items-center lg:justify-center lg:ms-[calc(-0.7rem-max(0rem,(100vw-73rem)/2))]";
-
 /**
  * Projects and their texts. On a wide screen it ends together with the list of recordings next to it, and a longer list is
  * scrolled inside. In the side panel and other narrow windows the same list opens from a button that names what is opened.
@@ -91,7 +88,7 @@ export function ProjectsPanel(props: Props) {
     <nav
       ref={menuRef}
       aria-label={t("title")}
-      className={`relative flex min-w-0 flex-col gap-2 lg:row-span-3 lg:mt-15.5 lg:gap-3 lg:rounded-2xl lg:border lg:border-line lg:bg-surface lg:contain-size ${isCollapsed ? COLLAPSED : "lg:p-3"}`}
+      className={`relative flex min-w-0 flex-col gap-2 lg:row-span-3 lg:mt-15.5 lg:gap-3 lg:rounded-2xl lg:border lg:border-line lg:bg-surface lg:contain-size ${isCollapsed ? "lg:size-14 lg:items-center lg:justify-center" : "lg:p-3"}`}
     >
       <div className="hidden items-center justify-between lg:flex">
         {!isCollapsed && <h2 className="ps-1 text-lg font-semibold">{t("title")}</h2>}

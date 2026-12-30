@@ -104,9 +104,12 @@ async function collapseProjects() {
   for (const width of [1024, 1160, 1280, 1920]) {
     await page.setViewportSize({ width, height: 800 });
     const { x, width: size, height } = await panel.boundingBox();
-    assert.ok(x >= 4 && x <= 24, `at ${width} the button is ${x} from the edge of the window`);
     assert.deepEqual([size, height], [56, 56]);
-    assert.ok(x + size < (await card.boundingBox()).x, `at ${width} the button does not touch the cards`);
+    assert.ok(x >= 8, `at ${width} the button is ${x} from the edge of the window`);
+    assert.equal(Math.round((await card.boundingBox()).x - x - size), 16, `at ${width} the button is next to the cards`);
+    const text = await page.locator("section:has(textarea)").boundingBox();
+    const [left, right] = [(await card.boundingBox()).x, await page.evaluate(() => document.querySelector("main").parentElement.clientWidth) - text.x - text.width];
+    if (width >= 1280) assert.ok(Math.abs(left - right) <= 2, `at ${width} the cards are in the middle: ${left} ${right}`);
   }
   await page.reload();
   await toggle.waitFor();
@@ -114,7 +117,7 @@ async function collapseProjects() {
   await toggle.click();
   await search.waitFor();
   await page.close();
-  console.log("ok  the projects collapse to a button at the edge of the window and give their place to the text, also after a reload");
+  console.log("ok  the projects collapse to a button next to the cards and give their place to the text, also after a reload");
 }
 
 async function takePictures() {
